@@ -18,6 +18,8 @@ Not made, endorsed or supported by the original authors. AI-assisted.
 | `tools/art_helpers.py` | The 32px drawing helpers `make_exnihilo.py` uses |
 | `docs/` | Preview sheets and in-game pictures |
 
+The Python generators and `data/exnihilo.json` are kept locally and are not tracked in git; the mod (`mods/exnihilosequentia/`), its generated assets/data and docs are.
+
 ## Features
 
 - **Sieves** (11 woods): mesh, 10 shakes, sieves within two blocks work together, water changes the results, sneak-click with an empty hand returns the mesh. Results are Star Technology's list plus the Ex Nihilo defaults it keeps. Results from mods that are not installed are skipped.

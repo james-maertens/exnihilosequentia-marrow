@@ -10,12 +10,8 @@ namespace exnihilosequentia
 //   gz 2..4: gx 3..5     gz 5..7: gx 0..5
 // The trunk stands on the dirt corner (gx 5, gz 2), six logs tall (layers 4..9), with leaves on layers 7..10.
 
-/// Lowest Y at which the island is built. In a void world it sits exactly here.
+/// Lowest Y at which the island is built. Every new world is empty, so it always sits exactly here.
 pub const ISLAND_Y: i32 = 64i32
-/// How far the island floats above the highest terrain in its blueprint box in a normal world.
-pub const ISLAND_CLEARANCE: i32 = 16i32
-/// Lowest block in the overworld. An empty column reports this as its height.
-pub const WORLD_BOTTOM: i32 = -64i32
 /// Block offset from the anchor to the player's spawn block on the island (a grass block with open sky).
 pub const SPAWN_DX: i32 = 0i32
 pub const SPAWN_DZ: i32 = 1i32
@@ -109,33 +105,8 @@ pub fn island() -> Vec<Bit> {
     v
 }
 
-/// Y of the island's top ground layer: above the highest terrain in the blueprint box, and never below ISLAND_Y.
-pub fn base_y(top: i32) -> i32 {
-    let lift: i32 = top + ISLAND_CLEARANCE
-    if lift > ISLAND_Y { lift } else { ISLAND_Y }
-}
-
-/// Highest world surface in the island's 8x8 blueprint box around the anchor column. `.None` while any of
-/// its columns is not loaded yet.
-priv fn footprint_top(cx: i32, cz: i32) -> Option<i32> needs { marrow.WorldRead } {
-    let top: i32 = WORLD_BOTTOM
-    let gz: i32 = 0i32
-    while gz <= GRID_LAST {
-        let gx: i32 = 0i32
-        while gx <= GRID_LAST {
-            match marrow.WorldRead.heightmap_y(0i32, marrow.HEIGHTMAP_WORLD_SURFACE, cx + gx - 3i32, cz + gz - 5i32) {
-                .Some(h) => { if h > top { top = h } }
-                .None => return .None
-            }
-            gx += 1i32
-        }
-        gz += 1i32
-    }
-    .Some(top)
-}
-
 /// Builds the island with its top ground layer at `base`, sets the world spawn on it and moves the player there.
-/// Only air is filled. Returns blocks placed.
+/// Returns blocks placed.
 priv fn build(player: u32, cx: i32, cz: i32, base: i32) -> u32 needs { marrow.WorldRead, marrow.WorldWrite } {
     let names: [str; 4] = ["minecraft:dirt", "minecraft:grass_block", "minecraft:oak_log", "minecraft:oak_leaves[persistent=true]"]
     let ids: [u32; 4] = [0u32, 0u32, 0u32, 0u32]
@@ -150,10 +121,8 @@ priv fn build(player: u32, cx: i32, cz: i32, base: i32) -> u32 needs { marrow.Wo
     i = 0u64
     while i < bits.len() {
         let b: Bit = bits[i]
-        if marrow.WorldRead.get_block(0i32, cx + b.x, base + b.y, cz + b.z) == 0u32 {
-            marrow.WorldWrite.set_block(0i32, cx + b.x, base + b.y, cz + b.z, ids[b.kind.to_u64()])
-            n += 1u32
-        }
+        marrow.WorldWrite.set_block(0i32, cx + b.x, base + b.y, cz + b.z, ids[b.kind.to_u64()])
+        n += 1u32
         i += 1u64
     }
     let sx: i32 = cx + SPAWN_DX
@@ -179,7 +148,7 @@ pub const OVERWORLD_SECTIONS: i32 = 24i32
 /// when every block is gone (a fresh prime only overwrites columns that still hold a block). So the bottom
 /// section is filled once and primed, which sets every column's heightmap to the block at y -64, and then
 /// written empty again. The heightmaps then read one above the world bottom (y -63) with no block anywhere.
-pub fn clear_chunk(cx: i32, cz: i32) -> u32 needs { marrow.Core, marrow.WorldRead, marrow.WorldWrite } {
+pub fn clear_chunk(cx: i32, cz: i32) -> u32 needs { marrow.WorldRead, marrow.WorldWrite } {
     let .Some(air) = marrow.WorldRead.block_state_id("minecraft:air") else { return 0u32 }
     let .Some(stone) = marrow.WorldRead.block_state_id("minecraft:stone") else { return 0u32 }
     if air == stone { return 0u32 }
@@ -210,15 +179,20 @@ pub fn clear_chunk(cx: i32, cz: i32) -> u32 needs { marrow.Core, marrow.WorldRea
         if marrow.WorldWrite.write_chunk_sections(0i32, cx, cz, OVERWORLD_FIRST_SECTION + i, flags, air_palette, indices) { n += 1u32 }
         i += 1i32
     }
-    // Fill the bottom section and prime, so every column's heightmap takes the block at y -64...
-    let stone_palette: [u32; 1] = [stone]
-    let a: bool = marrow.WorldWrite.write_chunk_sections(0i32, cx, cz, OVERWORLD_FIRST_SECTION, prime, stone_palette, indices)
-    // ...then write it empty again; no block is left for the heightmaps to find.
+    // Put one block in every column of the bottom layer (y -64) and prime, so every column's heightmap
+    // takes that block (height -63)...
+    let floor_palette: [u32; 2] = [air, stone]
+    let floor_indices: [u16; 4096] = [0u16; 4096]
+    let k: u64 = 0u64
+    while k < 256u64 {
+        floor_indices[k] = 1u16
+        k += 1u64
+    }
+    let a: bool = marrow.WorldWrite.write_chunk_sections(0i32, cx, cz, OVERWORLD_FIRST_SECTION, prime, floor_palette, floor_indices)
+    // ...then write the bottom section empty again; no block is left for the heightmaps to find.
     let b: bool = marrow.WorldWrite.write_chunk_sections(0i32, cx, cz, OVERWORLD_FIRST_SECTION, prime, air_palette, indices)
     if b { n += 1u32 }
-    if cx == 17i32 && cz == -10i32 {
-        marrow.Core.log(marrow.LogLevel.Info, "exnihilosequentia: DBG fill=${a} empty=${b} last=${last} n=${n}")
-    }
+    if !a { return n }
     n
 }
 
@@ -227,12 +201,13 @@ pub fn clears_chunk_now(ev: marrow.EventContext) -> bool {
     ev.dim == 0i32 && marrow.chunk_gen_stage(ev) == marrow.CHUNK_STAGE_TOP_LAYER
 }
 
-/// Checks the world once. Returns `.None` until the island's columns are loaded, then the number of blocks placed.
+/// Puts the start island in a new overworld around the player and moves the player onto it. Returns the blocks
+/// placed, or `.None` outside the overworld. The world is built empty (see `clear_chunk`), so the island always
+/// sits at `ISLAND_Y`.
 pub fn try_start(player: u32) -> Option<u32> needs { marrow.WorldRead, marrow.WorldWrite } {
     if marrow.WorldRead.player_dim(player) != 0i32 { return .None }
     let p: marrow.Vec3d = marrow.WorldRead.player_pos(player)
     let cx: i32 = std.f64.floor(p.x).to_i32()
     let cz: i32 = std.f64.floor(p.z).to_i32()
-    let .Some(top) = footprint_top(cx, cz) else { return .None }
-    .Some(build(player, cx, cz, base_y(top)))
+    .Some(build(player, cx, cz, ISLAND_Y))
 }

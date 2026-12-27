@@ -160,11 +160,6 @@ test "the start island is the classic Skyblock main island with one oak tree" {
     assert kind_at(v.view_of(), 1i32, 7i32, -4i32) == -1i32
 }
 
-test "the island floats clear of terrain and never below its floor" {
-    assert base_y(WORLD_BOTTOM) == ISLAND_Y && base_y(0i32) == ISLAND_Y && base_y(47i32) == ISLAND_Y
-    assert base_y(48i32) == 64i32 && base_y(70i32) == 86i32
-}
-
 priv fn provide_island_states(s: std.sync.Shared<std.sync.Mutex<marrow.SimState>>) {
     let none: [f32; 0] = []
     marrow.sim_register_block_state(s, 0u32, "minecraft:air", true, marrow.BLOCK_KNOWN, 0.0f32, none)
@@ -175,11 +170,11 @@ priv fn provide_island_states(s: std.sync.Shared<std.sync.Mutex<marrow.SimState>
     marrow.sim_register_block_state(s, 5u32, "minecraft:stone", true, marrow.BLOCK_KNOWN, 1.5f32, none)
 }
 
-test "a new overworld gets the classic island in the sky and the player on it" {
+test "a new overworld gets the classic island at its floor and the player on it" {
     let s: std.sync.Shared<std.sync.Mutex<marrow.SimState>> = marrow.sim_new()
     provide_island_states(s)
-    let _ = marrow.sim_add_player(s, 1u32, 0i32, marrow.Vec3d { x: 0.5f64, y: 66.0f64, z: 0.5f64 })
-    // Normal terrain reaches 70 under the island's box, so the ground floats 16 above it: top ground at 86.
+    let _ = marrow.sim_add_player(s, 1u32, 0i32, marrow.Vec3d { x: 0.5f64, y: 67.0f64, z: 0.5f64 })
+    // Old heightmap heights left over from world generation must not move the island: it sits at y 64.
     let gz: i32 = 0i32
     while gz <= 7i32 {
         let gx: i32 = 0i32
@@ -194,20 +189,18 @@ test "a new overworld gets the classic island in the sky and the player on it" {
             .Some(n) => assert n == 139u32
             .None => assert false
         }
-        assert marrow.WorldRead.get_block(0i32, 0i32, 86i32, 1i32) == 2u32
-        assert marrow.WorldRead.get_block(0i32, -3i32, 86i32, 0i32) == 2u32
-        assert marrow.WorldRead.get_block(0i32, -3i32, 84i32, 0i32) == 1u32
-        assert marrow.WorldRead.get_block(0i32, -3i32, 83i32, 0i32) == 0u32
-        assert marrow.WorldRead.get_block(0i32, -3i32, 86i32, -3i32) == 0u32
-        assert marrow.WorldRead.get_block(0i32, 2i32, 86i32, -3i32) == 1u32
-        assert marrow.WorldRead.get_block(0i32, 2i32, 87i32, -3i32) == 3u32
-        assert marrow.WorldRead.get_block(0i32, 2i32, 92i32, -3i32) == 3u32
-        assert marrow.WorldRead.get_block(0i32, 2i32, 93i32, -3i32) == 4u32
+        assert marrow.WorldRead.get_block(0i32, 0i32, 64i32, 1i32) == 2u32
+        assert marrow.WorldRead.get_block(0i32, -3i32, 64i32, 0i32) == 2u32
+        assert marrow.WorldRead.get_block(0i32, -3i32, 62i32, 0i32) == 1u32
+        assert marrow.WorldRead.get_block(0i32, -3i32, 61i32, 0i32) == 0u32
+        assert marrow.WorldRead.get_block(0i32, 2i32, 64i32, -3i32) == 1u32
+        assert marrow.WorldRead.get_block(0i32, 2i32, 70i32, -3i32) == 3u32
+        assert marrow.WorldRead.get_block(0i32, 2i32, 71i32, -3i32) == 4u32
         let pos: marrow.Vec3d = marrow.WorldRead.player_pos(1u32)
-        assert pos.x == 0.5f64 && pos.y == 87.0f64 && pos.z == 1.5f64
+        assert pos.x == 0.5f64 && pos.y == 65.0f64 && pos.z == 1.5f64
         let spawn: Option<marrow.SimWorldSpawn> = std.sync.Shared.with_mutex<marrow.SimState, Option<marrow.SimWorldSpawn>>(s, |mut st: marrow.SimState| -> Option<marrow.SimWorldSpawn> { st.worldgen.world_spawn })
         let .Some(sp) = spawn else { assert false; return }
-        assert sp.dim == 0i32 && sp.x == 0i32 && sp.y == 87i32 && sp.z == 1i32 && sp.yaw == 180.0f32
+        assert sp.dim == 0i32 && sp.x == 0i32 && sp.y == 65i32 && sp.z == 1i32 && sp.yaw == 180.0f32
     }
     marrow.sim_close(move s)
 }
@@ -216,11 +209,12 @@ test "an empty void world puts the island at its floor, and the nether is left a
     let s: std.sync.Shared<std.sync.Mutex<marrow.SimState>> = marrow.sim_new()
     provide_island_states(s)
     let _ = marrow.sim_add_player(s, 1u32, 0i32, marrow.Vec3d { x: 5.5f64, y: 65.0f64, z: 5.5f64 })
+    let _ = marrow.sim_add_player(s, 2u32, -1i32, marrow.Vec3d { x: 5.5f64, y: 65.0f64, z: 5.5f64 })
     let gz: i32 = 0i32
     while gz <= 7i32 {
         let gx: i32 = 0i32
         while gx <= 7i32 {
-            marrow.sim_set_heightmap_y(s, 0i32, marrow.HEIGHTMAP_WORLD_SURFACE, 5i32 + gx - 3i32, 5i32 + gz - 5i32, WORLD_BOTTOM)
+            marrow.sim_set_heightmap_y(s, 0i32, marrow.HEIGHTMAP_WORLD_SURFACE, 5i32 + gx - 3i32, 5i32 + gz - 5i32, -64i32)
             gx += 1i32
         }
         gz += 1i32

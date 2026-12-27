@@ -120,23 +120,6 @@ pub fn on_server_tick() needs { marrow.Core, marrow.WorldRead, marrow.WorldWrite
     if !st.started {
         let who: [u32; 1] = [0u32]
         if marrow.WorldRead.player_list(mut who) > 0u32 {
-            let pp: marrow.Vec3d = marrow.WorldRead.player_pos(who[0u64])
-            let pcx: i32 = std.f64.floor(pp.x).to_i32() >> 4i32
-            let pcz: i32 = std.f64.floor(pp.z).to_i32() >> 4i32
-            let empty: u32 = 0u32
-            let low: u32 = 0u32
-            let stale: u32 = 0u32
-            let hx: i32 = 0i32
-            while hx < 16i32 {
-                let hz: i32 = 0i32
-                while hz < 16i32 {
-                    let h: i32 = marrow.WorldRead.heightmap_y(0i32, marrow.HEIGHTMAP_WORLD_SURFACE, pcx * 16i32 + hx, pcz * 16i32 + hz) ?? -999i32
-                    if h <= -63i32 { empty += 1u32 } else if h <= 0i32 { low += 1u32 } else { stale += 1u32 }
-                    hz += 1i32
-                }
-                hx += 1i32
-            }
-            marrow.Core.log(marrow.LogLevel.Info, "exnihilosequentia: DBG heightmap chunk ${pcx} ${pcz} empty=${empty} low=${low} stale=${stale}")
             if try_start(who[0u64]) is .Some(n) {
                 st.started = true
                 let mark: [u8; 1] = [1u8]
