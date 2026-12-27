@@ -237,20 +237,19 @@ test "an empty void world puts the island at its floor, and the nether is left a
     marrow.sim_close(move s)
 }
 
-test "only the overworld top decoration stage clears a chunk" {
+test "only an overworld chunk-generation event clears a chunk" {
     let ev: marrow.EventContext = marrow.event_context_empty()
-    // The raw-generation stage (head of decoration) leaves the chunk alone.
+    // The nether is left alone.
+    ev.dim = -1i32
+    ev.flags = marrow.CHUNK_STAGE_FULL.to_u32()
+    assert !clears_chunk_now(ev)
+    // An overworld chunk at full status (after features and structures) is cleared.
     ev.dim = 0i32
+    assert clears_chunk_now(ev)
+    // Earlier generation stages never are.
     ev.flags = marrow.CHUNK_STAGE_RAW_GEN.to_u32()
     assert !clears_chunk_now(ev)
-    // The top-layer stage (tail of decoration, after features and structures) clears it.
     ev.flags = marrow.CHUNK_STAGE_TOP_LAYER.to_u32()
-    assert clears_chunk_now(ev)
-    // Other dimensions and stages never do.
-    ev.dim = -1i32
-    assert !clears_chunk_now(ev)
-    ev.dim = 0i32
-    ev.flags = marrow.CHUNK_STAGE_FULL.to_u32()
     assert !clears_chunk_now(ev)
 }
 
@@ -273,7 +272,7 @@ test "clearing a chunk writes its filled sections empty and leaves its neighbour
         assert marrow.WorldRead.get_block(0i32, 20i32, 70i32, 5i32) == 2u32
         // An empty chunk has nothing to write.
         assert clear_chunk(0i32, 0i32) == 0u32
-        // The decorate hook does the same for the chunk named by its event, only at the top-layer stage.
+        // The chunk-gen hook does the same for the chunk named by its event, only in the overworld at full status.
         marrow.WorldWrite.set_block(0i32, 20i32, 71i32, 6i32, 1u32)
         let ev: marrow.EventContext = marrow.event_context_empty()
         ev.dim = 0i32
@@ -281,11 +280,11 @@ test "clearing a chunk writes its filled sections empty and leaves its neighbour
         ev.cz = 0i32
         ev.flags = marrow.CHUNK_STAGE_RAW_GEN.to_u32()
         marrow.sim_set_event_context(s, ev)
-        on_chunk_decorate()
+        on_chunk_gen()
         assert marrow.WorldRead.get_block(0i32, 20i32, 71i32, 6i32) == 1u32
-        ev.flags = marrow.CHUNK_STAGE_TOP_LAYER.to_u32()
+        ev.flags = marrow.CHUNK_STAGE_FULL.to_u32()
         marrow.sim_set_event_context(s, ev)
-        on_chunk_decorate()
+        on_chunk_gen()
         assert marrow.WorldRead.get_block(0i32, 20i32, 70i32, 5i32) == 0u32
         assert marrow.WorldRead.get_block(0i32, 20i32, 71i32, 6i32) == 0u32
         // The bottom section is empty again after the heightmap trick.
@@ -294,7 +293,7 @@ test "clearing a chunk writes its filled sections empty and leaves its neighbour
     }
     std.sync.Shared.with_mutex<marrow.SimState, ()>(s, |mut st: marrow.SimState| -> () {
         // Chunk (0, 0): 10 sections up to its section 5, plus the bottom section filled and emptied again = 12.
-        // Chunk (1, 0) by the top-layer decorate call: 9 sections up to its section 4, plus 2 = 11.
+        // Chunk (1, 0) by the chunk-gen hook call: 9 sections up to its section 4, plus 2 = 11.
         assert st.worldgen.sections_written == 23u64
         assert st.worldgen.poi_synced.len() == 23u64
         assert st.worldgen.poi_synced[0u64].sec_y == -4i32 && st.worldgen.poi_synced[9u64].sec_y == 5i32

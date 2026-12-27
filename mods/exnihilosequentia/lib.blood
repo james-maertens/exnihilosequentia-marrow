@@ -106,8 +106,8 @@ pub fn on_block_break() needs { marrow.Core, marrow.WorldRead, marrow.WorldWrite
 }
 
 /// Chunk decoration, top-layer stage: clears every overworld chunk to air so worlds generate empty.
-/// Chunk decoration, top-layer stage: clears every overworld chunk to air so worlds generate empty.
-pub fn on_chunk_decorate() needs { marrow.Core, marrow.WorldRead, marrow.WorldWrite } {
+/// Chunk generation, once the chunk is full: clears every overworld chunk to air so worlds generate empty.
+pub fn on_chunk_gen() needs { marrow.Core, marrow.WorldRead, marrow.WorldWrite } {
     let ev: marrow.EventContext = marrow.Core.event_context()
     if !clears_chunk_now(ev) { return }
     let _: u32 = clear_chunk(ev.cx, ev.cz)

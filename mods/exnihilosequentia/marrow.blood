@@ -9,6 +9,6 @@ Mod {
     license: "CC-BY-NC-SA-4.0"
     mc: ["26.4.1"]
     caps: [.WorldRead, .WorldWrite, .Gen]
-    hooks: [.Init, .Shutdown, .ServerTick, .BlockInteract, .BlockBreak, .ChunkDecorate, .WorldLoad, .WorldSave]
+    hooks: [.Init, .Shutdown, .ServerTick, .BlockInteract, .BlockBreak, .ChunkGen, .WorldLoad, .WorldSave]
     deps: []
 }

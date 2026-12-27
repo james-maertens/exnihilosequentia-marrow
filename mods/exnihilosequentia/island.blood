@@ -133,10 +133,10 @@ priv fn build(player: u32, cx: i32, cz: i32, base: i32) -> u32 needs { marrow.Wo
     n
 }
 
-// The empty overworld: every overworld chunk generated while this mod is loaded is cleared to air at the end of
-// its decoration (the top-layer stage of `on_chunk_decorate`), before lighting and full status. A new world is
-// therefore air all the way down, and the start island is the only thing in it. Chunks already saved in a world
-// made before this hook existed keep whatever terrain they were saved with.
+// The empty overworld: every overworld chunk generated while this mod is loaded is cleared to air as it reaches
+// full status (`on_chunk_gen`). A new world is therefore air all the way down, and the start island is the only
+// thing in it. Chunks already saved in a world made before this hook existed keep whatever terrain they were
+// saved with.
 
 /// Overworld section range on 26.4.1: blocks at y -64..319, 24 sections, the first numbered -4.
 pub const OVERWORLD_FIRST_SECTION: i32 = -4i32
@@ -196,9 +196,9 @@ pub fn clear_chunk(cx: i32, cz: i32) -> u32 needs { marrow.WorldRead, marrow.Wor
     n
 }
 
-/// True when a decoration event is the overworld top-layer stage, after features and structures are placed.
+/// True when a chunk-generation event belongs to an overworld chunk at full status (after features and structures).
 pub fn clears_chunk_now(ev: marrow.EventContext) -> bool {
-    ev.dim == 0i32 && marrow.chunk_gen_stage(ev) == marrow.CHUNK_STAGE_TOP_LAYER
+    ev.dim == 0i32 && marrow.chunk_gen_stage(ev) == marrow.CHUNK_STAGE_FULL
 }
 
 /// Puts the start island in a new overworld around the player and moves the player onto it. Returns the blocks

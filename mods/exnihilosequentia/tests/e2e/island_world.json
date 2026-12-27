@@ -48,6 +48,7 @@
   "ST_ISLAND_W_EMPTY_E",
   "ST_ISLAND_W_EMPTY_F",
   "ST_ISLAND_W_EMPTY_G",
+  "ST_ISLAND_W_EMPTY_H",
   "ST_ISLAND_W_GRASS",
   "ST_ISLAND_W_LEAF_TOP",
   "ST_ISLAND_W_LEAVES",
@@ -263,7 +264,7 @@
    "path": "/act",
    "body": {
     "type": "cmd",
-    "text": "/execute at @p positioned ~48 ~-65 ~48 if block ~ ~ ~ minecraft:air run say ST_ISLAND_W_EMPTY_A"
+    "text": "/execute at @p positioned ~80 ~-65 ~80 if block ~ ~ ~ minecraft:air run say ST_ISLAND_W_EMPTY_A"
    }
   },
   {
@@ -272,7 +273,7 @@
    "path": "/act",
    "body": {
     "type": "cmd",
-    "text": "/execute at @p positioned ~-48 ~-65 ~-48 if block ~ ~ ~ minecraft:air run say ST_ISLAND_W_EMPTY_B"
+    "text": "/execute at @p positioned ~-80 ~-65 ~-80 if block ~ ~ ~ minecraft:air run say ST_ISLAND_W_EMPTY_B"
    }
   },
   {
@@ -281,7 +282,7 @@
    "path": "/act",
    "body": {
     "type": "cmd",
-    "text": "/execute at @p positioned ~48 ~-65 ~-48 if block ~ ~ ~ minecraft:air run say ST_ISLAND_W_EMPTY_C"
+    "text": "/execute at @p positioned ~80 ~-65 ~-80 if block ~ ~ ~ minecraft:air run say ST_ISLAND_W_EMPTY_C"
    }
   },
   {
@@ -290,7 +291,7 @@
    "path": "/act",
    "body": {
     "type": "cmd",
-    "text": "/execute at @p positioned ~-48 ~-65 ~48 if block ~ ~ ~ minecraft:air run say ST_ISLAND_W_EMPTY_D"
+    "text": "/execute at @p positioned ~-80 ~-65 ~80 if block ~ ~ ~ minecraft:air run say ST_ISLAND_W_EMPTY_D"
    }
   },
   {
@@ -317,7 +318,7 @@
    "path": "/act",
    "body": {
     "type": "cmd",
-    "text": "/execute at @p positioned ~48 ~-1 ~48 if block ~ ~ ~ minecraft:air run say ST_ISLAND_W_EMPTY_G"
+    "text": "/execute at @p positioned ~80 ~-1 ~80 if block ~ ~ ~ minecraft:air run say ST_ISLAND_W_EMPTY_G"
    }
   },
   {
@@ -326,7 +327,16 @@
    "path": "/act",
    "body": {
     "type": "cmd",
-    "text": "/execute at @p if entity @s[y=65,dy=0] run say ST_ISLAND_W_AT_64"
+    "text": "/execute at @p positioned ~-80 ~-1 ~-80 if block ~ ~ ~ minecraft:air run say ST_ISLAND_W_EMPTY_H"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute as @p at @s if entity @s[y=65,dy=0.01] run say ST_ISLAND_W_AT_64"
    }
   },
   {
@@ -558,7 +568,7 @@
    "path": "/act",
    "body": {
     "type": "cmd",
-    "text": "/execute at @p positioned ~48 ~-65 ~48 if block ~ ~ ~ minecraft:air run say ST_ISLAND_W_EMPTY_A"
+    "text": "/execute at @p positioned ~80 ~-65 ~80 if block ~ ~ ~ minecraft:air run say ST_ISLAND_W_EMPTY_A"
    }
   },
   {
@@ -567,7 +577,7 @@
    "path": "/act",
    "body": {
     "type": "cmd",
-    "text": "/execute at @p positioned ~-48 ~-65 ~-48 if block ~ ~ ~ minecraft:air run say ST_ISLAND_W_EMPTY_B"
+    "text": "/execute at @p positioned ~-80 ~-65 ~-80 if block ~ ~ ~ minecraft:air run say ST_ISLAND_W_EMPTY_B"
    }
   },
   {
@@ -576,7 +586,7 @@
    "path": "/act",
    "body": {
     "type": "cmd",
-    "text": "/execute at @p positioned ~48 ~-65 ~-48 if block ~ ~ ~ minecraft:air run say ST_ISLAND_W_EMPTY_C"
+    "text": "/execute at @p positioned ~80 ~-65 ~-80 if block ~ ~ ~ minecraft:air run say ST_ISLAND_W_EMPTY_C"
    }
   },
   {
@@ -585,7 +595,7 @@
    "path": "/act",
    "body": {
     "type": "cmd",
-    "text": "/execute at @p positioned ~-48 ~-65 ~48 if block ~ ~ ~ minecraft:air run say ST_ISLAND_W_EMPTY_D"
+    "text": "/execute at @p positioned ~-80 ~-65 ~80 if block ~ ~ ~ minecraft:air run say ST_ISLAND_W_EMPTY_D"
    }
   },
   {
@@ -612,7 +622,7 @@
    "path": "/act",
    "body": {
     "type": "cmd",
-    "text": "/execute at @p positioned ~48 ~-1 ~48 if block ~ ~ ~ minecraft:air run say ST_ISLAND_W_EMPTY_G"
+    "text": "/execute at @p positioned ~80 ~-1 ~80 if block ~ ~ ~ minecraft:air run say ST_ISLAND_W_EMPTY_G"
    }
   },
   {
@@ -621,7 +631,16 @@
    "path": "/act",
    "body": {
     "type": "cmd",
-    "text": "/execute at @p if entity @s[y=65,dy=0] run say ST_ISLAND_W_AT_64"
+    "text": "/execute at @p positioned ~-80 ~-1 ~-80 if block ~ ~ ~ minecraft:air run say ST_ISLAND_W_EMPTY_H"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute as @p at @s if entity @s[y=65,dy=0.01] run say ST_ISLAND_W_AT_64"
    }
   },
   {
