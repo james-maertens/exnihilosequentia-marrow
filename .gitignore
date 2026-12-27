@@ -4,3 +4,4 @@ __pycache__/
 
 # Python generators stay local; not versioned
 *.py
+/data/
