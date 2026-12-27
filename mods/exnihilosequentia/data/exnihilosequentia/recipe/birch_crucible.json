@@ -1,0 +1,18 @@
+{
+ "category": "misc",
+ "key": {
+  "c": "minecraft:birch_log",
+  "l": "minecraft:birch_slab",
+  "s": "minecraft:stick"
+ },
+ "pattern": [
+  "c c",
+  "clc",
+  "s s"
+ ],
+ "result": {
+  "count": 1,
+  "id": "exnihilosequentia:birch_crucible"
+ },
+ "type": "minecraft:crafting_shaped"
+}

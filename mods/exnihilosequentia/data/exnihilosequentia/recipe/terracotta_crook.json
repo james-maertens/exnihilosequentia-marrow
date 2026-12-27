@@ -1,0 +1,16 @@
+{
+ "category": "misc",
+ "key": {
+  "x": "minecraft:terracotta"
+ },
+ "pattern": [
+  "xx",
+  " x",
+  " x"
+ ],
+ "result": {
+  "count": 1,
+  "id": "exnihilosequentia:terracotta_crook"
+ },
+ "type": "minecraft:crafting_shaped"
+}

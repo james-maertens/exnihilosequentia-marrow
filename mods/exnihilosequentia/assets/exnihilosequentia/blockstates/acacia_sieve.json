@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "lit=false": {
+   "model": "exnihilosequentia:block/acacia_sieve"
+  },
+  "active=false,lit=true": {
+   "model": "exnihilosequentia:block/acacia_sieve_mesh"
+  },
+  "active=true,lit=true": {
+   "model": "exnihilosequentia:block/acacia_sieve_full"
+  }
+ }
+}

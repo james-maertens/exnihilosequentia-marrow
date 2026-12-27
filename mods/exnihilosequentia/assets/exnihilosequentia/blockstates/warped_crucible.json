@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "active=false": {
+   "model": "exnihilosequentia:block/warped_crucible"
+  },
+  "active=true,lit=false": {
+   "model": "exnihilosequentia:block/warped_crucible_water"
+  },
+  "active=true,lit=true": {
+   "model": "exnihilosequentia:block/warped_crucible_lava"
+  }
+ }
+}

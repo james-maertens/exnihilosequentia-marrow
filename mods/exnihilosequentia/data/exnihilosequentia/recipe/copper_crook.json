@@ -1,0 +1,16 @@
+{
+ "category": "misc",
+ "key": {
+  "x": "minecraft:copper_nugget"
+ },
+ "pattern": [
+  "xx",
+  " x",
+  " x"
+ ],
+ "result": {
+  "count": 1,
+  "id": "exnihilosequentia:copper_crook"
+ },
+ "type": "minecraft:crafting_shaped"
+}

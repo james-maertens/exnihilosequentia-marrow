@@ -1,0 +1,17 @@
+{
+ "category": "misc",
+ "key": {
+  "-": "minecraft:stick",
+  "x": "minecraft:bamboo"
+ },
+ "pattern": [
+  " x ",
+  " -x",
+  "-  "
+ ],
+ "result": {
+  "count": 1,
+  "id": "exnihilosequentia:bamboo_hammer"
+ },
+ "type": "minecraft:crafting_shaped"
+}

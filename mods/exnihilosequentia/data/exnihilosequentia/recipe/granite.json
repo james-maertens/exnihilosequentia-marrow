@@ -1,0 +1,15 @@
+{
+ "category": "misc",
+ "key": {
+  "x": "exnihilosequentia:granite_pebble"
+ },
+ "pattern": [
+  "xx",
+  "xx"
+ ],
+ "result": {
+  "count": 1,
+  "id": "minecraft:granite"
+ },
+ "type": "minecraft:crafting_shaped"
+}

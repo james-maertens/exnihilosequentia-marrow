@@ -1,0 +1,238 @@
+namespace exnihilosequentia
+
+// The start island: the classic Skyblock main island (v2.1 main island, Minecraft Wiki "Skyblock/Blueprints"),
+// with one oak tree and nothing else. It is built in the sky on the first join of a new world, and the player
+// is moved onto it. The blueprint has a chest and a bedrock block; both are left out.
+//
+// Blueprint grid: gx 0..7, gz 0..7. The anchor column (cx, cz) is the middle of the 6x6 ground:
+//   world x = cx + gx - 3, world z = cz + gz - 5, world y = base + layer - 3 (blueprint layer 1 is y = -2).
+// Ground (layers 1..3) is the L of two intersecting 3x6 rectangles, three blocks deep:
+//   gz 2..4: gx 3..5     gz 5..7: gx 0..5
+// The trunk stands on the dirt corner (gx 5, gz 2), six logs tall (layers 4..9), with leaves on layers 7..10.
+
+/// Lowest Y at which the island is built. In a void world it sits exactly here.
+pub const ISLAND_Y: i32 = 64i32
+/// How far the island floats above the highest terrain in its blueprint box in a normal world.
+pub const ISLAND_CLEARANCE: i32 = 16i32
+/// Lowest block in the overworld. An empty column reports this as its height.
+pub const WORLD_BOTTOM: i32 = -64i32
+/// Block offset from the anchor to the player's spawn block on the island (a grass block with open sky).
+pub const SPAWN_DX: i32 = 0i32
+pub const SPAWN_DZ: i32 = 1i32
+/// Yaw for the player and the world spawn: north, facing the tree (0 is south, 90 west, 180 north).
+pub const SPAWN_YAW: f32 = 180.0f32
+
+/// Trunk cell in the blueprint grid.
+priv const TRUNK_X: i32 = 5i32
+priv const TRUNK_Z: i32 = 2i32
+/// Blueprint grid size: gx and gz both run 0..=7.
+priv const GRID_LAST: i32 = 7i32
+
+/// One block of the island, relative to its anchor column.
+@derive(Copy, Eq)
+pub struct Bit {
+    pub x: i32
+    pub y: i32
+    pub z: i32
+    /// 0 dirt, 1 grass, 2 log, 3 leaves.
+    pub kind: u8
+}
+
+/// True when the blueprint cell (gx, gz) belongs to the L-shaped ground.
+priv fn ground_at(gx: i32, gz: i32) -> bool {
+    if gx < 0i32 || gx > 5i32 || gz < 2i32 || gz > 7i32 { return false }
+    gx >= 3i32 || gz >= 5i32
+}
+
+/// True when canopy leaves sit at blueprint cell (gx, gz) on island layer `y` (4..=7).
+priv fn canopy_at(y: i32, gx: i32, gz: i32) -> bool {
+    // Each blueprint row covers the blueprint cells gx = lo..=hi (empty when lo > hi).
+    let lo: i32 = 0i32
+    let hi: i32 = -1i32
+    if y == 4i32 {
+        if gz == 0i32 { lo = 3i32; hi = 6i32 } else if gz >= 1i32 && gz <= 3i32 { lo = 3i32; hi = 7i32 } else if gz == 4i32 { lo = 4i32; hi = 7i32 }
+    } else if y == 5i32 {
+        if gz == 0i32 || gz == 4i32 { lo = 4i32; hi = 6i32 } else if gz >= 1i32 && gz <= 3i32 { lo = 3i32; hi = 7i32 }
+    } else if y == 6i32 {
+        if gz == 1i32 { lo = 5i32; hi = 5i32 } else if gz == 2i32 { lo = 4i32; hi = 6i32 } else if gz == 3i32 { lo = 4i32; hi = 5i32 }
+    } else if y == 7i32 {
+        if gz == 1i32 || gz == 3i32 { lo = 5i32; hi = 5i32 } else if gz == 2i32 { lo = 4i32; hi = 6i32 }
+    }
+    if gx < lo || gx > hi { return false }
+    // Layers 7..9 leave the trunk cell empty: the log runs on through the canopy and is added separately.
+    if y <= 6i32 && gx == TRUNK_X && gz == TRUNK_Z { return false }
+    true
+}
+
+/// The island's blocks: ground first, then the trunk, then the canopy.
+pub fn island() -> Vec<Bit> {
+    let v: Vec<Bit> = Vec.new<Bit>()
+    // Layers 1..3: the L-shaped ground, three blocks deep. The top cell under the trunk is dirt.
+    let y: i32 = -2i32
+    while y <= 0i32 {
+        let gz: i32 = 0i32
+        while gz <= GRID_LAST {
+            let gx: i32 = 0i32
+            while gx <= GRID_LAST {
+                if ground_at(gx, gz) {
+                    let grass: bool = y == 0i32 && !(gx == TRUNK_X && gz == TRUNK_Z)
+                    v.push(Bit { x: gx - 3i32, y: y, z: gz - 5i32, kind: if grass { 1u8 } else { 0u8 } })
+                }
+                gx += 1i32
+            }
+            gz += 1i32
+        }
+        y += 1i32
+    }
+    // Layers 4..9: the trunk, six logs tall.
+    let log_y: i32 = 1i32
+    while log_y <= 6i32 {
+        v.push(Bit { x: TRUNK_X - 3i32, y: log_y, z: TRUNK_Z - 5i32, kind: 2u8 })
+        log_y += 1i32
+    }
+    // Layers 7..10: the canopy.
+    let leaf_y: i32 = 4i32
+    while leaf_y <= 7i32 {
+        let gz: i32 = 0i32
+        while gz <= GRID_LAST {
+            let gx: i32 = 0i32
+            while gx <= GRID_LAST {
+                if canopy_at(leaf_y, gx, gz) {
+                    v.push(Bit { x: gx - 3i32, y: leaf_y, z: gz - 5i32, kind: 3u8 })
+                }
+                gx += 1i32
+            }
+            gz += 1i32
+        }
+        leaf_y += 1i32
+    }
+    v
+}
+
+/// Y of the island's top ground layer: above the highest terrain in the blueprint box, and never below ISLAND_Y.
+pub fn base_y(top: i32) -> i32 {
+    let lift: i32 = top + ISLAND_CLEARANCE
+    if lift > ISLAND_Y { lift } else { ISLAND_Y }
+}
+
+/// Highest world surface in the island's 8x8 blueprint box around the anchor column. `.None` while any of
+/// its columns is not loaded yet.
+priv fn footprint_top(cx: i32, cz: i32) -> Option<i32> needs { marrow.WorldRead } {
+    let top: i32 = WORLD_BOTTOM
+    let gz: i32 = 0i32
+    while gz <= GRID_LAST {
+        let gx: i32 = 0i32
+        while gx <= GRID_LAST {
+            match marrow.WorldRead.heightmap_y(0i32, marrow.HEIGHTMAP_WORLD_SURFACE, cx + gx - 3i32, cz + gz - 5i32) {
+                .Some(h) => { if h > top { top = h } }
+                .None => return .None
+            }
+            gx += 1i32
+        }
+        gz += 1i32
+    }
+    .Some(top)
+}
+
+/// Builds the island with its top ground layer at `base`, sets the world spawn on it and moves the player there.
+/// Only air is filled. Returns blocks placed.
+priv fn build(player: u32, cx: i32, cz: i32, base: i32) -> u32 needs { marrow.WorldRead, marrow.WorldWrite } {
+    let names: [str; 4] = ["minecraft:dirt", "minecraft:grass_block", "minecraft:oak_log", "minecraft:oak_leaves[persistent=true]"]
+    let ids: [u32; 4] = [0u32, 0u32, 0u32, 0u32]
+    let i: u64 = 0u64
+    while i < 4u64 {
+        let .Some(s) = marrow.WorldRead.block_state_id(names[i]) else { return 0u32 }
+        ids[i] = s
+        i += 1u64
+    }
+    let bits: Vec<Bit> = island()
+    let n: u32 = 0u32
+    i = 0u64
+    while i < bits.len() {
+        let b: Bit = bits[i]
+        if marrow.WorldRead.get_block(0i32, cx + b.x, base + b.y, cz + b.z) == 0u32 {
+            marrow.WorldWrite.set_block(0i32, cx + b.x, base + b.y, cz + b.z, ids[b.kind.to_u64()])
+            n += 1u32
+        }
+        i += 1u64
+    }
+    let sx: i32 = cx + SPAWN_DX
+    let sz: i32 = cz + SPAWN_DZ
+    let sy: i32 = base + 1i32
+    let _: bool = marrow.WorldWrite.set_world_spawn(0i32, sx, sy, sz, SPAWN_YAW, 0.0f32)
+    let _: bool = marrow.WorldWrite.player_teleport(player, 0i32, marrow.Vec3d { x: sx.to_f64() + 0.5f64, y: sy.to_f64(), z: sz.to_f64() + 0.5f64 }, SPAWN_YAW, 0.0f32)
+    n
+}
+
+// The empty overworld: every overworld chunk generated while this mod is loaded is cleared to air at the end of
+// its decoration (the top-layer stage of `on_chunk_decorate`), before lighting and full status. A new world is
+// therefore air all the way down, and the start island is the only thing in it. Chunks already saved in a world
+// made before this hook existed keep whatever terrain they were saved with.
+
+/// Overworld section range on 26.4.1: blocks at y -64..319, 24 sections, the first numbered -4.
+pub const OVERWORLD_FIRST_SECTION: i32 = -4i32
+pub const OVERWORLD_SECTIONS: i32 = 24i32
+
+/// Clears overworld chunk (cx, cz) to air. Returns the sections written.
+///
+/// Heightmaps need a hand: section writes do not touch them, and the host's heightmap prime keeps old heights
+/// when every block is gone (a fresh prime only overwrites columns that still hold a block). So the bottom
+/// section is filled once and primed, which sets every column's heightmap to the block at y -64, and then
+/// written empty again. The heightmaps then read one above the world bottom (y -63) with no block anywhere.
+pub fn clear_chunk(cx: i32, cz: i32) -> u32 needs { marrow.Core, marrow.WorldRead, marrow.WorldWrite } {
+    let .Some(air) = marrow.WorldRead.block_state_id("minecraft:air") else { return 0u32 }
+    let .Some(stone) = marrow.WorldRead.block_state_id("minecraft:stone") else { return 0u32 }
+    if air == stone { return 0u32 }
+    // Find the highest section that still has a block in it (a section of pure air is left out).
+    let probe: [u32; 4096] = [0u32; 4096]
+    let last: i32 = -1i32
+    let i: i32 = 0i32
+    while i < OVERWORLD_SECTIONS {
+        let sec_y: i32 = OVERWORLD_FIRST_SECTION + i
+        if marrow.WorldRead.get_blocks(0i32, cx * 16i32, sec_y * 16i32, cz * 16i32, 16u32, 16u32, 16u32, mut probe) == 4096u32 {
+            let k: u64 = 0u64
+            while k < 4096u64 {
+                if probe[k] != air { last = i }
+                k += 1u64
+            }
+        }
+        i += 1i32
+    }
+    if last < 0i32 { return 0u32 }
+    let air_palette: [u32; 1] = [air]
+    let indices: [u16; 4096] = [0u16; 4096]
+    let prime: u32 = marrow.SEC_FLAG_SYNC_POI | marrow.SEC_FLAG_PRIME_HEIGHTMAPS_NOW
+    let n: u32 = 0u32
+    // Clear every filled section; the host primes heightmaps when the last one changes a block.
+    i = 0i32
+    while i <= last {
+        let flags: u32 = if i == last { prime } else { marrow.SEC_FLAG_SYNC_POI }
+        if marrow.WorldWrite.write_chunk_sections(0i32, cx, cz, OVERWORLD_FIRST_SECTION + i, flags, air_palette, indices) { n += 1u32 }
+        i += 1i32
+    }
+    // Fill the bottom section and prime, so every column's heightmap takes the block at y -64...
+    let stone_palette: [u32; 1] = [stone]
+    let a: bool = marrow.WorldWrite.write_chunk_sections(0i32, cx, cz, OVERWORLD_FIRST_SECTION, prime, stone_palette, indices)
+    // ...then write it empty again; no block is left for the heightmaps to find.
+    let b: bool = marrow.WorldWrite.write_chunk_sections(0i32, cx, cz, OVERWORLD_FIRST_SECTION, prime, air_palette, indices)
+    if b { n += 1u32 }
+    if cx == 17i32 && cz == -10i32 {
+        marrow.Core.log(marrow.LogLevel.Info, "exnihilosequentia: DBG fill=${a} empty=${b} last=${last} n=${n}")
+    }
+    n
+}
+
+/// True when a decoration event is the overworld top-layer stage, after features and structures are placed.
+pub fn clears_chunk_now(ev: marrow.EventContext) -> bool {
+    ev.dim == 0i32 && marrow.chunk_gen_stage(ev) == marrow.CHUNK_STAGE_TOP_LAYER
+}
+
+/// Checks the world once. Returns `.None` until the island's columns are loaded, then the number of blocks placed.
+pub fn try_start(player: u32) -> Option<u32> needs { marrow.WorldRead, marrow.WorldWrite } {
+    if marrow.WorldRead.player_dim(player) != 0i32 { return .None }
+    let p: marrow.Vec3d = marrow.WorldRead.player_pos(player)
+    let cx: i32 = std.f64.floor(p.x).to_i32()
+    let cz: i32 = std.f64.floor(p.z).to_i32()
+    let .Some(top) = footprint_top(cx, cz) else { return .None }
+    .Some(build(player, cx, cz, base_y(top)))
+}

@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "active=false": {
+   "model": "exnihilosequentia:block/bamboo_crucible"
+  },
+  "active=true,lit=false": {
+   "model": "exnihilosequentia:block/bamboo_crucible_water"
+  },
+  "active=true,lit=true": {
+   "model": "exnihilosequentia:block/bamboo_crucible_lava"
+  }
+ }
+}

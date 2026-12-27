@@ -1,0 +1,17 @@
+{
+ "category": "misc",
+ "key": {
+  "f": "exnihilosequentia:beehive_frame",
+  "x": "#minecraft:planks"
+ },
+ "pattern": [
+  "xxx",
+  "fff",
+  "xxx"
+ ],
+ "result": {
+  "count": 1,
+  "id": "minecraft:beehive"
+ },
+ "type": "minecraft:crafting_shaped"
+}

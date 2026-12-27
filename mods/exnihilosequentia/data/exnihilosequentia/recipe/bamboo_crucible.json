@@ -1,0 +1,18 @@
+{
+ "category": "misc",
+ "key": {
+  "c": "minecraft:bamboo_block",
+  "l": "minecraft:bamboo_slab",
+  "s": "minecraft:stick"
+ },
+ "pattern": [
+  "c c",
+  "clc",
+  "s s"
+ ],
+ "result": {
+  "count": 1,
+  "id": "exnihilosequentia:bamboo_crucible"
+ },
+ "type": "minecraft:crafting_shaped"
+}

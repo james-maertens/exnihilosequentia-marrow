@@ -1,0 +1,15 @@
+{
+ "category": "misc",
+ "key": {
+  "x": "exnihilosequentia:blackstone_pebble"
+ },
+ "pattern": [
+  "xx",
+  "xx"
+ ],
+ "result": {
+  "count": 1,
+  "id": "minecraft:blackstone"
+ },
+ "type": "minecraft:crafting_shaped"
+}

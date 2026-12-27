@@ -1,0 +1,17 @@
+{
+ "category": "misc",
+ "key": {
+  "-": "minecraft:stone_slab",
+  "x": "minecraft:stone"
+ },
+ "pattern": [
+  "x x",
+  "x x",
+  "x-x"
+ ],
+ "result": {
+  "count": 1,
+  "id": "exnihilosequentia:stone_barrel"
+ },
+ "type": "minecraft:crafting_shaped"
+}

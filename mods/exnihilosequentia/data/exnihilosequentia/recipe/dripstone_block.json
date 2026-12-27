@@ -1,0 +1,15 @@
+{
+ "category": "misc",
+ "key": {
+  "x": "exnihilosequentia:dripstone_pebble"
+ },
+ "pattern": [
+  "xx",
+  "xx"
+ ],
+ "result": {
+  "count": 1,
+  "id": "minecraft:dripstone_block"
+ },
+ "type": "minecraft:crafting_shaped"
+}

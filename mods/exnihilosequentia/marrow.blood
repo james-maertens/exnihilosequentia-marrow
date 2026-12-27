@@ -1,0 +1,14 @@
+// Unofficial, non-commercial Marrow port of Ex Nihilo: Sequentia by NovaMachina-Mods (code CC BY-NC-SA 4.0).
+// Rewritten in Blood with new textures. Not made or endorsed by the original authors. AI-assisted.
+Mod {
+    id: "exnihilosequentia"
+    name: "Ex Nihilo: Sequentia (Unofficial Marrow Port)"
+    version: "0.1.0"
+    side: .Both
+    sdk: "^0.3.14"
+    license: "CC-BY-NC-SA-4.0"
+    mc: ["26.4.1"]
+    caps: [.WorldRead, .WorldWrite, .Gen]
+    hooks: [.Init, .Shutdown, .ServerTick, .BlockInteract, .BlockBreak, .ChunkDecorate, .WorldLoad, .WorldSave]
+    deps: []
+}

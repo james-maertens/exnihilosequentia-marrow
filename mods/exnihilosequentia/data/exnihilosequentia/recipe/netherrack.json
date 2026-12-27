@@ -1,0 +1,15 @@
+{
+ "category": "misc",
+ "key": {
+  "x": "exnihilosequentia:netherrack_pebble"
+ },
+ "pattern": [
+  "xx",
+  "xx"
+ ],
+ "result": {
+  "count": 1,
+  "id": "minecraft:netherrack"
+ },
+ "type": "minecraft:crafting_shaped"
+}

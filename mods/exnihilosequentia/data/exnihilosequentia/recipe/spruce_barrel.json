@@ -1,0 +1,17 @@
+{
+ "category": "misc",
+ "key": {
+  "-": "minecraft:spruce_slab",
+  "x": "minecraft:spruce_planks"
+ },
+ "pattern": [
+  "x x",
+  "x x",
+  "x-x"
+ ],
+ "result": {
+  "count": 1,
+  "id": "exnihilosequentia:spruce_barrel"
+ },
+ "type": "minecraft:crafting_shaped"
+}

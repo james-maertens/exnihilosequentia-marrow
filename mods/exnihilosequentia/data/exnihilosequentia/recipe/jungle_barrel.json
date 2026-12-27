@@ -1,0 +1,17 @@
+{
+ "category": "misc",
+ "key": {
+  "-": "minecraft:jungle_slab",
+  "x": "minecraft:jungle_planks"
+ },
+ "pattern": [
+  "x x",
+  "x x",
+  "x-x"
+ ],
+ "result": {
+  "count": 1,
+  "id": "exnihilosequentia:jungle_barrel"
+ },
+ "type": "minecraft:crafting_shaped"
+}

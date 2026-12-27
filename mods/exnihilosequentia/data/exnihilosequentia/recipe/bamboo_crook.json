@@ -1,0 +1,16 @@
+{
+ "category": "misc",
+ "key": {
+  "x": "minecraft:bamboo"
+ },
+ "pattern": [
+  "xx",
+  " x",
+  " x"
+ ],
+ "result": {
+  "count": 1,
+  "id": "exnihilosequentia:bamboo_crook"
+ },
+ "type": "minecraft:crafting_shaped"
+}

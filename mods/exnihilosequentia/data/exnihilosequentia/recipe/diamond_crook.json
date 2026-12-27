@@ -1,0 +1,16 @@
+{
+ "category": "misc",
+ "key": {
+  "x": "minecraft:diamond"
+ },
+ "pattern": [
+  "xx",
+  " x",
+  " x"
+ ],
+ "result": {
+  "count": 1,
+  "id": "exnihilosequentia:diamond_crook"
+ },
+ "type": "minecraft:crafting_shaped"
+}

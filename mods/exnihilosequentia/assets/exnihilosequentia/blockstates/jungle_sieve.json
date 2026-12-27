@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "lit=false": {
+   "model": "exnihilosequentia:block/jungle_sieve"
+  },
+  "active=false,lit=true": {
+   "model": "exnihilosequentia:block/jungle_sieve_mesh"
+  },
+  "active=true,lit=true": {
+   "model": "exnihilosequentia:block/jungle_sieve_full"
+  }
+ }
+}

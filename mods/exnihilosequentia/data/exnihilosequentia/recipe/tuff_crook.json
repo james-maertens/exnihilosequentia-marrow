@@ -1,0 +1,16 @@
+{
+ "category": "misc",
+ "key": {
+  "x": "exnihilosequentia:tuff_pebble"
+ },
+ "pattern": [
+  "xx",
+  " x",
+  " x"
+ ],
+ "result": {
+  "count": 1,
+  "id": "exnihilosequentia:tuff_crook"
+ },
+ "type": "minecraft:crafting_shaped"
+}

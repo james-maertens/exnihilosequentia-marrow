@@ -1,0 +1,18 @@
+{
+ "category": "misc",
+ "key": {
+  "c": "minecraft:warped_stem",
+  "l": "minecraft:warped_slab",
+  "s": "minecraft:stick"
+ },
+ "pattern": [
+  "c c",
+  "clc",
+  "s s"
+ ],
+ "result": {
+  "count": 1,
+  "id": "exnihilosequentia:warped_crucible"
+ },
+ "type": "minecraft:crafting_shaped"
+}

@@ -1,0 +1,15 @@
+{
+ "category": "misc",
+ "key": {
+  "x": "exnihilosequentia:calcite_pebble"
+ },
+ "pattern": [
+  "xx",
+  "xx"
+ ],
+ "result": {
+  "count": 1,
+  "id": "minecraft:calcite"
+ },
+ "type": "minecraft:crafting_shaped"
+}

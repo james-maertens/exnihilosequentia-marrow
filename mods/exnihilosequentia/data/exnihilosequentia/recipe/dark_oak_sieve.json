@@ -1,0 +1,18 @@
+{
+ "category": "misc",
+ "key": {
+  "l": "minecraft:dark_oak_slab",
+  "p": "minecraft:dark_oak_planks",
+  "s": "minecraft:stick"
+ },
+ "pattern": [
+  "p p",
+  "plp",
+  "s s"
+ ],
+ "result": {
+  "count": 1,
+  "id": "exnihilosequentia:dark_oak_sieve"
+ },
+ "type": "minecraft:crafting_shaped"
+}

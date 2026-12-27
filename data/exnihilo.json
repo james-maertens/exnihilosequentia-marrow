@@ -1,0 +1,3661 @@
+{
+"blocks": [
+"dust",
+"crushed_andesite",
+"crushed_basalt",
+"crushed_blackstone",
+"crushed_calcite",
+"crushed_deepslate",
+"crushed_diorite",
+"crushed_dripstone",
+"crushed_end_stone",
+"crushed_granite",
+"crushed_netherrack",
+"crushed_tuff",
+"infesting_leaves",
+"infested_leaves",
+"unfired_crucible",
+"fired_crucible",
+"acacia_crucible",
+"bamboo_crucible",
+"birch_crucible",
+"cherry_crucible",
+"dark_oak_crucible",
+"jungle_crucible",
+"mangrove_crucible",
+"oak_crucible",
+"spruce_crucible",
+"crimson_crucible",
+"warped_crucible",
+"acacia_barrel",
+"bamboo_barrel",
+"birch_barrel",
+"cherry_barrel",
+"dark_oak_barrel",
+"jungle_barrel",
+"mangrove_barrel",
+"oak_barrel",
+"spruce_barrel",
+"crimson_barrel",
+"warped_barrel",
+"stone_barrel",
+"acacia_sieve",
+"bamboo_sieve",
+"birch_sieve",
+"cherry_sieve",
+"dark_oak_sieve",
+"jungle_sieve",
+"mangrove_sieve",
+"oak_sieve",
+"spruce_sieve",
+"crimson_sieve",
+"warped_sieve"
+],
+"config": {
+"crucibleNumberOfBuckets": 4.0,
+"maxBonusStringCount": 3.0,
+"maxSieveClicks": 10.0,
+"minStringCount": 2.0,
+"secondsToTransformLeaves": 10.0,
+"sieveRange": 2.0,
+"spreadChance": 0.3,
+"ticksBetweenMelts": 20.0,
+"ticksBetweenSpreadAttempt": 100.0,
+"vanillaDropSimulateCount": 3.0,
+"woodHeatRate": 2.0
+},
+"crush": [
+[
+"minecraft:andesite",
+"exnihilosequentia:crushed_andesite"
+],
+[
+"minecraft:basalt",
+"exnihilosequentia:crushed_basalt"
+],
+[
+"minecraft:blackstone",
+"exnihilosequentia:crushed_blackstone"
+],
+[
+"minecraft:brain_coral_block",
+"minecraft:brain_coral"
+],
+[
+"minecraft:brain_coral",
+"minecraft:brain_coral_fan"
+],
+[
+"minecraft:bubble_coral_block",
+"minecraft:bubble_coral"
+],
+[
+"minecraft:bubble_coral",
+"minecraft:bubble_coral_fan"
+],
+[
+"minecraft:calcite",
+"exnihilosequentia:crushed_calcite"
+],
+[
+"minecraft:stone",
+"minecraft:cobblestone"
+],
+[
+"minecraft:deepslate",
+"exnihilosequentia:crushed_deepslate"
+],
+[
+"minecraft:diorite",
+"exnihilosequentia:crushed_diorite"
+],
+[
+"minecraft:dripstone_block",
+"exnihilosequentia:crushed_dripstone"
+],
+[
+"minecraft:sand",
+"exnihilosequentia:dust"
+],
+[
+"minecraft:end_stone",
+"exnihilosequentia:crushed_end_stone"
+],
+[
+"minecraft:fire_coral_block",
+"minecraft:fire_coral"
+],
+[
+"minecraft:fire_coral",
+"minecraft:fire_coral_fan"
+],
+[
+"minecraft:granite",
+"exnihilosequentia:crushed_granite"
+],
+[
+"minecraft:cobblestone",
+"minecraft:gravel"
+],
+[
+"minecraft:horn_coral_block",
+"minecraft:horn_coral"
+],
+[
+"minecraft:horn_coral",
+"minecraft:horn_coral_fan"
+],
+[
+"minecraft:netherrack",
+"exnihilosequentia:crushed_netherrack"
+],
+[
+"minecraft:gravel",
+"minecraft:sand"
+],
+[
+"minecraft:tube_coral_block",
+"minecraft:tube_coral"
+],
+[
+"minecraft:tube_coral",
+"minecraft:tube_coral_fan"
+],
+[
+"minecraft:tuff",
+"exnihilosequentia:crushed_tuff"
+]
+],
+"heat": [
+[
+"minecraft:campfire",
+true,
+4
+],
+[
+"minecraft:fire",
+false,
+4
+],
+[
+"minecraft:furnace",
+true,
+3
+],
+[
+"minecraft:glowstone",
+false,
+2
+],
+[
+"minecraft:lava",
+false,
+3
+],
+[
+"minecraft:magma_block",
+false,
+2
+],
+[
+"minecraft:redstone_torch",
+true,
+1
+],
+[
+"minecraft:redstone_wall_torch",
+true,
+1
+],
+[
+"minecraft:shroomlight",
+false,
+2
+],
+[
+"minecraft:soul_campfire",
+true,
+4
+],
+[
+"minecraft:soul_fire",
+false,
+4
+],
+[
+"minecraft:torch",
+false,
+1
+],
+[
+"minecraft:wall_torch",
+false,
+1
+]
+],
+"items": [
+{
+"id": "cooked_silkworm",
+"kind": "item",
+"name": "Cooked Silkworm",
+"seed": [],
+"tier": 0,
+"uses": 0
+},
+{
+"id": "silkworm",
+"kind": "item",
+"name": "Silkworm",
+"seed": [],
+"tier": 0,
+"uses": 0
+},
+{
+"id": "andesite_pebble",
+"kind": "pebble",
+"name": "Andesite Pebble",
+"seed": [],
+"tier": 0,
+"uses": 0
+},
+{
+"id": "basalt_pebble",
+"kind": "pebble",
+"name": "Basalt Pebble",
+"seed": [],
+"tier": 0,
+"uses": 0
+},
+{
+"id": "blackstone_pebble",
+"kind": "pebble",
+"name": "Blackstone Pebble",
+"seed": [],
+"tier": 0,
+"uses": 0
+},
+{
+"id": "calcite_pebble",
+"kind": "pebble",
+"name": "Calcite Pebble",
+"seed": [],
+"tier": 0,
+"uses": 0
+},
+{
+"id": "deepslate_pebble",
+"kind": "pebble",
+"name": "Deepslate Pebble",
+"seed": [],
+"tier": 0,
+"uses": 0
+},
+{
+"id": "diorite_pebble",
+"kind": "pebble",
+"name": "Diorite Pebble",
+"seed": [],
+"tier": 0,
+"uses": 0
+},
+{
+"id": "dripstone_pebble",
+"kind": "pebble",
+"name": "Dripstone Pebble",
+"seed": [],
+"tier": 0,
+"uses": 0
+},
+{
+"id": "end_stone_pebble",
+"kind": "pebble",
+"name": "End Stone Pebble",
+"seed": [],
+"tier": 0,
+"uses": 0
+},
+{
+"id": "granite_pebble",
+"kind": "pebble",
+"name": "Granite Pebble",
+"seed": [],
+"tier": 0,
+"uses": 0
+},
+{
+"id": "netherrack_pebble",
+"kind": "pebble",
+"name": "Netherrack Pebble",
+"seed": [],
+"tier": 0,
+"uses": 0
+},
+{
+"id": "stone_pebble",
+"kind": "pebble",
+"name": "Stone Pebble",
+"seed": [],
+"tier": 0,
+"uses": 0
+},
+{
+"id": "tuff_pebble",
+"kind": "pebble",
+"name": "Tuff Pebble",
+"seed": [],
+"tier": 0,
+"uses": 0
+},
+{
+"id": "mycelium_spores",
+"kind": "item",
+"name": "Mycelium Spores",
+"seed": [
+"dirt",
+"mycelium"
+],
+"tier": 0,
+"uses": 0
+},
+{
+"id": "crimson_nylium_spores",
+"kind": "item",
+"name": "Crimson Nylium Spores",
+"seed": [
+"netherrack",
+"crimson_nylium"
+],
+"tier": 0,
+"uses": 0
+},
+{
+"id": "warped_nylium_spores",
+"kind": "item",
+"name": "Warped Nylium Spores",
+"seed": [
+"netherrack",
+"warped_nylium"
+],
+"tier": 0,
+"uses": 0
+},
+{
+"id": "grass_seeds",
+"kind": "item",
+"name": "Grass Seeds",
+"seed": [
+"dirt",
+"grass_block"
+],
+"tier": 0,
+"uses": 0
+},
+{
+"id": "porcelain_clay",
+"kind": "item",
+"name": "Porcelain Clay",
+"seed": [],
+"tier": 0,
+"uses": 0
+},
+{
+"id": "tube_coral_larva",
+"kind": "item",
+"name": "Tube Coral Larva",
+"seed": [],
+"tier": 0,
+"uses": 0
+},
+{
+"id": "brain_coral_larva",
+"kind": "item",
+"name": "Brain Coral Larva",
+"seed": [],
+"tier": 0,
+"uses": 0
+},
+{
+"id": "bubble_coral_larva",
+"kind": "item",
+"name": "Bubble Coral Larva",
+"seed": [],
+"tier": 0,
+"uses": 0
+},
+{
+"id": "fire_coral_larva",
+"kind": "item",
+"name": "Fire Coral Larva",
+"seed": [],
+"tier": 0,
+"uses": 0
+},
+{
+"id": "horn_coral_larva",
+"kind": "item",
+"name": "Horn Coral Larva",
+"seed": [],
+"tier": 0,
+"uses": 0
+},
+{
+"id": "beehive_frame",
+"kind": "item",
+"name": "Beehive Frame",
+"seed": [],
+"tier": 0,
+"uses": 0
+},
+{
+"id": "string_mesh",
+"kind": "mesh",
+"name": "String Mesh",
+"seed": [],
+"tier": 0,
+"uses": 0
+},
+{
+"id": "flint_mesh",
+"kind": "mesh",
+"name": "Flint Mesh",
+"seed": [],
+"tier": 0,
+"uses": 0
+},
+{
+"id": "iron_mesh",
+"kind": "mesh",
+"name": "Iron Mesh",
+"seed": [],
+"tier": 0,
+"uses": 0
+},
+{
+"id": "diamond_mesh",
+"kind": "mesh",
+"name": "Diamond Mesh",
+"seed": [],
+"tier": 0,
+"uses": 0
+},
+{
+"id": "emerald_mesh",
+"kind": "mesh",
+"name": "Emerald Mesh",
+"seed": [],
+"tier": 0,
+"uses": 0
+},
+{
+"id": "netherite_mesh",
+"kind": "mesh",
+"name": "Netherite Mesh",
+"seed": [],
+"tier": 0,
+"uses": 0
+},
+{
+"id": "andesite_crook",
+"kind": "crook",
+"name": "Andesite Crook",
+"seed": [],
+"tier": 1,
+"uses": 256
+},
+{
+"id": "bamboo_crook",
+"kind": "crook",
+"name": "Bamboo Crook",
+"seed": [],
+"tier": 0,
+"uses": 128
+},
+{
+"id": "basalt_crook",
+"kind": "crook",
+"name": "Basalt Crook",
+"seed": [],
+"tier": 1,
+"uses": 256
+},
+{
+"id": "blackstone_crook",
+"kind": "crook",
+"name": "Blackstone Crook",
+"seed": [],
+"tier": 1,
+"uses": 256
+},
+{
+"id": "bone_crook",
+"kind": "crook",
+"name": "Bone Crook",
+"seed": [],
+"tier": 1,
+"uses": 256
+},
+{
+"id": "calcite_crook",
+"kind": "crook",
+"name": "Calcite Crook",
+"seed": [],
+"tier": 1,
+"uses": 256
+},
+{
+"id": "cherry_crook",
+"kind": "crook",
+"name": "Cherry Crook",
+"seed": [],
+"tier": 0,
+"uses": 128
+},
+{
+"id": "copper_crook",
+"kind": "crook",
+"name": "Copper Crook",
+"seed": [],
+"tier": 2,
+"uses": 512
+},
+{
+"id": "crimson_fungus_crook",
+"kind": "crook",
+"name": "Crimson Fungus Crook",
+"seed": [],
+"tier": 1,
+"uses": 128
+},
+{
+"id": "deepslate_crook",
+"kind": "crook",
+"name": "Deepslate Crook",
+"seed": [],
+"tier": 1,
+"uses": 256
+},
+{
+"id": "diamond_crook",
+"kind": "crook",
+"name": "Diamond Crook",
+"seed": [],
+"tier": 3,
+"uses": 2048
+},
+{
+"id": "diorite_crook",
+"kind": "crook",
+"name": "Diorite Crook",
+"seed": [],
+"tier": 1,
+"uses": 256
+},
+{
+"id": "dripstone_crook",
+"kind": "crook",
+"name": "Dripstone Crook",
+"seed": [],
+"tier": 1,
+"uses": 256
+},
+{
+"id": "golden_crook",
+"kind": "crook",
+"name": "Golden Crook",
+"seed": [],
+"tier": 2,
+"uses": 64
+},
+{
+"id": "granite_crook",
+"kind": "crook",
+"name": "Granite Crook",
+"seed": [],
+"tier": 1,
+"uses": 256
+},
+{
+"id": "iron_crook",
+"kind": "crook",
+"name": "Iron Crook",
+"seed": [],
+"tier": 2,
+"uses": 512
+},
+{
+"id": "nether_brick_crook",
+"kind": "crook",
+"name": "Nether Brick Crook",
+"seed": [],
+"tier": 1,
+"uses": 256
+},
+{
+"id": "netherite_crook",
+"kind": "crook",
+"name": "Netherite Crook",
+"seed": [],
+"tier": 4,
+"uses": 8192
+},
+{
+"id": "prismarine_crook",
+"kind": "crook",
+"name": "Prismarine Crook",
+"seed": [],
+"tier": 1,
+"uses": 256
+},
+{
+"id": "red_nether_brick_crook",
+"kind": "crook",
+"name": "Red Nether Brick Crook",
+"seed": [],
+"tier": 1,
+"uses": 256
+},
+{
+"id": "stone_crook",
+"kind": "crook",
+"name": "Stone Crook",
+"seed": [],
+"tier": 1,
+"uses": 256
+},
+{
+"id": "terracotta_crook",
+"kind": "crook",
+"name": "Terracotta Crook",
+"seed": [],
+"tier": 1,
+"uses": 256
+},
+{
+"id": "tuff_crook",
+"kind": "crook",
+"name": "Tuff Crook",
+"seed": [],
+"tier": 1,
+"uses": 256
+},
+{
+"id": "warped_fungus_crook",
+"kind": "crook",
+"name": "Warped Fungus Crook",
+"seed": [],
+"tier": 1,
+"uses": 256
+},
+{
+"id": "wooden_crook",
+"kind": "crook",
+"name": "Wooden Crook",
+"seed": [],
+"tier": 0,
+"uses": 128
+},
+{
+"id": "andesite_hammer",
+"kind": "hammer",
+"name": "Andesite Hammer",
+"seed": [],
+"tier": 1,
+"uses": 256
+},
+{
+"id": "bamboo_hammer",
+"kind": "hammer",
+"name": "Bamboo Hammer",
+"seed": [],
+"tier": 0,
+"uses": 128
+},
+{
+"id": "basalt_hammer",
+"kind": "hammer",
+"name": "Basalt Hammer",
+"seed": [],
+"tier": 1,
+"uses": 256
+},
+{
+"id": "blackstone_hammer",
+"kind": "hammer",
+"name": "Blackstone Hammer",
+"seed": [],
+"tier": 1,
+"uses": 256
+},
+{
+"id": "bone_hammer",
+"kind": "hammer",
+"name": "Bone Hammer",
+"seed": [],
+"tier": 1,
+"uses": 256
+},
+{
+"id": "calcite_hammer",
+"kind": "hammer",
+"name": "Calcite Hammer",
+"seed": [],
+"tier": 1,
+"uses": 256
+},
+{
+"id": "cherry_hammer",
+"kind": "hammer",
+"name": "Cherry Hammer",
+"seed": [],
+"tier": 0,
+"uses": 128
+},
+{
+"id": "copper_hammer",
+"kind": "hammer",
+"name": "Copper Hammer",
+"seed": [],
+"tier": 2,
+"uses": 512
+},
+{
+"id": "crimson_fungus_hammer",
+"kind": "hammer",
+"name": "Crimson Fungus Hammer",
+"seed": [],
+"tier": 1,
+"uses": 128
+},
+{
+"id": "deepslate_hammer",
+"kind": "hammer",
+"name": "Deepslate Hammer",
+"seed": [],
+"tier": 1,
+"uses": 256
+},
+{
+"id": "diamond_hammer",
+"kind": "hammer",
+"name": "Diamond Hammer",
+"seed": [],
+"tier": 3,
+"uses": 2048
+},
+{
+"id": "diorite_hammer",
+"kind": "hammer",
+"name": "Diorite Hammer",
+"seed": [],
+"tier": 1,
+"uses": 256
+},
+{
+"id": "dripstone_hammer",
+"kind": "hammer",
+"name": "Dripstone Hammer",
+"seed": [],
+"tier": 1,
+"uses": 256
+},
+{
+"id": "golden_hammer",
+"kind": "hammer",
+"name": "Golden Hammer",
+"seed": [],
+"tier": 2,
+"uses": 64
+},
+{
+"id": "granite_hammer",
+"kind": "hammer",
+"name": "Granite Hammer",
+"seed": [],
+"tier": 1,
+"uses": 256
+},
+{
+"id": "iron_hammer",
+"kind": "hammer",
+"name": "Iron Hammer",
+"seed": [],
+"tier": 2,
+"uses": 512
+},
+{
+"id": "nether_brick_hammer",
+"kind": "hammer",
+"name": "Nether Brick Hammer",
+"seed": [],
+"tier": 1,
+"uses": 256
+},
+{
+"id": "netherite_hammer",
+"kind": "hammer",
+"name": "Netherite Hammer",
+"seed": [],
+"tier": 4,
+"uses": 8192
+},
+{
+"id": "prismarine_hammer",
+"kind": "hammer",
+"name": "Prismarine Hammer",
+"seed": [],
+"tier": 1,
+"uses": 256
+},
+{
+"id": "red_nether_brick_hammer",
+"kind": "hammer",
+"name": "Red Nether Brick Hammer",
+"seed": [],
+"tier": 1,
+"uses": 256
+},
+{
+"id": "stone_hammer",
+"kind": "hammer",
+"name": "Stone Hammer",
+"seed": [],
+"tier": 1,
+"uses": 256
+},
+{
+"id": "terracotta_hammer",
+"kind": "hammer",
+"name": "Terracotta Hammer",
+"seed": [],
+"tier": 1,
+"uses": 256
+},
+{
+"id": "tuff_hammer",
+"kind": "hammer",
+"name": "Tuff Hammer",
+"seed": [],
+"tier": 1,
+"uses": 256
+},
+{
+"id": "warped_fungus_hammer",
+"kind": "hammer",
+"name": "Warped Fungus Hammer",
+"seed": [],
+"tier": 1,
+"uses": 256
+},
+{
+"id": "wooden_hammer",
+"kind": "hammer",
+"name": "Wooden Hammer",
+"seed": [],
+"tier": 0,
+"uses": 128
+},
+{
+"id": "witch_water_bucket",
+"kind": "bucket",
+"name": "Witch Water Bucket",
+"seed": [],
+"tier": 0,
+"uses": 0
+},
+{
+"id": "sea_water_bucket",
+"kind": "bucket",
+"name": "Sea Water Bucket",
+"seed": [],
+"tier": 0,
+"uses": 0
+}
+],
+"melt": [
+[
+"minecraft:andesite",
+"fired",
+"minecraft:lava",
+250
+],
+[
+"minecraft:basalt",
+"fired",
+"minecraft:lava",
+250
+],
+[
+"minecraft:blackstone",
+"fired",
+"minecraft:lava",
+250
+],
+[
+"minecraft:calcite",
+"fired",
+"minecraft:lava",
+250
+],
+[
+"minecraft:cobblestone",
+"fired",
+"minecraft:lava",
+250
+],
+[
+"exnihilosequentia:crushed_andesite",
+"fired",
+"minecraft:lava",
+200
+],
+[
+"exnihilosequentia:crushed_basalt",
+"fired",
+"minecraft:lava",
+200
+],
+[
+"exnihilosequentia:crushed_blackstone",
+"fired",
+"minecraft:lava",
+200
+],
+[
+"exnihilosequentia:crushed_calcite",
+"fired",
+"minecraft:lava",
+200
+],
+[
+"exnihilosequentia:crushed_deepslate",
+"fired",
+"minecraft:lava",
+200
+],
+[
+"exnihilosequentia:crushed_diorite",
+"fired",
+"minecraft:lava",
+200
+],
+[
+"exnihilosequentia:crushed_dripstone",
+"fired",
+"minecraft:lava",
+200
+],
+[
+"exnihilosequentia:crushed_end_stone",
+"fired",
+"minecraft:lava",
+200
+],
+[
+"exnihilosequentia:crushed_granite",
+"fired",
+"minecraft:lava",
+200
+],
+[
+"exnihilosequentia:crushed_netherrack",
+"fired",
+"minecraft:lava",
+200
+],
+[
+"exnihilosequentia:crushed_tuff",
+"fired",
+"minecraft:lava",
+200
+],
+[
+"minecraft:deepslate",
+"fired",
+"minecraft:lava",
+250
+],
+[
+"minecraft:diorite",
+"fired",
+"minecraft:lava",
+250
+],
+[
+"minecraft:dripstone_block",
+"fired",
+"minecraft:lava",
+250
+],
+[
+"exnihilosequentia:dust",
+"fired",
+"minecraft:lava",
+50
+],
+[
+"minecraft:end_stone",
+"fired",
+"minecraft:lava",
+250
+],
+[
+"minecraft:granite",
+"fired",
+"minecraft:lava",
+250
+],
+[
+"minecraft:gravel",
+"fired",
+"minecraft:lava",
+200
+],
+[
+"#minecraft:leaves",
+"wood",
+"minecraft:water",
+250
+],
+[
+"minecraft:netherrack",
+"fired",
+"minecraft:lava",
+1000
+],
+[
+"minecraft:obsidian",
+"fired",
+"minecraft:lava",
+1000
+],
+[
+"minecraft:sand",
+"fired",
+"minecraft:lava",
+100
+],
+[
+"#minecraft:saplings",
+"wood",
+"minecraft:water",
+250
+],
+[
+"minecraft:stone",
+"fired",
+"minecraft:lava",
+250
+],
+[
+"minecraft:tuff",
+"fired",
+"minecraft:lava",
+250
+]
+],
+"mineable": {
+"crook": [
+"#minecraft:leaves",
+"exnihilosequentia:infesting_leaves",
+"exnihilosequentia:infested_leaves"
+],
+"hammer": [
+"minecraft:gravel",
+"minecraft:sand",
+"minecraft:tube_coral_block",
+"minecraft:brain_coral_block",
+"minecraft:bubble_coral_block",
+"minecraft:fire_coral_block",
+"minecraft:horn_coral_block",
+"minecraft:tube_coral",
+"minecraft:brain_coral",
+"minecraft:bubble_coral",
+"minecraft:fire_coral",
+"minecraft:horn_coral",
+"exnihilosequentia:stone_barrel",
+"exnihilosequentia:fired_crucible",
+"#minecraft:mineable/pickaxe"
+]
+},
+"recipes": {
+"acacia_barrel": {
+"category": "misc",
+"key": {
+"-": "minecraft:acacia_slab",
+"x": "minecraft:acacia_planks"
+},
+"pattern": [
+"x x",
+"x x",
+"x-x"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:acacia_barrel"
+},
+"type": "minecraft:crafting_shaped"
+},
+"acacia_crucible": {
+"category": "misc",
+"key": {
+"c": "minecraft:acacia_log",
+"l": "minecraft:acacia_slab",
+"s": "minecraft:stick"
+},
+"pattern": [
+"c c",
+"clc",
+"s s"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:acacia_crucible"
+},
+"type": "minecraft:crafting_shaped"
+},
+"acacia_sieve": {
+"category": "misc",
+"key": {
+"l": "minecraft:acacia_slab",
+"p": "minecraft:acacia_planks",
+"s": "minecraft:stick"
+},
+"pattern": [
+"p p",
+"plp",
+"s s"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:acacia_sieve"
+},
+"type": "minecraft:crafting_shaped"
+},
+"andesite": {
+"category": "misc",
+"key": {
+"x": "exnihilosequentia:andesite_pebble"
+},
+"pattern": [
+"xx",
+"xx"
+],
+"result": {
+"count": 1,
+"id": "minecraft:andesite"
+},
+"type": "minecraft:crafting_shaped"
+},
+"andesite_crook": {
+"category": "misc",
+"key": {
+"x": "exnihilosequentia:andesite_pebble"
+},
+"pattern": [
+"xx",
+" x",
+" x"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:andesite_crook"
+},
+"type": "minecraft:crafting_shaped"
+},
+"andesite_hammer": {
+"category": "misc",
+"key": {
+"-": "minecraft:stick",
+"x": "minecraft:andesite"
+},
+"pattern": [
+" x ",
+" -x",
+"-  "
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:andesite_hammer"
+},
+"type": "minecraft:crafting_shaped"
+},
+"bamboo_barrel": {
+"category": "misc",
+"key": {
+"-": "minecraft:bamboo_slab",
+"x": "minecraft:bamboo_planks"
+},
+"pattern": [
+"x x",
+"x x",
+"x-x"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:bamboo_barrel"
+},
+"type": "minecraft:crafting_shaped"
+},
+"bamboo_crook": {
+"category": "misc",
+"key": {
+"x": "minecraft:bamboo"
+},
+"pattern": [
+"xx",
+" x",
+" x"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:bamboo_crook"
+},
+"type": "minecraft:crafting_shaped"
+},
+"bamboo_crucible": {
+"category": "misc",
+"key": {
+"c": "minecraft:bamboo_block",
+"l": "minecraft:bamboo_slab",
+"s": "minecraft:stick"
+},
+"pattern": [
+"c c",
+"clc",
+"s s"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:bamboo_crucible"
+},
+"type": "minecraft:crafting_shaped"
+},
+"bamboo_hammer": {
+"category": "misc",
+"key": {
+"-": "minecraft:stick",
+"x": "minecraft:bamboo"
+},
+"pattern": [
+" x ",
+" -x",
+"-  "
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:bamboo_hammer"
+},
+"type": "minecraft:crafting_shaped"
+},
+"bamboo_sieve": {
+"category": "misc",
+"key": {
+"l": "minecraft:bamboo_slab",
+"p": "minecraft:bamboo_planks",
+"s": "minecraft:stick"
+},
+"pattern": [
+"p p",
+"plp",
+"s s"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:bamboo_sieve"
+},
+"type": "minecraft:crafting_shaped"
+},
+"basalt": {
+"category": "misc",
+"key": {
+"x": "exnihilosequentia:basalt_pebble"
+},
+"pattern": [
+"xx",
+"xx"
+],
+"result": {
+"count": 1,
+"id": "minecraft:basalt"
+},
+"type": "minecraft:crafting_shaped"
+},
+"basalt_crook": {
+"category": "misc",
+"key": {
+"x": "exnihilosequentia:basalt_pebble"
+},
+"pattern": [
+"xx",
+" x",
+" x"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:basalt_crook"
+},
+"type": "minecraft:crafting_shaped"
+},
+"basalt_hammer": {
+"category": "misc",
+"key": {
+"-": "minecraft:stick",
+"x": "minecraft:basalt"
+},
+"pattern": [
+" x ",
+" -x",
+"-  "
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:basalt_hammer"
+},
+"type": "minecraft:crafting_shaped"
+},
+"beehive": {
+"category": "misc",
+"key": {
+"f": "exnihilosequentia:beehive_frame",
+"x": "#minecraft:planks"
+},
+"pattern": [
+"xxx",
+"fff",
+"xxx"
+],
+"result": {
+"count": 1,
+"id": "minecraft:beehive"
+},
+"type": "minecraft:crafting_shaped"
+},
+"beehive_frame": {
+"category": "misc",
+"key": {
+"f": "minecraft:string",
+"x": "minecraft:stick"
+},
+"pattern": [
+"xxx",
+"xfx",
+"xxx"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:beehive_frame"
+},
+"type": "minecraft:crafting_shaped"
+},
+"birch_barrel": {
+"category": "misc",
+"key": {
+"-": "minecraft:birch_slab",
+"x": "minecraft:birch_planks"
+},
+"pattern": [
+"x x",
+"x x",
+"x-x"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:birch_barrel"
+},
+"type": "minecraft:crafting_shaped"
+},
+"birch_crucible": {
+"category": "misc",
+"key": {
+"c": "minecraft:birch_log",
+"l": "minecraft:birch_slab",
+"s": "minecraft:stick"
+},
+"pattern": [
+"c c",
+"clc",
+"s s"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:birch_crucible"
+},
+"type": "minecraft:crafting_shaped"
+},
+"birch_sieve": {
+"category": "misc",
+"key": {
+"l": "minecraft:birch_slab",
+"p": "minecraft:birch_planks",
+"s": "minecraft:stick"
+},
+"pattern": [
+"p p",
+"plp",
+"s s"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:birch_sieve"
+},
+"type": "minecraft:crafting_shaped"
+},
+"blackstone": {
+"category": "misc",
+"key": {
+"x": "exnihilosequentia:blackstone_pebble"
+},
+"pattern": [
+"xx",
+"xx"
+],
+"result": {
+"count": 1,
+"id": "minecraft:blackstone"
+},
+"type": "minecraft:crafting_shaped"
+},
+"blackstone_crook": {
+"category": "misc",
+"key": {
+"x": "exnihilosequentia:blackstone_pebble"
+},
+"pattern": [
+"xx",
+" x",
+" x"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:blackstone_crook"
+},
+"type": "minecraft:crafting_shaped"
+},
+"blackstone_hammer": {
+"category": "misc",
+"key": {
+"-": "minecraft:stick",
+"x": "minecraft:blackstone"
+},
+"pattern": [
+" x ",
+" -x",
+"-  "
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:blackstone_hammer"
+},
+"type": "minecraft:crafting_shaped"
+},
+"bone_crook": {
+"category": "misc",
+"key": {
+"x": "minecraft:bone"
+},
+"pattern": [
+"xx",
+" x",
+" x"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:bone_crook"
+},
+"type": "minecraft:crafting_shaped"
+},
+"calcite": {
+"category": "misc",
+"key": {
+"x": "exnihilosequentia:calcite_pebble"
+},
+"pattern": [
+"xx",
+"xx"
+],
+"result": {
+"count": 1,
+"id": "minecraft:calcite"
+},
+"type": "minecraft:crafting_shaped"
+},
+"calcite_crook": {
+"category": "misc",
+"key": {
+"x": "exnihilosequentia:calcite_pebble"
+},
+"pattern": [
+"xx",
+" x",
+" x"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:calcite_crook"
+},
+"type": "minecraft:crafting_shaped"
+},
+"calcite_hammer": {
+"category": "misc",
+"key": {
+"-": "minecraft:stick",
+"x": "minecraft:calcite"
+},
+"pattern": [
+" x ",
+" -x",
+"-  "
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:calcite_hammer"
+},
+"type": "minecraft:crafting_shaped"
+},
+"cherry_barrel": {
+"category": "misc",
+"key": {
+"-": "minecraft:cherry_slab",
+"x": "minecraft:cherry_planks"
+},
+"pattern": [
+"x x",
+"x x",
+"x-x"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:cherry_barrel"
+},
+"type": "minecraft:crafting_shaped"
+},
+"cherry_crook": {
+"category": "misc",
+"key": {
+"x": "minecraft:cherry_planks"
+},
+"pattern": [
+"xx",
+" x",
+" x"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:cherry_crook"
+},
+"type": "minecraft:crafting_shaped"
+},
+"cherry_crucible": {
+"category": "misc",
+"key": {
+"c": "minecraft:cherry_log",
+"l": "minecraft:cherry_slab",
+"s": "minecraft:stick"
+},
+"pattern": [
+"c c",
+"clc",
+"s s"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:cherry_crucible"
+},
+"type": "minecraft:crafting_shaped"
+},
+"cherry_hammer": {
+"category": "misc",
+"key": {
+"-": "minecraft:stick",
+"x": "minecraft:cherry_planks"
+},
+"pattern": [
+" x ",
+" -x",
+"-  "
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:cherry_hammer"
+},
+"type": "minecraft:crafting_shaped"
+},
+"cherry_sieve": {
+"category": "misc",
+"key": {
+"l": "minecraft:cherry_slab",
+"p": "minecraft:cherry_planks",
+"s": "minecraft:stick"
+},
+"pattern": [
+"p p",
+"plp",
+"s s"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:cherry_sieve"
+},
+"type": "minecraft:crafting_shaped"
+},
+"cobblestone": {
+"category": "misc",
+"key": {
+"x": "exnihilosequentia:stone_pebble"
+},
+"pattern": [
+"xx",
+"xx"
+],
+"result": {
+"count": 1,
+"id": "minecraft:cobblestone"
+},
+"type": "minecraft:crafting_shaped"
+},
+"cooked_silkworm": {
+"category": "misc",
+"cookingtime": 200,
+"experience": 0.1,
+"ingredient": "exnihilosequentia:silkworm",
+"result": {
+"count": 1,
+"id": "exnihilosequentia:cooked_silkworm"
+},
+"type": "minecraft:smelting"
+},
+"cooked_silkworm_blast": {
+"category": "misc",
+"cookingtime": 100,
+"experience": 0.1,
+"ingredient": "exnihilosequentia:silkworm",
+"result": {
+"count": 1,
+"id": "exnihilosequentia:cooked_silkworm"
+},
+"type": "minecraft:blasting"
+},
+"cooked_silkworm_from_campfire": {
+"category": "misc",
+"cookingtime": 600,
+"experience": 0.1,
+"ingredient": "exnihilosequentia:silkworm",
+"result": {
+"count": 1,
+"id": "exnihilosequentia:cooked_silkworm"
+},
+"type": "minecraft:campfire_cooking"
+},
+"cooked_silkworm_from_smoker": {
+"category": "misc",
+"cookingtime": 100,
+"experience": 0.1,
+"ingredient": "exnihilosequentia:silkworm",
+"result": {
+"count": 1,
+"id": "exnihilosequentia:cooked_silkworm"
+},
+"type": "minecraft:smoking"
+},
+"copper_crook": {
+"category": "misc",
+"key": {
+"x": "minecraft:copper_nugget"
+},
+"pattern": [
+"xx",
+" x",
+" x"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:copper_crook"
+},
+"type": "minecraft:crafting_shaped"
+},
+"copper_hammer": {
+"category": "misc",
+"key": {
+"-": "minecraft:stick",
+"x": "minecraft:copper_ingot"
+},
+"pattern": [
+" x ",
+" -x",
+"-  "
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:copper_hammer"
+},
+"type": "minecraft:crafting_shaped"
+},
+"crimson_barrel": {
+"category": "misc",
+"key": {
+"-": "minecraft:crimson_slab",
+"x": "minecraft:crimson_planks"
+},
+"pattern": [
+"x x",
+"x x",
+"x-x"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:crimson_barrel"
+},
+"type": "minecraft:crafting_shaped"
+},
+"crimson_crucible": {
+"category": "misc",
+"key": {
+"c": "minecraft:crimson_stem",
+"l": "minecraft:crimson_slab",
+"s": "minecraft:stick"
+},
+"pattern": [
+"c c",
+"clc",
+"s s"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:crimson_crucible"
+},
+"type": "minecraft:crafting_shaped"
+},
+"crimson_sieve": {
+"category": "misc",
+"key": {
+"l": "minecraft:crimson_slab",
+"p": "minecraft:crimson_planks",
+"s": "minecraft:stick"
+},
+"pattern": [
+"p p",
+"plp",
+"s s"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:crimson_sieve"
+},
+"type": "minecraft:crafting_shaped"
+},
+"crying_obsidian": {
+"category": "misc",
+"key": {
+"b": "minecraft:water_bucket",
+"o": "minecraft:obsidian"
+},
+"pattern": [
+" o ",
+"obo",
+" o "
+],
+"result": {
+"count": 1,
+"id": "minecraft:crying_obsidian"
+},
+"type": "minecraft:crafting_shaped"
+},
+"dark_oak_barrel": {
+"category": "misc",
+"key": {
+"-": "minecraft:dark_oak_slab",
+"x": "minecraft:dark_oak_planks"
+},
+"pattern": [
+"x x",
+"x x",
+"x-x"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:dark_oak_barrel"
+},
+"type": "minecraft:crafting_shaped"
+},
+"dark_oak_crucible": {
+"category": "misc",
+"key": {
+"c": "minecraft:dark_oak_log",
+"l": "minecraft:dark_oak_slab",
+"s": "minecraft:stick"
+},
+"pattern": [
+"c c",
+"clc",
+"s s"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:dark_oak_crucible"
+},
+"type": "minecraft:crafting_shaped"
+},
+"dark_oak_sieve": {
+"category": "misc",
+"key": {
+"l": "minecraft:dark_oak_slab",
+"p": "minecraft:dark_oak_planks",
+"s": "minecraft:stick"
+},
+"pattern": [
+"p p",
+"plp",
+"s s"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:dark_oak_sieve"
+},
+"type": "minecraft:crafting_shaped"
+},
+"deepslate": {
+"category": "misc",
+"key": {
+"x": "exnihilosequentia:deepslate_pebble"
+},
+"pattern": [
+"xx",
+"xx"
+],
+"result": {
+"count": 1,
+"id": "minecraft:deepslate"
+},
+"type": "minecraft:crafting_shaped"
+},
+"deepslate_crook": {
+"category": "misc",
+"key": {
+"x": "exnihilosequentia:deepslate_pebble"
+},
+"pattern": [
+"xx",
+" x",
+" x"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:deepslate_crook"
+},
+"type": "minecraft:crafting_shaped"
+},
+"deepslate_hammer": {
+"category": "misc",
+"key": {
+"-": "minecraft:stick",
+"x": "minecraft:deepslate"
+},
+"pattern": [
+" x ",
+" -x",
+"-  "
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:deepslate_hammer"
+},
+"type": "minecraft:crafting_shaped"
+},
+"diamond_crook": {
+"category": "misc",
+"key": {
+"x": "minecraft:diamond"
+},
+"pattern": [
+"xx",
+" x",
+" x"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:diamond_crook"
+},
+"type": "minecraft:crafting_shaped"
+},
+"diamond_hammer": {
+"category": "misc",
+"key": {
+"-": "minecraft:stick",
+"x": "minecraft:diamond"
+},
+"pattern": [
+" x ",
+" -x",
+"-  "
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:diamond_hammer"
+},
+"type": "minecraft:crafting_shaped"
+},
+"diorite": {
+"category": "misc",
+"key": {
+"x": "exnihilosequentia:diorite_pebble"
+},
+"pattern": [
+"xx",
+"xx"
+],
+"result": {
+"count": 1,
+"id": "minecraft:diorite"
+},
+"type": "minecraft:crafting_shaped"
+},
+"diorite_crook": {
+"category": "misc",
+"key": {
+"x": "exnihilosequentia:diorite_pebble"
+},
+"pattern": [
+"xx",
+" x",
+" x"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:diorite_crook"
+},
+"type": "minecraft:crafting_shaped"
+},
+"diorite_hammer": {
+"category": "misc",
+"key": {
+"-": "minecraft:stick",
+"x": "minecraft:diorite"
+},
+"pattern": [
+" x ",
+" -x",
+"-  "
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:diorite_hammer"
+},
+"type": "minecraft:crafting_shaped"
+},
+"dripstone_block": {
+"category": "misc",
+"key": {
+"x": "exnihilosequentia:dripstone_pebble"
+},
+"pattern": [
+"xx",
+"xx"
+],
+"result": {
+"count": 1,
+"id": "minecraft:dripstone_block"
+},
+"type": "minecraft:crafting_shaped"
+},
+"dripstone_crook": {
+"category": "misc",
+"key": {
+"x": "exnihilosequentia:dripstone_pebble"
+},
+"pattern": [
+"xx",
+" x",
+" x"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:dripstone_crook"
+},
+"type": "minecraft:crafting_shaped"
+},
+"dripstone_hammer": {
+"category": "misc",
+"key": {
+"-": "minecraft:stick",
+"x": "minecraft:dripstone_block"
+},
+"pattern": [
+" x ",
+" -x",
+"-  "
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:dripstone_hammer"
+},
+"type": "minecraft:crafting_shaped"
+},
+"end_stone": {
+"category": "misc",
+"key": {
+"x": "exnihilosequentia:end_stone_pebble"
+},
+"pattern": [
+"xx",
+"xx"
+],
+"result": {
+"count": 1,
+"id": "minecraft:end_stone"
+},
+"type": "minecraft:crafting_shaped"
+},
+"fired_crucible": {
+"category": "misc",
+"cookingtime": 200,
+"experience": 0.7,
+"ingredient": "exnihilosequentia:unfired_crucible",
+"result": {
+"count": 1,
+"id": "exnihilosequentia:fired_crucible"
+},
+"type": "minecraft:smelting"
+},
+"fired_crucible_blast": {
+"category": "misc",
+"cookingtime": 100,
+"experience": 0.7,
+"ingredient": "exnihilosequentia:unfired_crucible",
+"result": {
+"count": 1,
+"id": "exnihilosequentia:fired_crucible"
+},
+"type": "minecraft:blasting"
+},
+"gilded_blackstone": {
+"category": "misc",
+"key": {
+"g": "minecraft:raw_gold",
+"x": "exnihilosequentia:blackstone_pebble"
+},
+"pattern": [
+"xxx",
+"xgx",
+"xxx"
+],
+"result": {
+"count": 1,
+"id": "minecraft:gilded_blackstone"
+},
+"type": "minecraft:crafting_shaped"
+},
+"golden_crook": {
+"category": "misc",
+"key": {
+"x": "minecraft:gold_nugget"
+},
+"pattern": [
+"xx",
+" x",
+" x"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:golden_crook"
+},
+"type": "minecraft:crafting_shaped"
+},
+"golden_hammer": {
+"category": "misc",
+"key": {
+"-": "minecraft:stick",
+"x": "minecraft:gold_ingot"
+},
+"pattern": [
+" x ",
+" -x",
+"-  "
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:golden_hammer"
+},
+"type": "minecraft:crafting_shaped"
+},
+"granite": {
+"category": "misc",
+"key": {
+"x": "exnihilosequentia:granite_pebble"
+},
+"pattern": [
+"xx",
+"xx"
+],
+"result": {
+"count": 1,
+"id": "minecraft:granite"
+},
+"type": "minecraft:crafting_shaped"
+},
+"granite_crook": {
+"category": "misc",
+"key": {
+"x": "exnihilosequentia:granite_pebble"
+},
+"pattern": [
+"xx",
+" x",
+" x"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:granite_crook"
+},
+"type": "minecraft:crafting_shaped"
+},
+"granite_hammer": {
+"category": "misc",
+"key": {
+"-": "minecraft:stick",
+"x": "minecraft:granite"
+},
+"pattern": [
+" x ",
+" -x",
+"-  "
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:granite_hammer"
+},
+"type": "minecraft:crafting_shaped"
+},
+"iron_crook": {
+"category": "misc",
+"key": {
+"x": "minecraft:iron_nugget"
+},
+"pattern": [
+"xx",
+" x",
+" x"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:iron_crook"
+},
+"type": "minecraft:crafting_shaped"
+},
+"iron_hammer": {
+"category": "misc",
+"key": {
+"-": "minecraft:stick",
+"x": "minecraft:iron_ingot"
+},
+"pattern": [
+" x ",
+" -x",
+"-  "
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:iron_hammer"
+},
+"type": "minecraft:crafting_shaped"
+},
+"jungle_barrel": {
+"category": "misc",
+"key": {
+"-": "minecraft:jungle_slab",
+"x": "minecraft:jungle_planks"
+},
+"pattern": [
+"x x",
+"x x",
+"x-x"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:jungle_barrel"
+},
+"type": "minecraft:crafting_shaped"
+},
+"jungle_crucible": {
+"category": "misc",
+"key": {
+"c": "minecraft:jungle_log",
+"l": "minecraft:jungle_slab",
+"s": "minecraft:stick"
+},
+"pattern": [
+"c c",
+"clc",
+"s s"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:jungle_crucible"
+},
+"type": "minecraft:crafting_shaped"
+},
+"jungle_sieve": {
+"category": "misc",
+"key": {
+"l": "minecraft:jungle_slab",
+"p": "minecraft:jungle_planks",
+"s": "minecraft:stick"
+},
+"pattern": [
+"p p",
+"plp",
+"s s"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:jungle_sieve"
+},
+"type": "minecraft:crafting_shaped"
+},
+"mangrove_barrel": {
+"category": "misc",
+"key": {
+"-": "minecraft:mangrove_slab",
+"x": "minecraft:mangrove_planks"
+},
+"pattern": [
+"x x",
+"x x",
+"x-x"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:mangrove_barrel"
+},
+"type": "minecraft:crafting_shaped"
+},
+"mangrove_crucible": {
+"category": "misc",
+"key": {
+"c": "minecraft:mangrove_log",
+"l": "minecraft:mangrove_slab",
+"s": "minecraft:stick"
+},
+"pattern": [
+"c c",
+"clc",
+"s s"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:mangrove_crucible"
+},
+"type": "minecraft:crafting_shaped"
+},
+"mangrove_sieve": {
+"category": "misc",
+"key": {
+"l": "minecraft:mangrove_slab",
+"p": "minecraft:mangrove_planks",
+"s": "minecraft:stick"
+},
+"pattern": [
+"p p",
+"plp",
+"s s"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:mangrove_sieve"
+},
+"type": "minecraft:crafting_shaped"
+},
+"nether_brick_crook": {
+"category": "misc",
+"key": {
+"x": "minecraft:nether_bricks"
+},
+"pattern": [
+"xx",
+" x",
+" x"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:nether_brick_crook"
+},
+"type": "minecraft:crafting_shaped"
+},
+"nether_brick_hammer": {
+"category": "misc",
+"key": {
+"-": "minecraft:stick",
+"x": "minecraft:nether_bricks"
+},
+"pattern": [
+" x ",
+" -x",
+"-  "
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:nether_brick_hammer"
+},
+"type": "minecraft:crafting_shaped"
+},
+"netherrack": {
+"category": "misc",
+"key": {
+"x": "exnihilosequentia:netherrack_pebble"
+},
+"pattern": [
+"xx",
+"xx"
+],
+"result": {
+"count": 1,
+"id": "minecraft:netherrack"
+},
+"type": "minecraft:crafting_shaped"
+},
+"oak_barrel": {
+"category": "misc",
+"key": {
+"-": "minecraft:oak_slab",
+"x": "minecraft:oak_planks"
+},
+"pattern": [
+"x x",
+"x x",
+"x-x"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:oak_barrel"
+},
+"type": "minecraft:crafting_shaped"
+},
+"oak_crucible": {
+"category": "misc",
+"key": {
+"c": "minecraft:oak_log",
+"l": "minecraft:oak_slab",
+"s": "minecraft:stick"
+},
+"pattern": [
+"c c",
+"clc",
+"s s"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:oak_crucible"
+},
+"type": "minecraft:crafting_shaped"
+},
+"oak_sieve": {
+"category": "misc",
+"key": {
+"l": "minecraft:oak_slab",
+"p": "minecraft:oak_planks",
+"s": "minecraft:stick"
+},
+"pattern": [
+"p p",
+"plp",
+"s s"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:oak_sieve"
+},
+"type": "minecraft:crafting_shaped"
+},
+"porcelain_clay": {
+"category": "misc",
+"ingredients": [
+"minecraft:clay_ball",
+"minecraft:bone_meal"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:porcelain_clay"
+},
+"type": "minecraft:crafting_shapeless"
+},
+"red_nether_brick_crook": {
+"category": "misc",
+"key": {
+"x": "minecraft:red_nether_bricks"
+},
+"pattern": [
+"xx",
+" x",
+" x"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:red_nether_brick_crook"
+},
+"type": "minecraft:crafting_shaped"
+},
+"red_nether_brick_hammer": {
+"category": "misc",
+"key": {
+"-": "minecraft:stick",
+"x": "minecraft:red_nether_bricks"
+},
+"pattern": [
+" x ",
+" -x",
+"-  "
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:red_nether_brick_hammer"
+},
+"type": "minecraft:crafting_shaped"
+},
+"spruce_barrel": {
+"category": "misc",
+"key": {
+"-": "minecraft:spruce_slab",
+"x": "minecraft:spruce_planks"
+},
+"pattern": [
+"x x",
+"x x",
+"x-x"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:spruce_barrel"
+},
+"type": "minecraft:crafting_shaped"
+},
+"spruce_crucible": {
+"category": "misc",
+"key": {
+"c": "minecraft:spruce_log",
+"l": "minecraft:spruce_slab",
+"s": "minecraft:stick"
+},
+"pattern": [
+"c c",
+"clc",
+"s s"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:spruce_crucible"
+},
+"type": "minecraft:crafting_shaped"
+},
+"spruce_sieve": {
+"category": "misc",
+"key": {
+"l": "minecraft:spruce_slab",
+"p": "minecraft:spruce_planks",
+"s": "minecraft:stick"
+},
+"pattern": [
+"p p",
+"plp",
+"s s"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:spruce_sieve"
+},
+"type": "minecraft:crafting_shaped"
+},
+"stone_barrel": {
+"category": "misc",
+"key": {
+"-": "minecraft:stone_slab",
+"x": "minecraft:stone"
+},
+"pattern": [
+"x x",
+"x x",
+"x-x"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:stone_barrel"
+},
+"type": "minecraft:crafting_shaped"
+},
+"stone_crook": {
+"category": "misc",
+"key": {
+"x": "exnihilosequentia:stone_pebble"
+},
+"pattern": [
+"xx",
+" x",
+" x"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:stone_crook"
+},
+"type": "minecraft:crafting_shaped"
+},
+"stone_hammer": {
+"category": "misc",
+"key": {
+"-": "minecraft:stick",
+"x": "minecraft:cobblestone"
+},
+"pattern": [
+" x ",
+" -x",
+"-  "
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:stone_hammer"
+},
+"type": "minecraft:crafting_shaped"
+},
+"string_mesh": {
+"category": "misc",
+"key": {
+"i": "minecraft:string"
+},
+"pattern": [
+"iii",
+"iii",
+"iii"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:string_mesh"
+},
+"type": "minecraft:crafting_shaped"
+},
+"terracotta_crook": {
+"category": "misc",
+"key": {
+"x": "minecraft:terracotta"
+},
+"pattern": [
+"xx",
+" x",
+" x"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:terracotta_crook"
+},
+"type": "minecraft:crafting_shaped"
+},
+"terracotta_hammer": {
+"category": "misc",
+"key": {
+"-": "minecraft:stick",
+"x": "minecraft:terracotta"
+},
+"pattern": [
+" x ",
+" -x",
+"-  "
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:terracotta_hammer"
+},
+"type": "minecraft:crafting_shaped"
+},
+"tuff": {
+"category": "misc",
+"key": {
+"x": "exnihilosequentia:tuff_pebble"
+},
+"pattern": [
+"xx",
+"xx"
+],
+"result": {
+"count": 1,
+"id": "minecraft:tuff"
+},
+"type": "minecraft:crafting_shaped"
+},
+"tuff_crook": {
+"category": "misc",
+"key": {
+"x": "exnihilosequentia:tuff_pebble"
+},
+"pattern": [
+"xx",
+" x",
+" x"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:tuff_crook"
+},
+"type": "minecraft:crafting_shaped"
+},
+"tuff_hammer": {
+"category": "misc",
+"key": {
+"-": "minecraft:stick",
+"x": "minecraft:tuff"
+},
+"pattern": [
+" x ",
+" -x",
+"-  "
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:tuff_hammer"
+},
+"type": "minecraft:crafting_shaped"
+},
+"unfired_crucible": {
+"category": "misc",
+"key": {
+"c": "exnihilosequentia:porcelain_clay"
+},
+"pattern": [
+"c c",
+"c c",
+"ccc"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:unfired_crucible"
+},
+"type": "minecraft:crafting_shaped"
+},
+"warped_barrel": {
+"category": "misc",
+"key": {
+"-": "minecraft:warped_slab",
+"x": "minecraft:warped_planks"
+},
+"pattern": [
+"x x",
+"x x",
+"x-x"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:warped_barrel"
+},
+"type": "minecraft:crafting_shaped"
+},
+"warped_crucible": {
+"category": "misc",
+"key": {
+"c": "minecraft:warped_stem",
+"l": "minecraft:warped_slab",
+"s": "minecraft:stick"
+},
+"pattern": [
+"c c",
+"clc",
+"s s"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:warped_crucible"
+},
+"type": "minecraft:crafting_shaped"
+},
+"warped_sieve": {
+"category": "misc",
+"key": {
+"l": "minecraft:warped_slab",
+"p": "minecraft:warped_planks",
+"s": "minecraft:stick"
+},
+"pattern": [
+"p p",
+"plp",
+"s s"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:warped_sieve"
+},
+"type": "minecraft:crafting_shaped"
+},
+"wooden_crook": {
+"category": "misc",
+"key": {
+"x": "minecraft:stick"
+},
+"pattern": [
+"xx",
+" x",
+" x"
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:wooden_crook"
+},
+"type": "minecraft:crafting_shaped"
+},
+"wooden_hammer": {
+"category": "misc",
+"key": {
+"-": "minecraft:stick",
+"x": "#minecraft:planks"
+},
+"pattern": [
+" x ",
+" -x",
+"-  "
+],
+"result": {
+"count": 1,
+"id": "exnihilosequentia:wooden_hammer"
+},
+"type": "minecraft:crafting_shaped"
+}
+},
+"sift": [
+[
+"minecraft:acacia_leaves",
+"string",
+false,
+"minecraft:acacia_sapling",
+500
+],
+[
+"minecraft:acacia_leaves",
+"flint",
+false,
+"minecraft:acacia_sapling",
+1000
+],
+[
+"minecraft:acacia_leaves",
+"iron",
+false,
+"minecraft:acacia_sapling",
+1500
+],
+[
+"minecraft:acacia_leaves",
+"diamond",
+false,
+"minecraft:acacia_sapling",
+2000
+],
+[
+"#minecraft:leaves",
+"string",
+false,
+"minecraft:apple",
+500
+],
+[
+"#minecraft:leaves",
+"flint",
+false,
+"minecraft:apple",
+1000
+],
+[
+"#minecraft:leaves",
+"iron",
+false,
+"minecraft:apple",
+1500
+],
+[
+"#minecraft:leaves",
+"diamond",
+false,
+"minecraft:apple",
+2000
+],
+[
+"minecraft:birch_leaves",
+"string",
+false,
+"minecraft:birch_sapling",
+500
+],
+[
+"minecraft:birch_leaves",
+"flint",
+false,
+"minecraft:birch_sapling",
+1000
+],
+[
+"minecraft:birch_leaves",
+"iron",
+false,
+"minecraft:birch_sapling",
+1500
+],
+[
+"minecraft:birch_leaves",
+"diamond",
+false,
+"minecraft:birch_sapling",
+2000
+],
+[
+"minecraft:cherry_leaves",
+"string",
+false,
+"minecraft:cherry_sapling",
+500
+],
+[
+"minecraft:cherry_leaves",
+"flint",
+false,
+"minecraft:cherry_sapling",
+1000
+],
+[
+"minecraft:cherry_leaves",
+"iron",
+false,
+"minecraft:cherry_sapling",
+1500
+],
+[
+"minecraft:cherry_leaves",
+"diamond",
+false,
+"minecraft:cherry_sapling",
+2000
+],
+[
+"minecraft:dark_oak_leaves",
+"string",
+false,
+"minecraft:dark_oak_sapling",
+500
+],
+[
+"minecraft:dark_oak_leaves",
+"flint",
+false,
+"minecraft:dark_oak_sapling",
+1000
+],
+[
+"minecraft:dark_oak_leaves",
+"iron",
+false,
+"minecraft:dark_oak_sapling",
+1500
+],
+[
+"minecraft:dark_oak_leaves",
+"diamond",
+false,
+"minecraft:dark_oak_sapling",
+2000
+],
+[
+"minecraft:coarse_dirt",
+"string",
+false,
+"minecraft:dirt",
+10000
+],
+[
+"minecraft:coarse_dirt",
+"string",
+false,
+"minecraft:dirt",
+4000
+],
+[
+"#minecraft:leaves",
+"string",
+false,
+"minecraft:golden_apple",
+10
+],
+[
+"#minecraft:leaves",
+"flint",
+false,
+"minecraft:golden_apple",
+30
+],
+[
+"#minecraft:leaves",
+"iron",
+false,
+"minecraft:golden_apple",
+50
+],
+[
+"#minecraft:leaves",
+"diamond",
+false,
+"minecraft:golden_apple",
+100
+],
+[
+"minecraft:coarse_dirt",
+"string",
+false,
+"minecraft:gravel",
+4000
+],
+[
+"minecraft:jungle_leaves",
+"string",
+false,
+"minecraft:jungle_sapling",
+250
+],
+[
+"minecraft:jungle_leaves",
+"flint",
+false,
+"minecraft:jungle_sapling",
+500
+],
+[
+"minecraft:jungle_leaves",
+"iron",
+false,
+"minecraft:jungle_sapling",
+750
+],
+[
+"minecraft:jungle_leaves",
+"diamond",
+false,
+"minecraft:jungle_sapling",
+1000
+],
+[
+"minecraft:mangrove_leaves",
+"string",
+false,
+"minecraft:mangrove_propagule",
+500
+],
+[
+"minecraft:mangrove_leaves",
+"flint",
+false,
+"minecraft:mangrove_propagule",
+1000
+],
+[
+"minecraft:mangrove_leaves",
+"iron",
+false,
+"minecraft:mangrove_propagule",
+1500
+],
+[
+"minecraft:mangrove_leaves",
+"diamond",
+false,
+"minecraft:mangrove_propagule",
+2000
+],
+[
+"minecraft:oak_leaves",
+"string",
+false,
+"minecraft:oak_sapling",
+500
+],
+[
+"minecraft:oak_leaves",
+"flint",
+false,
+"minecraft:oak_sapling",
+1000
+],
+[
+"minecraft:oak_leaves",
+"iron",
+false,
+"minecraft:oak_sapling",
+1500
+],
+[
+"minecraft:oak_leaves",
+"diamond",
+false,
+"minecraft:oak_sapling",
+2000
+],
+[
+"#minecraft:leaves",
+"string",
+false,
+"exnihilosequentia:silkworm",
+250
+],
+[
+"#minecraft:leaves",
+"flint",
+false,
+"exnihilosequentia:silkworm",
+500
+],
+[
+"#minecraft:leaves",
+"iron",
+false,
+"exnihilosequentia:silkworm",
+1000
+],
+[
+"#minecraft:leaves",
+"diamond",
+false,
+"exnihilosequentia:silkworm",
+2000
+],
+[
+"minecraft:spruce_leaves",
+"string",
+false,
+"minecraft:spruce_sapling",
+500
+],
+[
+"minecraft:spruce_leaves",
+"flint",
+false,
+"minecraft:spruce_sapling",
+1000
+],
+[
+"minecraft:spruce_leaves",
+"iron",
+false,
+"minecraft:spruce_sapling",
+1500
+],
+[
+"minecraft:spruce_leaves",
+"diamond",
+false,
+"minecraft:spruce_sapling",
+2000
+],
+[
+"minecraft:dirt",
+"string",
+false,
+"minecraft:cactus",
+750
+],
+[
+"minecraft:dirt",
+"string",
+false,
+"minecraft:sunflower",
+500
+],
+[
+"minecraft:dirt",
+"string",
+false,
+"minecraft:fern",
+1500
+],
+[
+"minecraft:dirt",
+"string",
+false,
+"minecraft:sweet_berries",
+1000
+],
+[
+"minecraft:dirt",
+"string",
+false,
+"minecraft:cocoa_beans",
+500
+],
+[
+"minecraft:dirt",
+"string",
+false,
+"minecraft:oak_sapling",
+750
+],
+[
+"minecraft:dirt",
+"string",
+false,
+"minecraft:cherry_sapling",
+750
+],
+[
+"minecraft:dirt",
+"string",
+false,
+"minecraft:spruce_sapling",
+750
+],
+[
+"minecraft:dirt",
+"string",
+false,
+"minecraft:birch_sapling",
+750
+],
+[
+"minecraft:dirt",
+"string",
+false,
+"minecraft:jungle_sapling",
+750
+],
+[
+"minecraft:dirt",
+"string",
+false,
+"minecraft:acacia_sapling",
+750
+],
+[
+"minecraft:dirt",
+"string",
+false,
+"minecraft:dark_oak_sapling",
+750
+],
+[
+"minecraft:dirt",
+"string",
+false,
+"minecraft:rooted_dirt",
+4000
+],
+[
+"minecraft:mud",
+"string",
+false,
+"minecraft:sugar_cane",
+1000
+],
+[
+"minecraft:mud",
+"string",
+false,
+"minecraft:mangrove_propagule",
+1500
+],
+[
+"minecraft:mud",
+"string",
+false,
+"exnihilosequentia:mycelium_spores",
+2000
+],
+[
+"minecraft:mud",
+"string",
+false,
+"thermal:slime_mushroom_spores",
+2500
+],
+[
+"minecraft:rooted_dirt",
+"string",
+false,
+"minecraft:potato",
+1500
+],
+[
+"minecraft:rooted_dirt",
+"string",
+false,
+"minecraft:carrot",
+1500
+],
+[
+"minecraft:rooted_dirt",
+"string",
+false,
+"minecraft:beetroot_seeds",
+1500
+],
+[
+"minecraft:rooted_dirt",
+"string",
+false,
+"exnihilosequentia:grass_seeds",
+1500
+],
+[
+"minecraft:rooted_dirt",
+"string",
+false,
+"minecraft:bamboo",
+1500
+],
+[
+"minecraft:rooted_dirt",
+"string",
+false,
+"minecraft:wheat_seeds",
+1500
+],
+[
+"minecraft:rooted_dirt",
+"string",
+false,
+"minecraft:pumpkin_seeds",
+1000
+],
+[
+"minecraft:rooted_dirt",
+"string",
+false,
+"minecraft:melon_seeds",
+1000
+],
+[
+"minecraft:rooted_dirt",
+"string",
+false,
+"kubejs:moss_ball",
+500
+],
+[
+"minecraft:rooted_dirt",
+"string",
+false,
+"thermal:flax_seeds",
+1500
+],
+[
+"minecraft:rooted_dirt",
+"string",
+false,
+"farmersdelight:rice_panicle",
+500
+],
+[
+"minecraft:sand",
+"string",
+true,
+"exnihilosequentia:brain_coral_larva",
+500
+],
+[
+"minecraft:sand",
+"string",
+true,
+"exnihilosequentia:tube_coral_larva",
+500
+],
+[
+"minecraft:sand",
+"string",
+true,
+"exnihilosequentia:bubble_coral_larva",
+500
+],
+[
+"minecraft:sand",
+"string",
+true,
+"exnihilosequentia:horn_coral_larva",
+500
+],
+[
+"minecraft:sand",
+"string",
+true,
+"exnihilosequentia:fire_coral_larva",
+500
+],
+[
+"minecraft:sand",
+"string",
+true,
+"minecraft:sea_pickle",
+500
+],
+[
+"minecraft:sand",
+"string",
+true,
+"minecraft:kelp",
+1500
+],
+[
+"minecraft:sand",
+"string",
+true,
+"minecraft:seagrass",
+1500
+],
+[
+"minecraft:gravel",
+"string",
+false,
+"gtceu:crushed_iron_ore",
+4500
+],
+[
+"minecraft:gravel",
+"string",
+false,
+"gtceu:crushed_magnetite_ore",
+2500
+],
+[
+"minecraft:gravel",
+"string",
+false,
+"gtceu:crushed_copper_ore",
+6500
+],
+[
+"minecraft:gravel",
+"string",
+false,
+"gtceu:crushed_tin_ore",
+3000
+],
+[
+"minecraft:gravel",
+"string",
+false,
+"gtceu:crushed_sphalerite_ore",
+2500
+],
+[
+"exnihilosequentia:crushed_blackstone",
+"string",
+false,
+"gtceu:crushed_galena_ore",
+4000
+],
+[
+"exnihilosequentia:crushed_blackstone",
+"string",
+false,
+"gtceu:crushed_stibnite_ore",
+3000
+],
+[
+"minecraft:sand",
+"string",
+false,
+"minecraft:diamond",
+750
+],
+[
+"minecraft:sand",
+"string",
+false,
+"minecraft:lapis_lazuli",
+800
+],
+[
+"minecraft:sand",
+"string",
+false,
+"minecraft:amethyst_shard",
+1000
+],
+[
+"minecraft:sand",
+"string",
+false,
+"minecraft:emerald",
+500
+],
+[
+"minecraft:sand",
+"string",
+false,
+"minecraft:quartz",
+2000
+],
+[
+"exnihilosequentia:dust",
+"string",
+false,
+"minecraft:redstone",
+4000
+],
+[
+"exnihilosequentia:dust",
+"string",
+false,
+"minecraft:glowstone_dust",
+4000
+],
+[
+"exnihilosequentia:dust",
+"string",
+false,
+"gtceu:tiny_sulfur_dust",
+3000
+],
+[
+"exnihilosequentia:dust",
+"string",
+false,
+"minecraft:ender_pearl",
+500
+],
+[
+"minecraft:mycelium",
+"string",
+false,
+"minecraft:nether_wart",
+100
+],
+[
+"minecraft:mycelium",
+"string",
+false,
+"minecraft:brown_mushroom",
+500
+],
+[
+"minecraft:mycelium",
+"string",
+false,
+"minecraft:red_mushroom",
+500
+],
+[
+"minecraft:mycelium",
+"string",
+false,
+"minecraft:dirt",
+5000
+],
+[
+"minecraft:mycelium",
+"string",
+false,
+"exnihilosequentia:mycelium_spores",
+3000
+],
+[
+"exnihilosequentia:crushed_granite",
+"string",
+false,
+"exnihilosequentia:andesite_pebble",
+500
+],
+[
+"exnihilosequentia:crushed_granite",
+"string",
+false,
+"exnihilosequentia:basalt_pebble",
+500
+],
+[
+"exnihilosequentia:crushed_granite",
+"string",
+false,
+"exnihilosequentia:blackstone_pebble",
+500
+],
+[
+"exnihilosequentia:crushed_granite",
+"string",
+false,
+"exnihilosequentia:calcite_pebble",
+500
+],
+[
+"exnihilosequentia:crushed_granite",
+"string",
+false,
+"exnihilosequentia:deepslate_pebble",
+500
+],
+[
+"exnihilosequentia:crushed_granite",
+"string",
+false,
+"exnihilosequentia:diorite_pebble",
+500
+],
+[
+"exnihilosequentia:crushed_granite",
+"string",
+false,
+"exnihilosequentia:dripstone_pebble",
+500
+],
+[
+"exnihilosequentia:crushed_granite",
+"string",
+false,
+"exnihilosequentia:granite_pebble",
+500
+],
+[
+"exnihilosequentia:crushed_granite",
+"string",
+false,
+"exnihilosequentia:stone_pebble",
+500
+],
+[
+"exnihilosequentia:crushed_granite",
+"string",
+false,
+"exnihilosequentia:tuff_pebble",
+500
+],
+[
+"exnihilosequentia:crushed_diorite",
+"string",
+false,
+"exnihilosequentia:andesite_pebble",
+500
+],
+[
+"exnihilosequentia:crushed_diorite",
+"string",
+false,
+"exnihilosequentia:basalt_pebble",
+500
+],
+[
+"exnihilosequentia:crushed_diorite",
+"string",
+false,
+"exnihilosequentia:blackstone_pebble",
+500
+],
+[
+"exnihilosequentia:crushed_diorite",
+"string",
+false,
+"exnihilosequentia:calcite_pebble",
+500
+],
+[
+"exnihilosequentia:crushed_diorite",
+"string",
+false,
+"exnihilosequentia:deepslate_pebble",
+500
+],
+[
+"exnihilosequentia:crushed_diorite",
+"string",
+false,
+"exnihilosequentia:diorite_pebble",
+500
+],
+[
+"exnihilosequentia:crushed_diorite",
+"string",
+false,
+"exnihilosequentia:dripstone_pebble",
+500
+],
+[
+"exnihilosequentia:crushed_diorite",
+"string",
+false,
+"exnihilosequentia:granite_pebble",
+500
+],
+[
+"exnihilosequentia:crushed_diorite",
+"string",
+false,
+"exnihilosequentia:stone_pebble",
+500
+],
+[
+"exnihilosequentia:crushed_diorite",
+"string",
+false,
+"exnihilosequentia:tuff_pebble",
+500
+],
+[
+"exnihilosequentia:dust",
+"string",
+true,
+"xycraft_world:xychorium_gem_blue",
+7500
+],
+[
+"exnihilosequentia:dust",
+"string",
+true,
+"xycraft_world:xychorium_gem_red",
+7500
+],
+[
+"exnihilosequentia:dust",
+"string",
+true,
+"xycraft_world:xychorium_gem_green",
+7500
+],
+[
+"exnihilosequentia:dust",
+"string",
+true,
+"xycraft_world:xychorium_gem_light",
+7500
+],
+[
+"exnihilosequentia:dust",
+"string",
+true,
+"xycraft_world:xychorium_gem_dark",
+7500
+]
+]
+}

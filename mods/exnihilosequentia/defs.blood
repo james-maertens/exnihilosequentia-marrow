@@ -1,0 +1,171 @@
+namespace exnihilosequentia
+
+// Registers blocks and items. The tables come from tables_gen.blood.
+
+pub const NS: str = "exnihilosequentia"
+
+pub const K_ITEM: u8 = 0u8
+pub const K_HAMMER: u8 = 1u8
+pub const K_CROOK: u8 = 2u8
+pub const K_MESH: u8 = 3u8
+pub const K_BUCKET: u8 = 5u8
+
+pub const B_CRUSHED: u8 = 0u8
+pub const B_SIEVE: u8 = 1u8
+pub const B_WOOD_CRUCIBLE: u8 = 2u8
+pub const B_FIRED_CRUCIBLE: u8 = 3u8
+pub const B_LEAVES: u8 = 4u8
+pub const B_UNFIRED: u8 = 5u8
+pub const B_BARREL: u8 = 6u8
+pub const B_STONE_BARREL: u8 = 7u8
+
+pub struct ItemRow {
+    pub id: str
+    pub kind: u8
+    pub uses: u32
+    /// 0 wood, 1 stone, 2 iron, 3 diamond, 4 netherite.
+    pub tier: u8
+    /// Seeds: the block they are used on, and what it becomes.
+    pub on: str
+    pub becomes: str
+}
+pub struct BlockRow {
+    pub id: str
+    pub kind: u8
+}
+pub struct Pair {
+    pub from: str
+    pub to: str
+}
+/// `from` may start with `#` for a tag.
+pub struct Melt {
+    pub from: str
+    pub wood: bool
+    pub lava: bool
+    pub amount: i64
+}
+pub struct Heat {
+    pub block: str
+    pub lit: bool
+    pub amount: i64
+}
+pub struct Sift {
+    pub from: str
+    pub mesh: u8
+    pub wet: bool
+    pub item: str
+    pub chance: u64
+}
+
+priv fn item(mut v: Vec<ItemRow>, id: str, kind: u8, uses: u32, tier: u8, on: str, becomes: str) { v.push(ItemRow { id: id.clone(), kind: kind, uses: uses, tier: tier, on: on.clone(), becomes: becomes.clone() }) }
+priv fn block(mut v: Vec<BlockRow>, id: str, kind: u8) { v.push(BlockRow { id: id.clone(), kind: kind }) }
+priv fn pair(mut v: Vec<Pair>, a: str, b: str) { v.push(Pair { from: a.clone(), to: b.clone() }) }
+priv fn melt(mut v: Vec<Melt>, from: str, wood: bool, lava: bool, amount: i64) { v.push(Melt { from: from.clone(), wood: wood, lava: lava, amount: amount }) }
+priv fn heat(mut v: Vec<Heat>, block: str, lit: bool, amount: i64) { v.push(Heat { block: block.clone(), lit: lit, amount: amount }) }
+priv fn sift(mut v: Vec<Sift>, from: str, mesh: u8, wet: bool, item: str, chance: u64) { v.push(Sift { from: from.clone(), mesh: mesh, wet: wet, item: item.clone(), chance: chance }) }
+
+priv fn item_def(category: u8, durability: u32, food: u16, block_id: u32, model_id: u32) -> content.ItemDef {
+    content.ItemDef {
+        id_hash: 0u64
+        name_off: 0u32
+        name_len: 0u32
+        max_stack: if durability > 0u32 { 1u16 } else { 64u16 }
+        durability: durability
+        rarity: content.RARITY_COMMON
+        category: category
+        attack_dmg: 0.0f32
+        attack_speed: 0.0f32
+        mining_speed: 1.0f32
+        harvest_tier: 0u8
+        enchantability: 0u16
+        armor_slot: content.ARMOR_NONE
+        armor_pts: 0.0f32
+        toughness: 0.0f32
+        knockback_res: 0.0f32
+        energy_cap: 0u64
+        nutrition: food
+        saturation: if food > 0u16 { 0.6f32 } else { 0.0f32 }
+        flags: 0u32
+        block_id: block_id
+        model_id: model_id
+        tab_id: 1u32
+    }
+}
+
+/// Builds the content table.
+pub fn build_content_defs() -> Vec<u8> {
+    let b: content.ContentPackBuilder = content.ContentPackBuilder.new()
+    let blocks: Vec<BlockRow> = load_blocks()
+    let i: u64 = 0u64
+    while i < blocks.len() {
+        let id: u32 = i.to_u32() + 1u32
+        let k: u8 = blocks[i].kind
+        let d: content.BlockDef = content.BlockDef {
+            id_hash: 0u64
+            name_off: 0u32
+            name_len: 0u32
+            hardness: if k == B_WOOD_CRUCIBLE || k >= B_BARREL { 0.75f32 } else if k == B_FIRED_CRUCIBLE { 1.5f32 } else if k == B_LEAVES { 0.2f32 } else { 0.7f32 }
+            blast_res: 0.7f32
+            light_level: 0u8
+            min_tool_tier: 0u8
+            tool_kind_mask: if k == B_CRUSHED { content.TOOL_SHOVEL } else if k == B_FIRED_CRUCIBLE || k == B_UNFIRED || k == B_STONE_BARREL { content.TOOL_PICKAXE } else { content.TOOL_AXE }
+            render_layer: if k == B_CRUSHED { content.RENDER_SOLID } else { content.RENDER_CUTOUT }
+            flags: content.BLK_TICKLESS | (if k == B_SIEVE { content.BLK_WATERLOGGABLE } else if k == B_CRUSHED { content.BLK_OPAQUE } else { 0u32 })
+            state_bits: if k == B_SIEVE { content.STATE_LIT | content.STATE_WATERLOGGED | content.STATE_ACTIVE } else if k == B_WOOD_CRUCIBLE || k == B_FIRED_CRUCIBLE || k >= B_BARREL { content.STATE_LIT | content.STATE_ACTIVE } else { 0u16 }
+            model_id: id
+            loot_table_id: id
+            map_color: 0x9A8A70FFu32
+        }
+        if k == B_CRUSHED {
+            content.ContentPackBuilder.add_block_with_base(mut b, NS, blocks[i].id, d, content.BlockBase.Falling { dust_color_rgb: .None })
+        } else {
+            content.ContentPackBuilder.add_block(mut b, NS, blocks[i].id, d)
+        }
+        let _: bool = content.ContentPackBuilder.set_block_sound(mut b, NS, blocks[i].id, if k == B_CRUSHED { content.BlockSound.Gravel } else if k == B_LEAVES { content.BlockSound.Grass } else if k == B_FIRED_CRUCIBLE || k == B_UNFIRED || k == B_STONE_BARREL { content.BlockSound.Stone } else { content.BlockSound.Wood })
+        content.ContentPackBuilder.add_item_in_tab(mut b, NS, blocks[i].id, item_def(content.ITEM_BLOCK_ITEM, 0u32, 0u16, id, id), NS, "main")
+        i += 1u64
+    }
+    let items: Vec<ItemRow> = load_items()
+    i = 0u64
+    while i < items.len() {
+        let tool: bool = items[i].kind == K_HAMMER || items[i].kind == K_CROOK
+        let food: bool = items[i].id == "cooked_silkworm"
+        let d: content.ItemDef = item_def(if tool { content.ITEM_TOOL } else if food { content.ITEM_FOOD } else { content.ITEM_PLAIN }, items[i].uses, if food { 2u16 } else { 0u16 }, 0u32, 1000u32 + i.to_u32())
+        if items[i].kind == K_BUCKET { d.max_stack = 1u16 }
+        if tool {
+            // Vanilla's speeds for these tiers.
+            let speed: [f32; 5] = [2.0f32, 4.0f32, 6.0f32, 8.0f32, 9.0f32]
+            d.mining_speed = speed[items[i].tier.to_u64()]
+            d.harvest_tier = items[i].tier
+        }
+        content.ContentPackBuilder.add_item_in_tab(mut b, NS, items[i].id, d, NS, "main")
+        if tool {
+            let ex: content.ItemExtras = content.item_extras_empty()
+            ex.mineable_tag = if items[i].kind == K_HAMMER { "exnihilosequentia:mineable/hammer" } else { "exnihilosequentia:mineable/crook" }
+            let _: bool = content.ContentPackBuilder.set_item_extras(mut b, NS, items[i].id, ex)
+        }
+        i += 1u64
+    }
+    content.ContentPackBuilder.add_creative_tab(mut b, NS, "main", "itemGroup.exnihilosequentia", content.CreativeTabDef {
+        id_hash: 0u64
+        name_off: 0u32
+        name_len: 0u32
+        title_off: 0u32
+        title_len: 0u32
+        icon_item_id: 1u32
+        sort_order: 0u16
+        flags: 0u16
+    })
+    content.ContentPackBuilder.finish(move b)
+}
+
+/// Wraps the table in a `.clot`. `marrow fuse` finds this by name.
+pub fn build_exnihilosequentia_mcnt_clot() -> Vec<u8> {
+    let clot: pack.ClotBuilder = pack.ClotBuilder.new()
+    let _: u32 = clot.add_mod(NS, "0.1.0", 2u8, 0u64, 1u64)
+    let topo: [u16; 1] = [0u16]
+    clot.set_topo_order(topo)
+    let defs: Vec<u8> = build_content_defs()
+    clot.set_section_bytes(pack.SECT_CONTENT_DEFS, (load_blocks().len() * 2u64 + load_items().len()).to_u32(), defs.view_of())
+    clot.finish()
+}

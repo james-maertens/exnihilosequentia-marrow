@@ -1,0 +1,2167 @@
+{
+ "version": 1,
+ "id": "exnihilo_ores",
+ "title": "Sifting gravel with the core mod loaded gives its ores",
+ "description": "Sifting gravel with the core mod loaded gives its ores",
+ "java_version": 25,
+ "mods": [
+  "startechnology",
+  "exnihilosequentia"
+ ],
+ "mc_versions": [
+  "26.4.1"
+ ],
+ "seed": "0x6D6172726F77",
+ "seed_u64": 120265299357559,
+ "viewport": [
+  1280,
+  720
+ ],
+ "gui_scale": 2,
+ "timeout_ms": 120000,
+ "world": {
+  "name": "marrow_ores",
+  "preset": "superflat",
+  "time": 6000,
+  "weather": "clear",
+  "difficulty": "peaceful",
+  "mode": "survival",
+  "cheats": true
+ },
+ "env": {
+  "ALSOFT_DRIVERS": "null"
+ },
+ "forbidden_log_patterns": [],
+ "expect": [
+  "ST_ORE_COPPER",
+  "ST_ORE_IRON",
+  "ST_ORE_TIN"
+ ],
+ "forbidden": [
+  "ST_BAD_GRAVEL_PLACED"
+ ],
+ "options": {
+  "tutorialStep": "none",
+  "narrator": 0,
+  "soundCategory_master": 0,
+  "guiScale": 2,
+  "overrideWidth": 1280,
+  "overrideHeight": 720,
+  "pauseOnLostFocus": false
+ },
+ "steps": [
+  {
+   "phase": "boot",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "splash_done": true,
+    "timeout_ms": 90000
+   }
+  },
+  {
+   "phase": "join",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "state_eq": {
+     "field": "in_world",
+     "value": true
+    },
+    "timeout_ms": 90000
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 300
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/gamemode survival @p"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/gamerule random_tick_speed 0"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/fill -5 63 -5 5 63 5 minecraft:smooth_stone"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/fill -5 64 -5 5 69 5 minecraft:air"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "teleport",
+    "pos": [
+     0.5,
+     64,
+     0.5
+    ],
+    "yaw": 0,
+    "pitch": 35,
+    "dim": 0
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 40
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/fill -4 63 2 4 63 2 minecraft:smooth_stone"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/setblock -1 64 2 exnihilosequentia:oak_sieve"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/clear @p"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/item replace entity @p hotbar.0 with exnihilosequentia:string_mesh 1"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "select_hotbar",
+    "slot": 0
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 20
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     -1,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/setblock 0 64 2 exnihilosequentia:oak_sieve"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/clear @p"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/item replace entity @p hotbar.0 with exnihilosequentia:string_mesh 1"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "select_hotbar",
+    "slot": 0
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 20
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/setblock 1 64 2 exnihilosequentia:oak_sieve"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/clear @p"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/item replace entity @p hotbar.0 with exnihilosequentia:string_mesh 1"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "select_hotbar",
+    "slot": 0
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 20
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     1,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/clear @p"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/item replace entity @p hotbar.0 with minecraft:gravel 64"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "select_hotbar",
+    "slot": 0
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 20
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "GET",
+   "path": "/screenshot?stage=final",
+   "save": "a_ores.png",
+   "non_blank": true
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 40
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if items entity @p container.* gtceu:crushed_iron_ore run say ST_ORE_IRON"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if items entity @e[type=item] contents gtceu:crushed_iron_ore run say ST_ORE_IRON"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 40
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if items entity @p container.* gtceu:crushed_copper_ore run say ST_ORE_COPPER"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if items entity @e[type=item] contents gtceu:crushed_copper_ore run say ST_ORE_COPPER"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 40
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if items entity @p container.* gtceu:crushed_tin_ore run say ST_ORE_TIN"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if items entity @e[type=item] contents gtceu:crushed_tin_ore run say ST_ORE_TIN"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 40
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if block 0 64 1 minecraft:gravel run say ST_BAD_GRAVEL_PLACED"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 30
+   }
+  },
+  {
+   "phase": "end",
+   "method": "GET",
+   "path": "/logs?since=0"
+  },
+  {
+   "phase": "end",
+   "method": "GET",
+   "path": "/state"
+  },
+  {
+   "phase": "quit",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "quit"
+   },
+   "expect_exit_code": 0,
+   "max_exit_ms": 20000
+  }
+ ],
+ "assertions": [
+  {
+   "type": "state_eq",
+   "field": "in_world",
+   "value": true
+  },
+  {
+   "type": "state_eq",
+   "field": "trap_count",
+   "value": 0
+  },
+  {
+   "type": "state_eq",
+   "field": "quarantined_count",
+   "value": 0
+  }
+ ]
+}

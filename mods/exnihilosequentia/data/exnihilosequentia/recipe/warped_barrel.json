@@ -1,0 +1,17 @@
+{
+ "category": "misc",
+ "key": {
+  "-": "minecraft:warped_slab",
+  "x": "minecraft:warped_planks"
+ },
+ "pattern": [
+  "x x",
+  "x x",
+  "x-x"
+ ],
+ "result": {
+  "count": 1,
+  "id": "exnihilosequentia:warped_barrel"
+ },
+ "type": "minecraft:crafting_shaped"
+}

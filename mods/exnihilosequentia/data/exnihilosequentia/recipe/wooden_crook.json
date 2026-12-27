@@ -1,0 +1,16 @@
+{
+ "category": "misc",
+ "key": {
+  "x": "minecraft:stick"
+ },
+ "pattern": [
+  "xx",
+  " x",
+  " x"
+ ],
+ "result": {
+  "count": 1,
+  "id": "exnihilosequentia:wooden_crook"
+ },
+ "type": "minecraft:crafting_shaped"
+}

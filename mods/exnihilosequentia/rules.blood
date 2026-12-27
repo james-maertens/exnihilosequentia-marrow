@@ -1,0 +1,376 @@
+namespace exnihilosequentia
+
+// Sieve, hammer, crook, silkworm and crucible rules. Numbers are upstream's, with Star Technology's settings.
+
+/// Shakes to finish a sieve.
+pub const SIEVE_CLICKS: u32 = 10u32
+/// Sieves this far away on the same level work together.
+pub const SIEVE_RANGE: i32 = 2i32
+/// Ticks between shakes, the same as holding the mouse button.
+pub const SHAKE_GAP: u64 = 4u64
+pub const CRUCIBLE_MAX: i64 = 4000i64
+pub const BARREL_MAX: i64 = 1000i64
+/// Millibuckets of rain a barrel catches each tick.
+pub const RAIN_FILL: i64 = 2i64
+/// Solid items a crucible holds besides the one melting.
+pub const CRUCIBLE_ITEMS: i64 = 4i64
+pub const MELT_TICKS: u64 = 20u64
+pub const WOOD_HEAT: i64 = 2i64
+/// Ticks for silkworms to eat a leaf block, and between tries to spread.
+pub const INFEST_TICKS: u32 = 200u32
+pub const SPREAD_TICKS: u32 = 100u32
+/// Out of 10000.
+pub const SPREAD_CHANCE: u64 = 3000u64
+/// Leaf blocks followed at once, so a forest cannot slow the game.
+pub const MAX_LEAVES: u64 = 512u64
+priv const MAGIC: u32 = 0x32534E45u32
+
+pub struct Sieve {
+    pub dim: i32
+    pub x: i32
+    pub y: i32
+    pub z: i32
+    /// 0 when no mesh is fitted.
+    pub mesh: u8
+    /// Id hash of the block inside, or 0.
+    pub block: u64
+    pub shakes: u32
+    pub last: u64
+}
+
+pub struct Pot {
+    pub dim: i32
+    pub x: i32
+    pub y: i32
+    pub z: i32
+    pub wood: bool
+    /// A barrel only holds fluid; it never melts anything.
+    pub barrel: bool
+    /// Id hash of the waiting items, and how many.
+    pub item: u64
+    pub count: i64
+    /// Millibuckets still to come from the item being melted.
+    pub solid: i64
+    /// What the melting item gives.
+    pub melting_lava: bool
+    pub lava: bool
+    pub fluid: i64
+}
+
+pub struct Leaf {
+    pub dim: i32
+    pub x: i32
+    pub y: i32
+    pub z: i32
+    pub ticks: u32
+    /// False while still being eaten.
+    pub done: bool
+}
+
+pub struct State {
+    pub sifts: Vec<Sift>
+    pub sift_hash: Vec<u64>
+    pub melts: Vec<Melt>
+    pub heats: Vec<Heat>
+    pub crush: Vec<Pair>
+    pub items: Vec<ItemRow>
+    pub sieves: Vec<Sieve>
+    pub pots: Vec<Pot>
+    pub leaves: Vec<Leaf>
+    pub tick: u64
+    pub rng: u64
+    pub load_failed: bool
+    /// Set once this world has been checked for a start island.
+    pub started: bool
+}
+
+pub fn State.new(seed: u64) -> State {
+    let sifts: Vec<Sift> = load_sifting()
+    let hashes: Vec<u64> = Vec.new<u64>()
+    let i: u64 = 0u64
+    while i < sifts.len() {
+        hashes.push(content.id_hash_full(sifts[i].from))
+        i += 1u64
+    }
+    State {
+        sifts: move sifts
+        sift_hash: move hashes
+        melts: load_melting()
+        heats: load_heat()
+        crush: load_crushing()
+        items: load_items()
+        sieves: Vec.new<Sieve>()
+        pots: Vec.new<Pot>()
+        leaves: Vec.new<Leaf>()
+        tick: 0u64
+        rng: seed | 1u64
+        load_failed: false
+        started: true
+    }
+}
+
+/// A random number below 10000.
+pub fn roll(mut st: State) -> u64 {
+    let r: u64 = st.rng
+    r = r ^ (r << 13u64)
+    r = r ^ (r >> 7u64)
+    r = r ^ (r << 17u64)
+    st.rng = r
+    r % 10000u64
+}
+
+/// 1 to 6 for a mesh item, else 0.
+pub fn mesh_of(item: u64) -> u8 {
+    let names: [str; 6] = ["string_mesh", "flint_mesh", "iron_mesh", "diamond_mesh", "emerald_mesh", "netherite_mesh"]
+    let i: u64 = 0u64
+    while i < 6u64 {
+        if content.id_hash(NS, names[i]) == item { return i.to_u8() + 1u8 }
+        i += 1u64
+    }
+    0u8
+}
+
+/// True for leaves, by the way vanilla names them.
+pub fn is_leaves(name: str) -> bool { name.ends_with("_leaves") && name.starts_with("minecraft:") }
+
+priv fn row_fits(st: State, i: u64, item: u64, leaves: bool) -> bool {
+    st.sift_hash[i] == item || (leaves && st.sifts[i].from == "#minecraft:leaves")
+}
+
+/// True when a sieve takes this block.
+pub fn siftable(st: State, item: u64, leaves: bool, mesh: u8, wet: bool) -> bool {
+    let i: u64 = 0u64
+    while i < st.sifts.len() {
+        if st.sifts[i].mesh == mesh && st.sifts[i].wet == wet && row_fits(st, i, item, leaves) { return true }
+        i += 1u64
+    }
+    false
+}
+
+/// Rolls every result for one sifted block.
+pub fn sifted(mut st: State, item: u64, leaves: bool, mesh: u8, wet: bool) -> Vec<str> {
+    let out: Vec<str> = Vec.new<str>()
+    let i: u64 = 0u64
+    while i < st.sifts.len() {
+        if st.sifts[i].mesh == mesh && st.sifts[i].wet == wet && row_fits(st, i, item, leaves) {
+            let hit: bool = roll(mut st) < st.sifts[i].chance
+            if hit { out.push(st.sifts[i].item.clone()) }
+        }
+        i += 1u64
+    }
+    out
+}
+
+/// What a hammer makes of a block, or an empty string.
+pub fn crushed(st: State, block: str) -> str {
+    let i: u64 = 0u64
+    while i < st.crush.len() {
+        if st.crush[i].from == block { return st.crush[i].to.clone() }
+        i += 1u64
+    }
+    ""
+}
+
+/// Kind of a held item, by hash.
+pub fn tool_kind(st: State, item: u64) -> u8 {
+    let i: u64 = 0u64
+    while i < st.items.len() {
+        if st.items[i].uses > 0u32 && content.id_hash(NS, st.items[i].id) == item { return st.items[i].kind }
+        i += 1u64
+    }
+    0u8
+}
+
+/// What a crook gets from leaves. Vanilla's own drops are rolled three times, as upstream does.
+pub fn crooked(mut st: State, block: str) -> Vec<str> {
+    let out: Vec<str> = Vec.new<str>()
+    if block == "exnihilosequentia:infested_leaves" {
+        if roll(mut st) < 2000u64 { out.push("exnihilosequentia:silkworm") }
+        if roll(mut st) < 5000u64 { out.push("minecraft:string") }
+        let extra: u64 = 2u64 + roll(mut st) % 3u64
+        while extra > 0u64 {
+            out.push("minecraft:string")
+            extra -= 1u64
+        }
+        if roll(mut st) < 8000u64 { out.push("exnihilosequentia:silkworm") }
+        return out
+    }
+    if !is_leaves(block) { return out }
+    let wood: str = block[10u64..block.len() - 7u64].clone()
+    let sapling: str = if wood == "mangrove" { "" } else if wood == "azalea" || wood == "flowering_azalea" { "minecraft:${wood}" } else { "minecraft:${wood}_sapling" }
+    let n: u32 = 0u32
+    while n < 3u32 {
+        if roll(mut st) < (if wood == "jungle" { 250u64 } else { 500u64 }) && sapling.len() > 0u64 { out.push(sapling.clone()) }
+        if roll(mut st) < 200u64 { out.push("minecraft:stick") }
+        if roll(mut st) < 50u64 && (wood == "oak" || wood == "dark_oak") { out.push("minecraft:apple") }
+        n += 1u32
+    }
+    if roll(mut st) < 1000u64 { out.push("exnihilosequentia:silkworm") }
+    out
+}
+
+/// Row in the melting table for an item name, for this kind of crucible.
+pub fn melt_row(st: State, name: str, wood: bool) -> Option<u64> {
+    let i: u64 = 0u64
+    while i < st.melts.len() {
+        if st.melts[i].wood == wood {
+            let tag: bool = (st.melts[i].from == "#minecraft:leaves" && is_leaves(name)) || (st.melts[i].from == "#minecraft:saplings" && name.ends_with("_sapling"))
+            if tag || st.melts[i].from == name { return .Some(i) }
+        }
+        i += 1u64
+    }
+    .None
+}
+
+/// Heat from a block name with its state, such as `minecraft:campfire[lit=true]`.
+pub fn heat_of(st: State, full: str) -> i64 {
+    let name: str = bare(full)
+    let i: u64 = 0u64
+    while i < st.heats.len() {
+        if st.heats[i].block == name && (!st.heats[i].lit || full.contains("lit=true")) {
+            if name != "minecraft:lava" { return st.heats[i].amount }
+            // Flowing lava is cooler: the amount scales with depth, rounded up.
+            let level: i64 = 0i64
+            let k: i64 = 1i64
+            while k < 16i64 {
+                if full.contains("level=${k}]") { level = k }
+                k += 1i64
+            }
+            if level > 7i64 { level = 0i64 }
+            return (st.heats[i].amount * (8i64 - level) + 7i64) / 8i64
+        }
+        i += 1u64
+    }
+    0i64
+}
+
+/// One melting step. `gives` is what the waiting item melts into.
+pub fn melt_step(mut p: Pot, heat_in: i64, gives: i64, lava: bool) {
+    if heat_in <= 0i64 { return }
+    if p.fluid > 0i64 && p.solid <= 0i64 && p.lava != lava && p.count > 0i64 { return }
+    // Take in enough items to feed this much heat.
+    while p.solid < heat_in && p.count > 0i64 && gives > 0i64 {
+        p.solid += gives
+        p.count -= 1i64
+        p.melting_lava = lava
+    }
+    let n: i64 = if heat_in < p.solid { heat_in } else { p.solid }
+    if n > CRUCIBLE_MAX - p.fluid { n = CRUCIBLE_MAX - p.fluid }
+    if n <= 0i64 { return }
+    p.fluid += n
+    p.solid -= n
+    p.lava = p.melting_lava
+}
+
+/// Block name without its state.
+pub fn bare(name: str) -> str {
+    let i: u64 = 0u64
+    while i < name.len() {
+        if name.byte(i) == '[' { return name[0u64..i].clone() }
+        i += 1u64
+    }
+    name.clone()
+}
+
+pub fn new_pot(dim: i32, x: i32, y: i32, z: i32, wood: bool, barrel: bool) -> Pot {
+    Pot { dim: dim, x: x, y: y, z: z, wood: wood, barrel: barrel, item: 0u64, count: 0i64, solid: 0i64, melting_lava: false, lava: false, fluid: 0i64 }
+}
+
+pub fn sieve_at(st: State, dim: i32, x: i32, y: i32, z: i32) -> Option<u64> {
+    let i: u64 = 0u64
+    while i < st.sieves.len() {
+        if st.sieves[i].x == x && st.sieves[i].y == y && st.sieves[i].z == z && st.sieves[i].dim == dim { return .Some(i) }
+        i += 1u64
+    }
+    .None
+}
+pub fn pot_at(st: State, dim: i32, x: i32, y: i32, z: i32) -> Option<u64> {
+    let i: u64 = 0u64
+    while i < st.pots.len() {
+        if st.pots[i].x == x && st.pots[i].y == y && st.pots[i].z == z && st.pots[i].dim == dim { return .Some(i) }
+        i += 1u64
+    }
+    .None
+}
+pub fn leaf_at(st: State, dim: i32, x: i32, y: i32, z: i32) -> Option<u64> {
+    let i: u64 = 0u64
+    while i < st.leaves.len() {
+        if st.leaves[i].x == x && st.leaves[i].y == y && st.leaves[i].z == z && st.leaves[i].dim == dim { return .Some(i) }
+        i += 1u64
+    }
+    .None
+}
+
+priv fn put_pos(mut b: std.bytes.Bytes, dim: i32, x: i32, y: i32, z: i32) {
+    b.push_u32_le(dim.to_u32())
+    b.push_u32_le(x.to_u32())
+    b.push_u32_le(y.to_u32())
+    b.push_u32_le(z.to_u32())
+}
+
+pub fn encode(st: State) -> Vec<u8> {
+    let b: std.bytes.Bytes = std.bytes.Bytes.new()
+    b.push_u32_le(MAGIC)
+    b.push_u32_le(st.sieves.len().to_u32())
+    b.push_u32_le(st.pots.len().to_u32())
+    b.push_u32_le(st.leaves.len().to_u32())
+    b.push_u64_le(st.rng)
+    let i: u64 = 0u64
+    while i < st.sieves.len() {
+        put_pos(mut b, st.sieves[i].dim, st.sieves[i].x, st.sieves[i].y, st.sieves[i].z)
+        b.push_u64_le(st.sieves[i].block)
+        b.push_u32_le(st.sieves[i].mesh.to_u32() | (st.sieves[i].shakes << 8u32))
+        i += 1u64
+    }
+    i = 0u64
+    while i < st.pots.len() {
+        put_pos(mut b, st.pots[i].dim, st.pots[i].x, st.pots[i].y, st.pots[i].z)
+        b.push_u64_le(st.pots[i].item)
+        b.push_u32_le(st.pots[i].count.to_u32())
+        b.push_u32_le(st.pots[i].solid.to_u32())
+        b.push_u32_le(st.pots[i].fluid.to_u32())
+        b.push_u32_le((if st.pots[i].wood { 1u32 } else { 0u32 }) | (if st.pots[i].lava { 2u32 } else { 0u32 }) | (if st.pots[i].melting_lava { 4u32 } else { 0u32 }) | (if st.pots[i].barrel { 8u32 } else { 0u32 }))
+        i += 1u64
+    }
+    i = 0u64
+    while i < st.leaves.len() {
+        put_pos(mut b, st.leaves[i].dim, st.leaves[i].x, st.leaves[i].y, st.leaves[i].z)
+        b.push_u32_le(st.leaves[i].ticks | (if st.leaves[i].done { 0x8000_0000u32 } else { 0u32 }))
+        i += 1u64
+    }
+    std.bytes.Bytes.into_vec(move b)
+}
+
+/// Loads a save. False when it is damaged, and then nothing is changed.
+pub fn decode(mut st: State, raw: [u8]) -> bool {
+    if raw.len() < 24u64 || wire.get_u32_le(raw, 0u64) != MAGIC { return false }
+    let a: u64 = wire.get_u32_le(raw, 4u64).to_u64()
+    let b: u64 = wire.get_u32_le(raw, 8u64).to_u64()
+    let c: u64 = wire.get_u32_le(raw, 12u64).to_u64()
+    if a > 100000u64 || b > 100000u64 || c > MAX_LEAVES || raw.len() != 24u64 + a * 28u64 + b * 40u64 + c * 20u64 { return false }
+    st.rng = wire.get_u64_le(raw, 16u64) | 1u64
+    clear(mut st)
+    let at: u64 = 24u64
+    while st.sieves.len() < a {
+        let m: u32 = wire.get_u32_le(raw, at + 24u64)
+        st.sieves.push(Sieve { dim: wire.get_i32_le(raw, at), x: wire.get_i32_le(raw, at + 4u64), y: wire.get_i32_le(raw, at + 8u64), z: wire.get_i32_le(raw, at + 12u64), mesh: (m & 7u32).to_u8(), block: wire.get_u64_le(raw, at + 16u64), shakes: m >> 8u32, last: 0u64 })
+        at += 28u64
+    }
+    while st.pots.len() < b {
+        let f: u32 = wire.get_u32_le(raw, at + 36u64)
+        st.pots.push(Pot { dim: wire.get_i32_le(raw, at), x: wire.get_i32_le(raw, at + 4u64), y: wire.get_i32_le(raw, at + 8u64), z: wire.get_i32_le(raw, at + 12u64), wood: f & 1u32 != 0u32, barrel: f & 8u32 != 0u32, item: wire.get_u64_le(raw, at + 16u64), count: wire.get_u32_le(raw, at + 24u64).to_i64(), solid: wire.get_u32_le(raw, at + 28u64).to_i64(), melting_lava: f & 4u32 != 0u32, lava: f & 2u32 != 0u32, fluid: wire.get_u32_le(raw, at + 32u64).to_i64() })
+        at += 40u64
+    }
+    while st.leaves.len() < c {
+        let t: u32 = wire.get_u32_le(raw, at + 16u64)
+        st.leaves.push(Leaf { dim: wire.get_i32_le(raw, at), x: wire.get_i32_le(raw, at + 4u64), y: wire.get_i32_le(raw, at + 8u64), z: wire.get_i32_le(raw, at + 12u64), ticks: t & 0x7FFF_FFFFu32, done: t >> 31u32 == 1u32 })
+        at += 20u64
+    }
+    true
+}
+
+pub fn clear(mut st: State) {
+    st.sieves = Vec.new<Sieve>()
+    st.pots = Vec.new<Pot>()
+    st.leaves = Vec.new<Leaf>()
+}

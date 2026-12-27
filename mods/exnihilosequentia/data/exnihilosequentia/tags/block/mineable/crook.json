@@ -1,0 +1,8 @@
+{
+ "replace": false,
+ "values": [
+  "#minecraft:leaves",
+  "exnihilosequentia:infesting_leaves",
+  "exnihilosequentia:infested_leaves"
+ ]
+}

@@ -1,0 +1,311 @@
+namespace exnihilosequentia
+
+priv fn hash(n: str) -> u64 { content.id_hash_full(n) }
+
+test "every block and item registers under the original id" {
+    let raw: Vec<u8> = build_content_defs()
+    let b: u64 = load_blocks().len()
+    assert content.count_of(raw.view_of(), content.TBL_BLOCK).to_u64() == b
+    assert content.count_of(raw.view_of(), content.TBL_ITEM).to_u64() == b + load_items().len()
+    let need: [str; 8] = ["string_mesh", "dust", "diamond_hammer", "silkworm", "oak_sieve", "oak_crucible", "stone_pebble", "diamond_crook"]
+    let i: u64 = 0u64
+    while i < 8u64 {
+        assert content.find_item(raw.view_of(), content.id_hash(NS, need[i])) is .Some(_)
+        i += 1u64
+    }
+}
+
+test "sifting follows the mesh, the water and the chance" {
+    let st: State = State.new(12345u64)
+    assert siftable(st, hash("minecraft:gravel"), false, 1u8, false) && !siftable(st, hash("minecraft:gravel"), false, 2u8, false)
+    assert siftable(st, hash("minecraft:sand"), false, 1u8, true) && !siftable(st, hash("minecraft:stone"), false, 1u8, false)
+    let copper: u32 = 0u32
+    let n: u32 = 0u32
+    while n < 4000u32 {
+        let got: Vec<str> = sifted(mut st, hash("minecraft:gravel"), false, 1u8, false)
+        let i: u64 = 0u64
+        while i < got.len() {
+            if got[i] == "gtceu:crushed_copper_ore" { copper += 1u32 }
+            i += 1u64
+        }
+        n += 1u32
+    }
+    assert copper > 2450u32 && copper < 2750u32
+}
+
+test "hammers and crooks" {
+    let st: State = State.new(5u64)
+    assert crushed(st, "minecraft:cobblestone") == "minecraft:gravel" && crushed(st, "minecraft:sand") == "exnihilosequentia:dust" && crushed(st, "minecraft:dirt") == ""
+    assert tool_kind(st, hash("exnihilosequentia:stone_hammer")) == K_HAMMER && tool_kind(st, hash("exnihilosequentia:string_mesh")) == 0u8
+    let worms: u32 = 0u32
+    let n: u32 = 0u32
+    while n < 2000u32 {
+        let got: Vec<str> = crooked(mut st, "minecraft:oak_leaves")
+        let i: u64 = 0u64
+        while i < got.len() {
+            if got[i] == "exnihilosequentia:silkworm" { worms += 1u32 }
+            i += 1u64
+        }
+        n += 1u32
+    }
+    assert worms > 140u32 && worms < 260u32
+    // Infested leaves always give at least two string.
+    assert crooked(mut st, "exnihilosequentia:infested_leaves").len() >= 2u64 && crooked(mut st, "minecraft:stone").len() == 0u64
+}
+
+test "crucibles need heat, fill up and never overflow" {
+    let st: State = State.new(5u64)
+    assert heat_of(st, "minecraft:torch") == 1i64 && heat_of(st, "minecraft:campfire[lit=false]") == 0i64 && heat_of(st, "minecraft:campfire[lit=true]") == 4i64
+    assert heat_of(st, "minecraft:lava[level=0]") == 3i64 && heat_of(st, "minecraft:lava[level=7]") == 1i64
+    let p: Pot = Pot { dim: 0i32, x: 0i32, y: 0i32, z: 0i32, wood: false, barrel: false, item: 1u64, count: 1i64, solid: 0i64, melting_lava: false, lava: false, fluid: 0i64 }
+    melt_step(mut p, 0i64, 250i64, true)
+    assert p.fluid == 0i64 && p.count == 1i64
+    let n: u32 = 0u32
+    while n < 63u32 {
+        melt_step(mut p, 4i64, 250i64, true)
+        n += 1u32
+    }
+    assert p.fluid == 250i64 && p.lava && p.count == 0i64 && p.solid == 0i64
+    p.fluid = 3998i64
+    p.count = 1i64
+    melt_step(mut p, 4i64, 250i64, true)
+    assert p.fluid == CRUCIBLE_MAX && p.solid == 248i64
+    assert melt_row(st, "minecraft:oak_leaves", true) is .Some(_) && melt_row(st, "minecraft:oak_leaves", false) is .None && melt_row(st, "minecraft:cobblestone", true) is .None
+}
+
+test "saving keeps everything and rejects damage" {
+    let st: State = State.new(9u64)
+    st.sieves.push(Sieve { dim: 0i32, x: -5i32, y: 64i32, z: 7i32, mesh: 1u8, block: hash("minecraft:gravel"), shakes: 6u32, last: 0u64 })
+    st.pots.push(Pot { dim: 0i32, x: 1i32, y: 2i32, z: 3i32, wood: true, barrel: false, item: 44u64, count: 3i64, solid: 100i64, melting_lava: false, lava: false, fluid: 750i64 })
+    st.leaves.push(Leaf { dim: 0i32, x: 9i32, y: 9i32, z: 9i32, ticks: 50u32, done: true })
+    let raw: Vec<u8> = encode(st)
+    let b: State = State.new(1u64)
+    assert decode(mut b, raw.view_of())
+    assert b.sieves[0u64].x == -5i32 && b.sieves[0u64].shakes == 6u32 && b.sieves[0u64].mesh == 1u8 && b.sieves[0u64].block == hash("minecraft:gravel")
+    assert b.pots[0u64].wood && b.pots[0u64].count == 3i64 && b.pots[0u64].solid == 100i64 && b.pots[0u64].fluid == 750i64
+    assert b.leaves[0u64].done && b.leaves[0u64].ticks == 50u32
+    assert !decode(mut b, raw.view_of()[0u64..raw.len() - 1u64]) && b.sieves.len() == 1u64
+}
+
+/// Kind of the island block at (x, y, z), or -1 when there is none.
+priv fn kind_at(bits: [Bit], x: i32, y: i32, z: i32) -> i32 {
+    let i: u64 = 0u64
+    while i < bits.len() {
+        if bits[i].x == x && bits[i].y == y && bits[i].z == z { return bits[i].kind.to_i32() }
+        i += 1u64
+    }
+    -1i32
+}
+
+test "the start island is the classic Skyblock main island with one oak tree" {
+    let v: Vec<Bit> = island()
+    // 27 ground cells three deep (26 grass on top, dirt under the trunk and two dirt layers = 55 dirt),
+    // 6 logs and 52 leaves; nothing else.
+    assert v.len() == 139u64
+    let dirt: u32 = 0u32
+    let grass: u32 = 0u32
+    let logs: u32 = 0u32
+    let leaves: u32 = 0u32
+    let i: u64 = 0u64
+    while i < v.len() {
+        let b: Bit = v[i]
+        assert b.x >= -3i32 && b.x <= 4i32 && b.z >= -5i32 && b.z <= 2i32 && b.y >= -2i32 && b.y <= 7i32
+        if b.kind == 0u8 { dirt += 1u32 } else if b.kind == 1u8 { grass += 1u32 } else if b.kind == 2u8 { logs += 1u32 } else if b.kind == 3u8 { leaves += 1u32 } else { assert false }
+        // No position is used twice.
+        let j: u64 = i + 1u64
+        while j < v.len() {
+            assert !(v[i].x == v[j].x && v[i].y == v[j].y && v[i].z == v[j].z)
+            j += 1u64
+        }
+        i += 1u64
+    }
+    assert dirt == 55u32 && grass == 26u32 && logs == 6u32 && leaves == 52u32
+    // Top layer: the L of two intersecting 3x6 rectangles, with its 3x3 corner missing.
+    let gz: i32 = 2i32
+    while gz <= 7i32 {
+        let gx: i32 = 0i32
+        while gx <= 5i32 {
+            let k: i32 = kind_at(v.view_of(), gx - 3i32, 0i32, gz - 5i32)
+            let want: i32 = if gx >= 3i32 || gz >= 5i32 { if gx == 5i32 && gz == 2i32 { 0i32 } else { 1i32 } } else { -1i32 }
+            assert k == want
+            // The layer below is dirt everywhere the top layer is solid, and the bottom layer is the lowest.
+            assert kind_at(v.view_of(), gx - 3i32, -1i32, gz - 5i32) == if want >= 0i32 { 0i32 } else { -1i32 }
+            assert kind_at(v.view_of(), gx - 3i32, -2i32, gz - 5i32) == if want >= 0i32 { 0i32 } else { -1i32 }
+            assert kind_at(v.view_of(), gx - 3i32, -3i32, gz - 5i32) == -1i32
+            gx += 1i32
+        }
+        gz += 1i32
+    }
+    // The spawn block is grass with no canopy above it.
+    assert kind_at(v.view_of(), SPAWN_DX, 0i32, SPAWN_DZ) == 1i32
+    let above: i32 = 1i32
+    while above <= 7i32 {
+        assert kind_at(v.view_of(), SPAWN_DX, above, SPAWN_DZ) == -1i32
+        above += 1i32
+    }
+    // The trunk stands on the dirt corner (2, -3): six logs (y 1..6), then the top leaf.
+    assert kind_at(v.view_of(), 2i32, 0i32, -3i32) == 0i32
+    let y: i32 = 1i32
+    while y <= 6i32 {
+        assert kind_at(v.view_of(), 2i32, y, -3i32) == 2i32
+        y += 1i32
+    }
+    assert kind_at(v.view_of(), 2i32, 7i32, -3i32) == 3i32
+    // Canopy rows from the blueprint.
+    assert kind_at(v.view_of(), 0i32, 4i32, -5i32) == 3i32 && kind_at(v.view_of(), 3i32, 4i32, -5i32) == 3i32
+    assert kind_at(v.view_of(), 4i32, 4i32, -5i32) == -1i32 && kind_at(v.view_of(), 0i32, 5i32, -5i32) == -1i32
+    assert kind_at(v.view_of(), 1i32, 5i32, -5i32) == 3i32 && kind_at(v.view_of(), 3i32, 5i32, -5i32) == 3i32
+    assert kind_at(v.view_of(), 2i32, 6i32, -4i32) == 3i32 && kind_at(v.view_of(), 1i32, 6i32, -3i32) == 3i32
+    assert kind_at(v.view_of(), 3i32, 7i32, -3i32) == 3i32 && kind_at(v.view_of(), 2i32, 7i32, -2i32) == 3i32
+    assert kind_at(v.view_of(), 1i32, 7i32, -4i32) == -1i32
+}
+
+test "the island floats clear of terrain and never below its floor" {
+    assert base_y(WORLD_BOTTOM) == ISLAND_Y && base_y(0i32) == ISLAND_Y && base_y(47i32) == ISLAND_Y
+    assert base_y(48i32) == 64i32 && base_y(70i32) == 86i32
+}
+
+priv fn provide_island_states(s: std.sync.Shared<std.sync.Mutex<marrow.SimState>>) {
+    let none: [f32; 0] = []
+    marrow.sim_register_block_state(s, 0u32, "minecraft:air", true, marrow.BLOCK_KNOWN, 0.0f32, none)
+    marrow.sim_register_block_state(s, 1u32, "minecraft:dirt", true, marrow.BLOCK_KNOWN, 0.5f32, none)
+    marrow.sim_register_block_state(s, 2u32, "minecraft:grass_block", true, marrow.BLOCK_KNOWN, 0.6f32, none)
+    marrow.sim_register_block_state(s, 3u32, "minecraft:oak_log", true, marrow.BLOCK_KNOWN, 2.0f32, none)
+    marrow.sim_register_block_state(s, 4u32, "minecraft:oak_leaves[persistent=true]", true, marrow.BLOCK_KNOWN, 0.2f32, none)
+    marrow.sim_register_block_state(s, 5u32, "minecraft:stone", true, marrow.BLOCK_KNOWN, 1.5f32, none)
+}
+
+test "a new overworld gets the classic island in the sky and the player on it" {
+    let s: std.sync.Shared<std.sync.Mutex<marrow.SimState>> = marrow.sim_new()
+    provide_island_states(s)
+    let _ = marrow.sim_add_player(s, 1u32, 0i32, marrow.Vec3d { x: 0.5f64, y: 66.0f64, z: 0.5f64 })
+    // Normal terrain reaches 70 under the island's box, so the ground floats 16 above it: top ground at 86.
+    let gz: i32 = 0i32
+    while gz <= 7i32 {
+        let gx: i32 = 0i32
+        while gx <= 7i32 {
+            marrow.sim_set_heightmap_y(s, 0i32, marrow.HEIGHTMAP_WORLD_SURFACE, gx - 3i32, gz - 5i32, 70i32)
+            gx += 1i32
+        }
+        gz += 1i32
+    }
+    provide { marrow.SimHost(s) } {
+        match try_start(1u32) {
+            .Some(n) => assert n == 139u32
+            .None => assert false
+        }
+        assert marrow.WorldRead.get_block(0i32, 0i32, 86i32, 1i32) == 2u32
+        assert marrow.WorldRead.get_block(0i32, -3i32, 86i32, 0i32) == 2u32
+        assert marrow.WorldRead.get_block(0i32, -3i32, 84i32, 0i32) == 1u32
+        assert marrow.WorldRead.get_block(0i32, -3i32, 83i32, 0i32) == 0u32
+        assert marrow.WorldRead.get_block(0i32, -3i32, 86i32, -3i32) == 0u32
+        assert marrow.WorldRead.get_block(0i32, 2i32, 86i32, -3i32) == 1u32
+        assert marrow.WorldRead.get_block(0i32, 2i32, 87i32, -3i32) == 3u32
+        assert marrow.WorldRead.get_block(0i32, 2i32, 92i32, -3i32) == 3u32
+        assert marrow.WorldRead.get_block(0i32, 2i32, 93i32, -3i32) == 4u32
+        let pos: marrow.Vec3d = marrow.WorldRead.player_pos(1u32)
+        assert pos.x == 0.5f64 && pos.y == 87.0f64 && pos.z == 1.5f64
+        let spawn: Option<marrow.SimWorldSpawn> = std.sync.Shared.with_mutex<marrow.SimState, Option<marrow.SimWorldSpawn>>(s, |mut st: marrow.SimState| -> Option<marrow.SimWorldSpawn> { st.worldgen.world_spawn })
+        let .Some(sp) = spawn else { assert false; return }
+        assert sp.dim == 0i32 && sp.x == 0i32 && sp.y == 87i32 && sp.z == 1i32 && sp.yaw == 180.0f32
+    }
+    marrow.sim_close(move s)
+}
+
+test "an empty void world puts the island at its floor, and the nether is left alone" {
+    let s: std.sync.Shared<std.sync.Mutex<marrow.SimState>> = marrow.sim_new()
+    provide_island_states(s)
+    let _ = marrow.sim_add_player(s, 1u32, 0i32, marrow.Vec3d { x: 5.5f64, y: 65.0f64, z: 5.5f64 })
+    let gz: i32 = 0i32
+    while gz <= 7i32 {
+        let gx: i32 = 0i32
+        while gx <= 7i32 {
+            marrow.sim_set_heightmap_y(s, 0i32, marrow.HEIGHTMAP_WORLD_SURFACE, 5i32 + gx - 3i32, 5i32 + gz - 5i32, WORLD_BOTTOM)
+            gx += 1i32
+        }
+        gz += 1i32
+    }
+    provide { marrow.SimHost(s) } {
+        // A player in the nether does not start an overworld island.
+        match try_start(2u32) {
+            .Some(_) => assert false
+            .None => {}
+        }
+        match try_start(1u32) {
+            .Some(n) => assert n == 139u32
+            .None => assert false
+        }
+        assert marrow.WorldRead.get_block(0i32, 5i32, 64i32, 6i32) == 2u32
+        assert marrow.WorldRead.get_block(0i32, 5i32, 62i32, 6i32) == 1u32
+        let pos: marrow.Vec3d = marrow.WorldRead.player_pos(1u32)
+        assert pos.x == 5.5f64 && pos.y == 65.0f64 && pos.z == 6.5f64
+    }
+    marrow.sim_close(move s)
+}
+
+test "only the overworld top decoration stage clears a chunk" {
+    let ev: marrow.EventContext = marrow.event_context_empty()
+    // The raw-generation stage (head of decoration) leaves the chunk alone.
+    ev.dim = 0i32
+    ev.flags = marrow.CHUNK_STAGE_RAW_GEN.to_u32()
+    assert !clears_chunk_now(ev)
+    // The top-layer stage (tail of decoration, after features and structures) clears it.
+    ev.flags = marrow.CHUNK_STAGE_TOP_LAYER.to_u32()
+    assert clears_chunk_now(ev)
+    // Other dimensions and stages never do.
+    ev.dim = -1i32
+    assert !clears_chunk_now(ev)
+    ev.dim = 0i32
+    ev.flags = marrow.CHUNK_STAGE_FULL.to_u32()
+    assert !clears_chunk_now(ev)
+}
+
+test "clearing a chunk writes its filled sections empty and leaves its neighbours" {
+    let s: std.sync.Shared<std.sync.Mutex<marrow.SimState>> = marrow.sim_new()
+    provide_island_states(s)
+    marrow.sim_set_chunk_loaded(s, 0i32, 0i32, 0i32, true)
+    marrow.sim_set_chunk_loaded(s, 0i32, 1i32, 0i32, true)
+    provide { marrow.SimHost(s) } {
+        // Surface grass, deep dirt and a log in chunk (0, 0); the block in chunk (1, 0) stays.
+        marrow.WorldWrite.set_block(0i32, 3i32, 70i32, 5i32, 2u32)
+        marrow.WorldWrite.set_block(0i32, 3i32, -40i32, 5i32, 1u32)
+        marrow.WorldWrite.set_block(0i32, 8i32, 80i32, 8i32, 3u32)
+        marrow.WorldWrite.set_block(0i32, 20i32, 70i32, 5i32, 2u32)
+        // Sections -4..5 (10 of the 24): the log at y 80 is the highest block, so sections above are left alone.
+        assert clear_chunk(0i32, 0i32) == 11u32
+        assert marrow.WorldRead.get_block(0i32, 3i32, 70i32, 5i32) == 0u32
+        assert marrow.WorldRead.get_block(0i32, 3i32, -40i32, 5i32) == 0u32
+        assert marrow.WorldRead.get_block(0i32, 8i32, 80i32, 8i32) == 0u32
+        assert marrow.WorldRead.get_block(0i32, 20i32, 70i32, 5i32) == 2u32
+        // An empty chunk has nothing to write.
+        assert clear_chunk(0i32, 0i32) == 0u32
+        // The decorate hook does the same for the chunk named by its event, only at the top-layer stage.
+        marrow.WorldWrite.set_block(0i32, 20i32, 71i32, 6i32, 1u32)
+        let ev: marrow.EventContext = marrow.event_context_empty()
+        ev.dim = 0i32
+        ev.cx = 1i32
+        ev.cz = 0i32
+        ev.flags = marrow.CHUNK_STAGE_RAW_GEN.to_u32()
+        marrow.sim_set_event_context(s, ev)
+        on_chunk_decorate()
+        assert marrow.WorldRead.get_block(0i32, 20i32, 71i32, 6i32) == 1u32
+        ev.flags = marrow.CHUNK_STAGE_TOP_LAYER.to_u32()
+        marrow.sim_set_event_context(s, ev)
+        on_chunk_decorate()
+        assert marrow.WorldRead.get_block(0i32, 20i32, 70i32, 5i32) == 0u32
+        assert marrow.WorldRead.get_block(0i32, 20i32, 71i32, 6i32) == 0u32
+        // The bottom section is empty again after the heightmap trick.
+        assert marrow.WorldRead.get_block(0i32, 0i32, -64i32, 0i32) == 0u32
+        assert marrow.WorldRead.get_block(0i32, 16i32, -64i32, 15i32) == 0u32
+    }
+    std.sync.Shared.with_mutex<marrow.SimState, ()>(s, |mut st: marrow.SimState| -> () {
+        // Chunk (0, 0): 10 sections up to its section 5, plus the bottom section filled and emptied again = 12.
+        // Chunk (1, 0) by the top-layer decorate call: 9 sections up to its section 4, plus 2 = 11.
+        assert st.worldgen.sections_written == 23u64
+        assert st.worldgen.poi_synced.len() == 23u64
+        assert st.worldgen.poi_synced[0u64].sec_y == -4i32 && st.worldgen.poi_synced[9u64].sec_y == 5i32
+        // Three priming writes per cleared chunk: the last cleared section, the bottom filled, the bottom emptied.
+        assert st.worldgen.heightmaps_primed_now == 6u64
+    })
+    marrow.sim_close(move s)
+}

@@ -1,0 +1,17 @@
+{
+ "category": "misc",
+ "key": {
+  "f": "minecraft:string",
+  "x": "minecraft:stick"
+ },
+ "pattern": [
+  "xxx",
+  "xfx",
+  "xxx"
+ ],
+ "result": {
+  "count": 1,
+  "id": "exnihilosequentia:beehive_frame"
+ },
+ "type": "minecraft:crafting_shaped"
+}

@@ -1,0 +1,16 @@
+{
+ "category": "misc",
+ "key": {
+  "c": "exnihilosequentia:porcelain_clay"
+ },
+ "pattern": [
+  "c c",
+  "c c",
+  "ccc"
+ ],
+ "result": {
+  "count": 1,
+  "id": "exnihilosequentia:unfired_crucible"
+ },
+ "type": "minecraft:crafting_shaped"
+}

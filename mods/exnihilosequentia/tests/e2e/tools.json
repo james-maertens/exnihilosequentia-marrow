@@ -1,0 +1,1704 @@
+{
+ "version": 1,
+ "id": "exnihilo_tools",
+ "title": "Hammers, crooks, silkworms, seeds, pebbles and falling blocks",
+ "description": "Hammers, crooks, silkworms, seeds, pebbles and falling blocks",
+ "java_version": 25,
+ "mods": [
+  "exnihilosequentia"
+ ],
+ "mc_versions": [
+  "26.4.1"
+ ],
+ "seed": "0x6D6172726F77",
+ "seed_u64": 120265299357559,
+ "viewport": [
+  1280,
+  720
+ ],
+ "gui_scale": 2,
+ "timeout_ms": 120000,
+ "world": {
+  "name": "marrow_tools",
+  "preset": "superflat",
+  "time": 6000,
+  "weather": "clear",
+  "difficulty": "peaceful",
+  "mode": "survival",
+  "cheats": true
+ },
+ "env": {
+  "ALSOFT_DRIVERS": "null"
+ },
+ "forbidden_log_patterns": [],
+ "expect": [
+  "ST_CROOK_STRING",
+  "ST_CROOK_TAG",
+  "ST_CROOK_WORN",
+  "ST_FALLS",
+  "ST_HAMMER_COBBLESTONE",
+  "ST_HAMMER_CRUSHED_ANDESITE",
+  "ST_HAMMER_DUST",
+  "ST_HAMMER_GRAVEL",
+  "ST_HAMMER_SAND",
+  "ST_HAMMER_WORN",
+  "ST_INFESTED",
+  "ST_INFESTING",
+  "ST_PEBBLE",
+  "ST_SEEDS",
+  "ST_SEED_USED",
+  "ST_SPREAD"
+ ],
+ "forbidden": [
+  "ST_BAD_BOTH_DROPS"
+ ],
+ "options": {
+  "tutorialStep": "none",
+  "narrator": 0,
+  "soundCategory_master": 0,
+  "guiScale": 2,
+  "overrideWidth": 1280,
+  "overrideHeight": 720,
+  "pauseOnLostFocus": false
+ },
+ "steps": [
+  {
+   "phase": "boot",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "splash_done": true,
+    "timeout_ms": 90000
+   }
+  },
+  {
+   "phase": "join",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "state_eq": {
+     "field": "in_world",
+     "value": true
+    },
+    "timeout_ms": 90000
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 300
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/gamemode survival @p"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/gamerule random_tick_speed 0"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/fill -5 63 -5 5 63 5 minecraft:smooth_stone"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/fill -5 64 -5 5 69 5 minecraft:air"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "teleport",
+    "pos": [
+     0.5,
+     64,
+     0.5
+    ],
+    "yaw": 0,
+    "pitch": 35,
+    "dim": 0
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 40
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/setblock 0 64 2 minecraft:stone"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/clear @p"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/item replace entity @p hotbar.0 with exnihilosequentia:diamond_hammer 1"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "select_hotbar",
+    "slot": 0
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 20
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "dig",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "expected_ticks": 40
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 180
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 40
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if items entity @p container.* minecraft:cobblestone run say ST_HAMMER_COBBLESTONE"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if items entity @e[type=item] contents minecraft:cobblestone run say ST_HAMMER_COBBLESTONE"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/kill @e[type=item]"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/clear @p"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 20
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/setblock 0 64 2 minecraft:cobblestone"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/clear @p"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/item replace entity @p hotbar.0 with exnihilosequentia:diamond_hammer 1"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "select_hotbar",
+    "slot": 0
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 20
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "dig",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "expected_ticks": 40
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 180
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 40
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if items entity @p container.* minecraft:gravel run say ST_HAMMER_GRAVEL"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if items entity @e[type=item] contents minecraft:gravel run say ST_HAMMER_GRAVEL"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/kill @e[type=item]"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/clear @p"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 20
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/setblock 0 64 2 minecraft:gravel"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/clear @p"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/item replace entity @p hotbar.0 with exnihilosequentia:diamond_hammer 1"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "select_hotbar",
+    "slot": 0
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 20
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "dig",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "expected_ticks": 40
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 180
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 40
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if items entity @p container.* minecraft:sand run say ST_HAMMER_SAND"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if items entity @e[type=item] contents minecraft:sand run say ST_HAMMER_SAND"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/kill @e[type=item]"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/clear @p"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 20
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/setblock 0 64 2 minecraft:sand"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/clear @p"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/item replace entity @p hotbar.0 with exnihilosequentia:diamond_hammer 1"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "select_hotbar",
+    "slot": 0
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 20
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "dig",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "expected_ticks": 40
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 180
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 40
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if items entity @p container.* exnihilosequentia:dust run say ST_HAMMER_DUST"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if items entity @e[type=item] contents exnihilosequentia:dust run say ST_HAMMER_DUST"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/kill @e[type=item]"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/clear @p"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 20
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/setblock 0 64 2 minecraft:andesite"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/clear @p"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/item replace entity @p hotbar.0 with exnihilosequentia:diamond_hammer 1"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "select_hotbar",
+    "slot": 0
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 20
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "dig",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "expected_ticks": 40
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 180
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 40
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if items entity @p container.* exnihilosequentia:crushed_andesite run say ST_HAMMER_CRUSHED_ANDESITE"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if items entity @e[type=item] contents exnihilosequentia:crushed_andesite run say ST_HAMMER_CRUSHED_ANDESITE"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/kill @e[type=item]"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/clear @p"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 20
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/setblock 0 64 2 minecraft:cobblestone"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/clear @p"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/item replace entity @p hotbar.0 with exnihilosequentia:diamond_hammer 1"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "select_hotbar",
+    "slot": 0
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 20
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "dig",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "expected_ticks": 40
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 180
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 40
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if items entity @p container.* exnihilosequentia:diamond_hammer[damage=1] run say ST_HAMMER_WORN"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if items entity @e[type=item] contents exnihilosequentia:diamond_hammer[damage=1] run say ST_HAMMER_WORN"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 40
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if items entity @p container.* minecraft:cobblestone run say ST_BAD_BOTH_DROPS"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if items entity @e[type=item] contents minecraft:cobblestone run say ST_BAD_BOTH_DROPS"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/kill @e[type=item]"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/clear @p"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 20
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/setblock 0 64 2 exnihilosequentia:infested_leaves"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/clear @p"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/item replace entity @p hotbar.0 with exnihilosequentia:wooden_crook 1"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "select_hotbar",
+    "slot": 0
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 20
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "dig",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "expected_ticks": 20
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 120
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 40
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if items entity @p container.* minecraft:string run say ST_CROOK_STRING"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if items entity @e[type=item] contents minecraft:string run say ST_CROOK_STRING"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 40
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if items entity @p container.* exnihilosequentia:wooden_crook[damage=1] run say ST_CROOK_WORN"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if items entity @e[type=item] contents exnihilosequentia:wooden_crook[damage=1] run say ST_CROOK_WORN"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 40
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if items entity @p container.* #exnihilosequentia:crook run say ST_CROOK_TAG"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if items entity @e[type=item] contents #exnihilosequentia:crook run say ST_CROOK_TAG"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/kill @e[type=item]"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/clear @p"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 20
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/setblock 0 64 2 minecraft:grass_block"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/clear @p"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "select_hotbar",
+    "slot": 0
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 20
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": true
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": true
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": true
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": true
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": true
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": true
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "GET",
+   "path": "/screenshot?stage=final",
+   "save": "a_pebbles.png",
+   "non_blank": true
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 40
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if items entity @p container.* exnihilosequentia:stone_pebble run say ST_PEBBLE"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if items entity @e[type=item] contents exnihilosequentia:stone_pebble run say ST_PEBBLE"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/kill @e[type=item]"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/clear @p"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 20
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/setblock 0 64 2 minecraft:dirt"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/clear @p"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/item replace entity @p hotbar.0 with exnihilosequentia:grass_seeds 2"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "select_hotbar",
+    "slot": 0
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 20
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 40
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if block 0 64 2 minecraft:grass_block run say ST_SEEDS"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 40
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if items entity @p container.* exnihilosequentia:grass_seeds[count=1] run say ST_SEED_USED"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if items entity @e[type=item] contents exnihilosequentia:grass_seeds[count=1] run say ST_SEED_USED"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/kill @e[type=item]"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/clear @p"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 20
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/fill 0 64 2 2 65 3 minecraft:oak_leaves[persistent=true]"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/clear @p"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/item replace entity @p hotbar.0 with exnihilosequentia:silkworm 1"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "select_hotbar",
+    "slot": 0
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 20
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 40
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if block 0 64 2 exnihilosequentia:infesting_leaves run say ST_INFESTING"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/tick sprint 230"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 120
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 40
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if block 0 64 2 exnihilosequentia:infested_leaves run say ST_INFESTED"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/tick sprint 3000"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 300
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 40
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if block 1 64 2 exnihilosequentia:infested_leaves run say ST_SPREAD"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "GET",
+   "path": "/screenshot?stage=final",
+   "save": "b_leaves.png",
+   "non_blank": true
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/setblock -2 67 3 exnihilosequentia:crushed_granite"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 80
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 40
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if block -2 64 3 exnihilosequentia:crushed_granite run say ST_FALLS"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 30
+   }
+  },
+  {
+   "phase": "end",
+   "method": "GET",
+   "path": "/logs?since=0"
+  },
+  {
+   "phase": "end",
+   "method": "GET",
+   "path": "/state"
+  },
+  {
+   "phase": "quit",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "quit"
+   },
+   "expect_exit_code": 0,
+   "max_exit_ms": 20000
+  }
+ ],
+ "assertions": [
+  {
+   "type": "state_eq",
+   "field": "in_world",
+   "value": true
+  },
+  {
+   "type": "state_eq",
+   "field": "trap_count",
+   "value": 0
+  },
+  {
+   "type": "state_eq",
+   "field": "quarantined_count",
+   "value": 0
+  }
+ ]
+}

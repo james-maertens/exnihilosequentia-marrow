@@ -1,0 +1,12 @@
+{
+ "category": "misc",
+ "ingredients": [
+  "minecraft:clay_ball",
+  "minecraft:bone_meal"
+ ],
+ "result": {
+  "count": 1,
+  "id": "exnihilosequentia:porcelain_clay"
+ },
+ "type": "minecraft:crafting_shapeless"
+}

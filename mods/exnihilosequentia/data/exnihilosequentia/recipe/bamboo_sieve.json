@@ -1,0 +1,18 @@
+{
+ "category": "misc",
+ "key": {
+  "l": "minecraft:bamboo_slab",
+  "p": "minecraft:bamboo_planks",
+  "s": "minecraft:stick"
+ },
+ "pattern": [
+  "p p",
+  "plp",
+  "s s"
+ ],
+ "result": {
+  "count": 1,
+  "id": "exnihilosequentia:bamboo_sieve"
+ },
+ "type": "minecraft:crafting_shaped"
+}

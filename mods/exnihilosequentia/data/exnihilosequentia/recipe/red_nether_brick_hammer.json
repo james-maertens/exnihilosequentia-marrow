@@ -1,0 +1,17 @@
+{
+ "category": "misc",
+ "key": {
+  "-": "minecraft:stick",
+  "x": "minecraft:red_nether_bricks"
+ },
+ "pattern": [
+  " x ",
+  " -x",
+  "-  "
+ ],
+ "result": {
+  "count": 1,
+  "id": "exnihilosequentia:red_nether_brick_hammer"
+ },
+ "type": "minecraft:crafting_shaped"
+}

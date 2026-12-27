@@ -1,0 +1,11 @@
+{
+ "category": "misc",
+ "cookingtime": 100,
+ "experience": 0.1,
+ "ingredient": "exnihilosequentia:silkworm",
+ "result": {
+  "count": 1,
+  "id": "exnihilosequentia:cooked_silkworm"
+ },
+ "type": "minecraft:blasting"
+}

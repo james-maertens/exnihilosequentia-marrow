@@ -1,0 +1,18 @@
+{
+ "category": "misc",
+ "key": {
+  "l": "minecraft:cherry_slab",
+  "p": "minecraft:cherry_planks",
+  "s": "minecraft:stick"
+ },
+ "pattern": [
+  "p p",
+  "plp",
+  "s s"
+ ],
+ "result": {
+  "count": 1,
+  "id": "exnihilosequentia:cherry_sieve"
+ },
+ "type": "minecraft:crafting_shaped"
+}

@@ -1,0 +1,11 @@
+{
+ "category": "misc",
+ "cookingtime": 200,
+ "experience": 0.7,
+ "ingredient": "exnihilosequentia:unfired_crucible",
+ "result": {
+  "count": 1,
+  "id": "exnihilosequentia:fired_crucible"
+ },
+ "type": "minecraft:smelting"
+}

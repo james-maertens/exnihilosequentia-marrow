@@ -1,0 +1,17 @@
+{
+ "category": "misc",
+ "key": {
+  "g": "minecraft:raw_gold",
+  "x": "exnihilosequentia:blackstone_pebble"
+ },
+ "pattern": [
+  "xxx",
+  "xgx",
+  "xxx"
+ ],
+ "result": {
+  "count": 1,
+  "id": "minecraft:gilded_blackstone"
+ },
+ "type": "minecraft:crafting_shaped"
+}

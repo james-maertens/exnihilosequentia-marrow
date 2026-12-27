@@ -1,0 +1,435 @@
+namespace exnihilosequentia
+
+// What happens in the world: clicks, breaking and ticking.
+
+priv const SNEAK: u32 = 1u32
+/// The Wooden Bucket mod. Its buckets work here when it is installed.
+priv const WOODEN: str = "woodenbucket"
+
+/// Full name and state of a block, such as `minecraft:lava[level=0]`.
+pub fn block_name(dim: i32, x: i32, y: i32, z: i32) -> str needs { marrow.WorldRead } {
+    let buf: Vec<u8> = Vec.filled<u8>(256u64, 0u8)
+    let n: i64 = marrow.WorldRead.block_state_name(marrow.WorldRead.get_block(dim, x, y, z), mut buf.view_of_mut())
+    if n <= 0i64 || n > 256i64 { return "" }
+    std.text.from_utf8_lossy(buf.view_of()[0u64..n.to_u64()])
+}
+
+/// True for vanilla items and for items some loaded mod registered.
+priv fn exists(name: str) -> bool needs { marrow.Data } {
+    name.starts_with("minecraft:") || marrow.Data.find_def_id(content.TBL_ITEM.to_u8(), content.id_hash_full(name)) is .Some(_)
+}
+
+/// Drops one item above a block.
+priv fn drop(dim: i32, x: i32, y: i32, z: i32, hash: u64) needs { marrow.WorldWrite } {
+    let at: marrow.Vec3d = marrow.Vec3d { x: x.to_f64() + 0.5f64, y: y.to_f64() + 1.1f64, z: z.to_f64() + 0.5f64 }
+    let still: marrow.Vec3d = marrow.Vec3d { x: 0.0f64, y: 0.1f64, z: 0.0f64 }
+    let _: bool = marrow.WorldWrite.drop_item_ex(dim, at, still, marrow.StackHandle { key: resource.key_from_bits(hash), amount: 1i64, aux_val: 0u64 }, 10i32)
+}
+
+/// Uses one item from a slot. Creative players keep theirs.
+priv fn spend(player: u32, slot: u16, creative: bool) -> bool needs { marrow.WorldRead, marrow.WorldWrite } {
+    if creative { return true }
+    let h: marrow.StackHandle = marrow.WorldRead.player_slot_get(player, slot)
+    if h.amount <= 0i64 { return false }
+    let left: marrow.StackHandle = h
+    left.amount = h.amount - 1i64
+    marrow.WorldWrite.set_player_slot(player, slot, if left.amount > 0i64 { left } else { marrow.stack_handle_empty() })
+}
+
+/// Item names for the vanilla blocks a sieve or crucible may take, found from the hash of the held item.
+priv fn leaf_name(hash: u64) -> str {
+    let woods: [str; 11] = ["oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "azalea", "flowering_azalea"]
+    let i: u64 = 0u64
+    while i < 11u64 {
+        if content.id_hash_full("minecraft:${woods[i]}_leaves") == hash { return "minecraft:${woods[i]}_leaves" }
+        if content.id_hash_full("minecraft:${woods[i]}_sapling") == hash { return "minecraft:${woods[i]}_sapling" }
+        i += 1u64
+    }
+    ""
+}
+
+priv fn set_named(dim: i32, x: i32, y: i32, z: i32, name: str) -> bool needs { marrow.WorldRead, marrow.WorldWrite } {
+    let .Some(s) = marrow.WorldRead.block_state_id(name) else { return false }
+    marrow.WorldWrite.set_block(dim, x, y, z, s)
+    true
+}
+
+/// Shows the mesh (`lit`) and whether a block is inside (`active`), keeping any water.
+priv fn show_sieve(st: State, i: u64) needs { marrow.WorldRead, marrow.WorldWrite } {
+    let (dim, x, y, z): (i32, i32, i32, i32) = (st.sieves[i].dim, st.sieves[i].x, st.sieves[i].y, st.sieves[i].z)
+    let full: str = block_name(dim, x, y, z)
+    let _: bool = set_named(dim, x, y, z, "${bare(full)}[active=${st.sieves[i].block != 0u64},lit=${st.sieves[i].mesh != 0u8},waterlogged=${full.contains("waterlogged=true")}]")
+}
+
+/// Shows fluid once there is a bucket of it to take. `lit` means lava.
+priv fn show_pot(st: State, i: u64) needs { marrow.WorldRead, marrow.WorldWrite } {
+    let (dim, x, y, z): (i32, i32, i32, i32) = (st.pots[i].dim, st.pots[i].x, st.pots[i].y, st.pots[i].z)
+    let full: str = block_name(dim, x, y, z)
+    let ready: bool = st.pots[i].fluid >= 1000i64
+    let lava: bool = ready && st.pots[i].lava
+    if full.contains("active=true") == ready && full.contains("lit=true") == lava { return }
+    let _: bool = set_named(dim, x, y, z, "${bare(full)}[active=${ready},lit=${lava}]")
+}
+
+/// Shakes one sieve, or fills it. Returns true when something changed.
+priv fn work_sieve(mut st: State, i: u64, player: u32, slot: u16, creative: bool) -> bool needs { marrow.WorldRead, marrow.WorldWrite, marrow.Data } {
+    if st.sieves[i].mesh == 0u8 { return false }
+    let (dim, x, y, z): (i32, i32, i32, i32) = (st.sieves[i].dim, st.sieves[i].x, st.sieves[i].y, st.sieves[i].z)
+    let wet: bool = block_name(dim, x, y, z).contains("waterlogged=true")
+    let changed: bool = false
+    let was_full: bool = st.sieves[i].block != 0u64
+    if was_full && st.tick >= st.sieves[i].last + SHAKE_GAP {
+        st.sieves[i].last = st.tick
+        st.sieves[i].shakes += 1u32
+        changed = true
+        if st.sieves[i].shakes >= SIEVE_CLICKS {
+            let block: u64 = st.sieves[i].block
+            let mesh: u8 = st.sieves[i].mesh
+            st.sieves[i].block = 0u64
+            st.sieves[i].shakes = 0u32
+            let got: Vec<str> = sifted(mut st, block, leaf_name(block).ends_with("_leaves"), mesh, wet)
+            let k: u64 = 0u64
+            while k < got.len() {
+                if exists(got[k]) { drop(dim, x, y, z, content.id_hash_full(got[k])) }
+                k += 1u64
+            }
+        }
+    }
+    if st.sieves[i].block == 0u64 {
+        let h: marrow.StackHandle = marrow.WorldRead.player_slot_get(player, slot)
+        if h.amount > 0i64 && siftable(st, h.key.bits, leaf_name(h.key.bits).ends_with("_leaves"), st.sieves[i].mesh, wet) {
+            if spend(player, slot, creative) {
+                st.sieves[i].block = h.key.bits
+                st.sieves[i].shakes = 0u32
+                changed = true
+            }
+        }
+    }
+    if was_full != (st.sieves[i].block != 0u64) { show_sieve(st, i) }
+    changed
+}
+
+/// A click on a sieve works every sieve within two blocks on the same level.
+pub fn click_sieve(mut st: State, dim: i32, x: i32, y: i32, z: i32, player: u32, slot: u16, sneak: bool, creative: bool) -> bool needs { marrow.WorldRead, marrow.WorldWrite, marrow.Data } {
+    let held: marrow.StackHandle = marrow.WorldRead.player_slot_get(player, slot)
+    if sieve_at(st, dim, x, y, z) is .None { st.sieves.push(Sieve { dim: dim, x: x, y: y, z: z, mesh: 0u8, block: 0u64, shakes: 0u32, last: 0u64 }) }
+    let i: u64 = sieve_at(st, dim, x, y, z) ?? 0u64
+    if sneak && held.amount <= 0i64 {
+        if st.sieves[i].mesh == 0u8 { return false }
+        give_back(mut st, i)
+        show_sieve(st, i)
+        return true
+    }
+    let mesh: u8 = if held.amount > 0i64 { mesh_of(held.key.bits) } else { 0u8 }
+    if mesh != 0u8 && st.sieves[i].mesh == 0u8 {
+        if !spend(player, slot, creative) { return false }
+        st.sieves[i].mesh = mesh
+        show_sieve(st, i)
+        return true
+    }
+    // A sieve that lost its mesh without us (moved, or replaced by a command) starts empty.
+    if block_name(dim, x, y, z).contains("lit=false") && st.sieves[i].mesh != 0u8 {
+        st.sieves[i].mesh = 0u8
+        st.sieves[i].block = 0u64
+    }
+    let changed: bool = false
+    let k: u64 = 0u64
+    while k < st.sieves.len() {
+        let dx: i32 = st.sieves[k].x - x
+        let dz: i32 = st.sieves[k].z - z
+        if st.sieves[k].dim == dim && st.sieves[k].y == y && dx >= -SIEVE_RANGE && dx <= SIEVE_RANGE && dz >= -SIEVE_RANGE && dz <= SIEVE_RANGE {
+            if work_sieve(mut st, k, player, slot, creative) { changed = true }
+        }
+        k += 1u64
+    }
+    changed
+}
+
+/// Drops the mesh and the block inside, and empties the sieve.
+priv fn give_back(mut st: State, i: u64) needs { marrow.WorldWrite } {
+    let names: [str; 6] = ["string_mesh", "flint_mesh", "iron_mesh", "diamond_mesh", "emerald_mesh", "netherite_mesh"]
+    let (dim, x, y, z): (i32, i32, i32, i32) = (st.sieves[i].dim, st.sieves[i].x, st.sieves[i].y, st.sieves[i].z)
+    if st.sieves[i].mesh != 0u8 { drop(dim, x, y, z, content.id_hash(NS, names[(st.sieves[i].mesh - 1u8).to_u64()])) }
+    if st.sieves[i].block != 0u64 { drop(dim, x, y, z, st.sieves[i].block) }
+    st.sieves[i].mesh = 0u8
+    st.sieves[i].block = 0u64
+    st.sieves[i].shakes = 0u32
+}
+
+/// Name of the item a crucible is holding, found from its hash.
+priv fn melt_name(st: State, hash: u64) -> str {
+    let leaf: str = leaf_name(hash)
+    if leaf.len() > 0u64 { return leaf }
+    let i: u64 = 0u64
+    while i < st.melts.len() {
+        if content.id_hash_full(st.melts[i].from) == hash { return st.melts[i].from.clone() }
+        i += 1u64
+    }
+    ""
+}
+
+/// Swaps one held bucket for another.
+priv fn swap_bucket(dim: i32, x: i32, y: i32, z: i32, player: u32, slot: u16, creative: bool, held: marrow.StackHandle, to: u64, aux: u64) -> bool needs { marrow.WorldRead, marrow.WorldWrite } {
+    if held.amount == 1i64 && !creative { return marrow.WorldWrite.set_player_slot(player, slot, marrow.StackHandle { key: resource.key_from_bits(to), amount: 1i64, aux_val: aux }) }
+    if !spend(player, slot, creative) { return false }
+    if !creative || to != content.id_hash("minecraft", "bucket") { drop(dim, x, y, z, to) }
+    true
+}
+
+/// Empties a wooden bucket by that mod's own rules: lava burns it away, anything else costs one use.
+priv fn empty_wooden(player: u32, slot: u16, held: marrow.StackHandle, lava: bool) needs { marrow.WorldRead, marrow.WorldWrite } {
+    if lava {
+        let _: bool = marrow.WorldWrite.set_player_slot(player, slot, marrow.stack_handle_empty())
+        return
+    }
+    // Damage lands at once but slot writes are queued, so wear it first and swap what is left.
+    let wear: marrow.ItemDamageResult = marrow.WorldWrite.damage_player_item(player, slot, 1u32)
+    if wear.broke { return }
+    let worn: marrow.StackHandle = marrow.WorldRead.player_slot_get(player, slot)
+    let _: bool = marrow.WorldWrite.set_player_slot(player, slot, marrow.StackHandle { key: resource.key_from_bits(content.id_hash(WOODEN, "wooden_bucket")), amount: 1i64, aux_val: if worn.amount > 0i64 { worn.aux_val } else { held.aux_val } })
+}
+
+/// A click on a crucible or barrel: move a bucket of fluid, or put something in to melt.
+pub fn click_pot(mut st: State, dim: i32, x: i32, y: i32, z: i32, wood: bool, barrel: bool, player: u32, slot: u16, creative: bool) -> bool needs { marrow.WorldRead, marrow.WorldWrite } {
+    if pot_at(st, dim, x, y, z) is .None { st.pots.push(new_pot(dim, x, y, z, wood, barrel)) }
+    let i: u64 = pot_at(st, dim, x, y, z) ?? 0u64
+    let held: marrow.StackHandle = marrow.WorldRead.player_slot_get(player, slot)
+    if held.amount <= 0i64 { return false }
+    let wooden: bool = held.key.bits == content.id_hash(WOODEN, "wooden_bucket")
+    if wooden || held.key.bits == content.id_hash("minecraft", "bucket") {
+        if st.pots[i].fluid < 1000i64 { return false }
+        let full: u64 = if wooden { content.id_hash(WOODEN, if st.pots[i].lava { "wooden_lava_bucket" } else { "wooden_water_bucket" }) } else { content.id_hash("minecraft", if st.pots[i].lava { "lava_bucket" } else { "water_bucket" }) }
+        // A wooden bucket keeps its wear.
+        if !swap_bucket(dim, x, y, z, player, slot, creative, held, full, if wooden { held.aux_val } else { 0u64 }) { return false }
+        st.pots[i].fluid -= 1000i64
+        show_pot(st, i)
+        return true
+    }
+    if barrel {
+        let wood_lava: bool = held.key.bits == content.id_hash(WOODEN, "wooden_lava_bucket")
+        let wood_water: bool = held.key.bits == content.id_hash(WOODEN, "wooden_water_bucket")
+        let lava: bool = wood_lava || held.key.bits == content.id_hash("minecraft", "lava_bucket")
+        // Wooden barrels refuse lava, as upstream does with anything over 300 degrees.
+        if (!lava && !wood_water && held.key.bits != content.id_hash("minecraft", "water_bucket")) || (lava && wood) || st.pots[i].fluid > 0i64 { return false }
+        if wood_lava || wood_water {
+            if !creative { empty_wooden(player, slot, held, wood_lava) }
+        } else if !swap_bucket(dim, x, y, z, player, slot, creative, held, content.id_hash("minecraft", "bucket"), 0u64) { return false }
+        st.pots[i].fluid = BARREL_MAX
+        st.pots[i].lava = lava
+        show_pot(st, i)
+        return true
+    }
+    let .Some(r) = melt_row(st, melt_name(st, held.key.bits), wood) else { return false }
+    if st.pots[i].count > 0i64 && st.pots[i].item != held.key.bits { return false }
+    if st.pots[i].count >= CRUCIBLE_ITEMS { return false }
+    if (st.pots[i].fluid > 0i64 || st.pots[i].solid > 0i64) && st.pots[i].lava != st.melts[r].lava && st.pots[i].fluid > 0i64 { return false }
+    if !spend(player, slot, creative) { return false }
+    st.pots[i].item = held.key.bits
+    st.pots[i].count += 1i64
+    true
+}
+
+/// Turns nearby leaves into nests, each with a 30% chance.
+priv fn spread(mut st: State, dim: i32, x: i32, y: i32, z: i32) needs { marrow.WorldRead, marrow.WorldWrite } {
+    let dy: i32 = -1i32
+    while dy <= 1i32 {
+        let dx: i32 = -1i32
+        while dx <= 1i32 {
+            let dz: i32 = -1i32
+            while dz <= 1i32 {
+                if is_leaves(bare(block_name(dim, x + dx, y + dy, z + dz))) && roll(mut st) < SPREAD_CHANCE { let _: bool = infest(mut st, dim, x + dx, y + dy, z + dz) }
+                dz += 1i32
+            }
+            dx += 1i32
+        }
+        dy += 1i32
+    }
+}
+
+/// Starts silkworms on a leaf block.
+pub fn infest(mut st: State, dim: i32, x: i32, y: i32, z: i32) -> bool needs { marrow.WorldRead, marrow.WorldWrite } {
+    if st.leaves.len() >= MAX_LEAVES || leaf_at(st, dim, x, y, z) is .Some(_) { return false }
+    if !set_named(dim, x, y, z, "exnihilosequentia:infesting_leaves") { return false }
+    st.leaves.push(Leaf { dim: dim, x: x, y: y, z: z, ticks: 0u32, done: false })
+    true
+}
+
+priv fn forget_leaf(mut st: State, i: u64) {
+    try {
+        let _: Leaf = st.leaves.swap_remove(i)?
+    } catch {
+        std.NotFound { .. } => {}
+    }
+}
+
+/// Everything that happens each tick. Returns true when there is something to save.
+pub fn step(mut st: State) -> bool needs { marrow.WorldRead, marrow.WorldWrite } {
+    st.tick += 1u64
+    let changed: bool = false
+    let i: u64 = 0u64
+    while i < st.leaves.len() {
+        let l: Leaf = Leaf { dim: st.leaves[i].dim, x: st.leaves[i].x, y: st.leaves[i].y, z: st.leaves[i].z, ticks: st.leaves[i].ticks + 1u32, done: st.leaves[i].done }
+        if marrow.WorldRead.is_loaded(l.dim, l.x >> 4i32, l.z >> 4i32) {
+            st.leaves[i].ticks = l.ticks
+            if !l.done && l.ticks >= INFEST_TICKS {
+                st.leaves[i].done = true
+                st.leaves[i].ticks = 0u32
+                let _: bool = set_named(l.dim, l.x, l.y, l.z, "exnihilosequentia:infested_leaves")
+                spread(mut st, l.dim, l.x, l.y, l.z)
+                changed = true
+            } else if l.done && l.ticks >= SPREAD_TICKS {
+                st.leaves[i].ticks = 0u32
+                if bare(block_name(l.dim, l.x, l.y, l.z)) == "exnihilosequentia:infested_leaves" {
+                    spread(mut st, l.dim, l.x, l.y, l.z)
+                } else {
+                    forget_leaf(mut st, i)
+                    i -= 1u64
+                }
+                changed = true
+            }
+        }
+        i += 1u64
+    }
+    if st.tick % MELT_TICKS == 0u64 {
+        i = 0u64
+        while i < st.pots.len() {
+            let (dim, x, y, z): (i32, i32, i32, i32) = (st.pots[i].dim, st.pots[i].x, st.pots[i].y, st.pots[i].z)
+            if marrow.WorldRead.is_loaded(dim, x >> 4i32, z >> 4i32) {
+                let here: str = bare(block_name(dim, x, y, z))
+                if !here.starts_with("exnihilosequentia:") || !here.ends_with(if st.pots[i].barrel { "_barrel" } else { "_crucible" }) {
+                    // Blown up or replaced without a player breaking it.
+                    forget_pot(mut st, i)
+                    changed = true
+                    continue
+                }
+                if st.pots[i].barrel {
+                    if st.pots[i].fluid < BARREL_MAX && !(st.pots[i].lava && st.pots[i].fluid > 0i64) && raining(dim, x, y + 1i32, z) {
+                        let n: i64 = st.pots[i].fluid + RAIN_FILL * MELT_TICKS.to_i64()
+                        st.pots[i].fluid = if n > BARREL_MAX { BARREL_MAX } else { n }
+                        st.pots[i].lava = false
+                        changed = true
+                    }
+                } else if st.pots[i].count > 0i64 || st.pots[i].solid > 0i64 {
+                    let h: i64 = heat_of(st, block_name(dim, x, y - 1i32, z))
+                    if st.pots[i].wood && h < WOOD_HEAT { h = WOOD_HEAT }
+                    let (gives, lava): (i64, bool) = match melt_row(st, melt_name(st, st.pots[i].item), st.pots[i].wood) {
+                        .Some(r) => (st.melts[r].amount, st.melts[r].lava)
+                        .None => (0i64, false)
+                    }
+                    melt_step(mut st.pots[i], h, gives, lava)
+                    changed = true
+                }
+                show_pot(st, i)
+            }
+            i += 1u64
+        }
+    }
+    changed
+}
+
+/// True when rain (not snow) reaches this spot.
+priv fn raining(dim: i32, x: i32, y: i32, z: i32) -> bool needs { marrow.WorldRead } {
+    let .Some(w) = marrow.WorldRead.world_info(dim) else { return false }
+    if w.rain <= 0.2f32 { return false }
+    let .Some(c) = marrow.WorldRead.biome_climate_at(dim, x, y, z) else { return false }
+    let .Some(top) = marrow.WorldRead.heightmap_y(dim, marrow.HEIGHTMAP_WORLD_SURFACE, x, z) else { return false }
+    c.precipitation == marrow.PRECIP_RAIN && top <= y
+}
+
+priv fn forget_pot(mut st: State, i: u64) {
+    try {
+        let _: Pot = st.pots.swap_remove(i)?
+    } catch {
+        std.NotFound { .. } => {}
+    }
+}
+
+/// Uses an item on a block. Returns true when the click was ours.
+pub fn use_on(mut st: State, e: marrow.EventContext, name: str, slot: u16) -> bool needs { marrow.WorldRead, marrow.WorldWrite, marrow.Data } {
+    let creative: bool = e.flags & marrow.EV_FLAG_CREATIVE != 0u32
+    let sneak: bool = e.flags & SNEAK != 0u32
+    let held: marrow.StackHandle = marrow.WorldRead.player_slot_get(e.player_id, slot)
+    if name.starts_with("exnihilosequentia:") {
+        if name.ends_with("_sieve") {
+            let _: bool = click_sieve(mut st, e.dim, e.x, e.y, e.z, e.player_id, slot, sneak, creative)
+            return true
+        }
+        if name.ends_with("_crucible") && name != "exnihilosequentia:unfired_crucible" {
+            let _: bool = click_pot(mut st, e.dim, e.x, e.y, e.z, name != "exnihilosequentia:fired_crucible", false, e.player_id, slot, creative)
+            return true
+        }
+        if name.ends_with("_barrel") {
+            let _: bool = click_pot(mut st, e.dim, e.x, e.y, e.z, name != "exnihilosequentia:stone_barrel", true, e.player_id, slot, creative)
+            return true
+        }
+        return false
+    }
+    if held.amount <= 0i64 {
+        // Star Technology's own rule: sneak and click grass with an empty hand to find pebbles.
+        if !sneak || name != "minecraft:grass_block" { return false }
+        let kinds: [str; 4] = ["stone_pebble", "andesite_pebble", "granite_pebble", "diorite_pebble"]
+        let i: u64 = 0u64
+        while i < 4u64 {
+            if roll(mut st) < (if i == 0u64 { 7500u64 } else { 5000u64 }) { drop(e.dim, e.x, e.y, e.z, content.id_hash(NS, kinds[i])) }
+            i += 1u64
+        }
+        return true
+    }
+    if held.key.bits == content.id_hash(NS, "silkworm") && is_leaves(name) {
+        if infest(mut st, e.dim, e.x, e.y, e.z) { let _: bool = spend(e.player_id, slot, creative) }
+        return true
+    }
+    let i: u64 = 0u64
+    while i < st.items.len() {
+        if st.items[i].on == name && name.len() > 0u64 && content.id_hash(NS, st.items[i].id) == held.key.bits {
+            if set_named(e.dim, e.x, e.y, e.z, st.items[i].becomes) { let _: bool = spend(e.player_id, slot, creative) }
+            return true
+        }
+        i += 1u64
+    }
+    false
+}
+
+/// Removes the block and wears the tool. Marrow 0.3.14 only honours suppress_vanilla_drops for its own blocks,
+/// so vanilla blocks would drop themselves as well.
+priv fn take(e: marrow.EventContext, slot: u16) needs { marrow.WorldWrite } {
+    let _ = marrow.WorldWrite.damage_player_item(e.player_id, slot, 1u32)
+    marrow.WorldWrite.set_block(e.dim, e.x, e.y, e.z, 0u32)
+}
+
+/// Handles a broken block. Returns true when a hammer or crook replaced the drops:
+/// the block is then already gone and the caller must cancel the event.
+pub fn broken(mut st: State, e: marrow.EventContext, name: str, slot: u16) -> bool needs { marrow.WorldRead, marrow.WorldWrite, marrow.Data } {
+    if sieve_at(st, e.dim, e.x, e.y, e.z) is .Some(i) {
+        give_back(mut st, i)
+        try {
+            let _: Sieve = st.sieves.swap_remove(i)?
+        } catch {
+            std.NotFound { .. } => {}
+        }
+    }
+    if pot_at(st, e.dim, e.x, e.y, e.z) is .Some(i) { forget_pot(mut st, i) }
+    if leaf_at(st, e.dim, e.x, e.y, e.z) is .Some(i) { forget_leaf(mut st, i) }
+    if e.flags & marrow.EV_FLAG_CREATIVE != 0u32 { return false }
+    let kind: u8 = tool_kind(st, marrow.WorldRead.player_slot_get(e.player_id, slot).key.bits)
+    if kind == K_HAMMER {
+        let to: str = crushed(st, name)
+        if to.len() == 0u64 { return false }
+        take(e, slot)
+        drop(e.dim, e.x, e.y - 1i32, e.z, content.id_hash_full(to))
+        return true
+    }
+    if kind == K_CROOK {
+        let got: Vec<str> = crooked(mut st, name)
+        if !is_leaves(name) && name != "exnihilosequentia:infested_leaves" { return false }
+        if got.len() == 0u64 { return false }
+        take(e, slot)
+        let k: u64 = 0u64
+        while k < got.len() {
+            if exists(got[k]) { drop(e.dim, e.x, e.y - 1i32, e.z, content.id_hash_full(got[k])) }
+            k += 1u64
+        }
+        return true
+    }
+    false
+}

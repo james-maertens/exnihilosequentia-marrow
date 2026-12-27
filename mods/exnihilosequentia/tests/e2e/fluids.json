@@ -1,0 +1,1555 @@
+{
+ "version": 1,
+ "id": "exnihilo_fluids",
+ "title": "Crucibles and barrels",
+ "description": "Crucibles and barrels",
+ "java_version": 25,
+ "mods": [
+  "exnihilosequentia"
+ ],
+ "mc_versions": [
+  "26.4.1"
+ ],
+ "seed": "0x6D6172726F77",
+ "seed_u64": 120265299357559,
+ "viewport": [
+  1280,
+  720
+ ],
+ "gui_scale": 2,
+ "timeout_ms": 120000,
+ "world": {
+  "name": "marrow_fluids",
+  "preset": "superflat",
+  "time": 6000,
+  "weather": "clear",
+  "difficulty": "peaceful",
+  "mode": "survival",
+  "cheats": true
+ },
+ "env": {
+  "ALSOFT_DRIVERS": "null"
+ },
+ "forbidden_log_patterns": [],
+ "expect": [
+  "ST_EMPTY_AGAIN",
+  "ST_LAVA",
+  "ST_NOT_READY",
+  "ST_ONE_MELTS_FOUR_WAIT",
+  "ST_RAIN",
+  "ST_SHOWS_LAVA",
+  "ST_SHOWS_WATER",
+  "ST_STONE_TAKES_LAVA",
+  "ST_WATER",
+  "ST_WOOD_REFUSES_LAVA",
+  "ST_WOOD_REFUSES_STONE"
+ ],
+ "forbidden": [],
+ "options": {
+  "tutorialStep": "none",
+  "narrator": 0,
+  "soundCategory_master": 0,
+  "guiScale": 2,
+  "overrideWidth": 1280,
+  "overrideHeight": 720,
+  "pauseOnLostFocus": false
+ },
+ "steps": [
+  {
+   "phase": "boot",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "splash_done": true,
+    "timeout_ms": 90000
+   }
+  },
+  {
+   "phase": "join",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "state_eq": {
+     "field": "in_world",
+     "value": true
+    },
+    "timeout_ms": 90000
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 300
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/gamemode survival @p"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/gamerule random_tick_speed 0"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/fill -5 63 -5 5 63 5 minecraft:smooth_stone"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/fill -5 64 -5 5 69 5 minecraft:air"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "teleport",
+    "pos": [
+     0.5,
+     64,
+     0.5
+    ],
+    "yaw": 0,
+    "pitch": 35,
+    "dim": 0
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 40
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/setblock 0 63 2 minecraft:campfire[lit=true]"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/setblock 0 64 2 exnihilosequentia:oak_crucible"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/setblock 2 63 2 minecraft:lava"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/setblock 2 64 2 exnihilosequentia:fired_crucible"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/setblock -2 64 2 exnihilosequentia:oak_barrel"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/setblock -1 64 3 exnihilosequentia:stone_barrel"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/setblock 1 64 3 exnihilosequentia:unfired_crucible"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 20
+   }
+  },
+  {
+   "phase": "play",
+   "method": "GET",
+   "path": "/screenshot?stage=final",
+   "save": "a_all.png",
+   "non_blank": true
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/clear @p"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/item replace entity @p hotbar.0 with minecraft:oak_leaves 9"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "select_hotbar",
+    "slot": 0
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 20
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 40
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if items entity @p container.* minecraft:oak_leaves[count=4] run say ST_ONE_MELTS_FOUR_WAIT"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if items entity @e[type=item] contents minecraft:oak_leaves[count=4] run say ST_ONE_MELTS_FOUR_WAIT"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/clear @p"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/item replace entity @p hotbar.0 with minecraft:cobblestone 5"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "select_hotbar",
+    "slot": 0
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 20
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 40
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if items entity @p container.* minecraft:cobblestone[count=5] run say ST_WOOD_REFUSES_STONE"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if items entity @e[type=item] contents minecraft:cobblestone[count=5] run say ST_WOOD_REFUSES_STONE"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/clear @p"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/item replace entity @p hotbar.0 with minecraft:cobblestone 9"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "select_hotbar",
+    "slot": 0
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 20
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     2,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     2,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     2,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     2,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     2,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     2,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     2,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     2,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     2,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/clear @p"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/item replace entity @p hotbar.0 with minecraft:bucket 1"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "select_hotbar",
+    "slot": 0
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 20
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 40
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if items entity @p container.* minecraft:bucket run say ST_NOT_READY"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if items entity @e[type=item] contents minecraft:bucket run say ST_NOT_READY"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/tick sprint 12000"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 150
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 150
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 150
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 150
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 150
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 150
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 40
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if block 0 64 2 exnihilosequentia:oak_crucible[active=true,lit=false] run say ST_SHOWS_WATER"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 40
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if block 2 64 2 exnihilosequentia:fired_crucible[active=true,lit=true] run say ST_SHOWS_LAVA"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "GET",
+   "path": "/screenshot?stage=final",
+   "save": "b_full.png",
+   "non_blank": true
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/clear @p"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/item replace entity @p hotbar.0 with minecraft:bucket 1"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "select_hotbar",
+    "slot": 0
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 20
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     0,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 40
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if items entity @p container.* minecraft:water_bucket run say ST_WATER"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if items entity @e[type=item] contents minecraft:water_bucket run say ST_WATER"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/clear @p"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/item replace entity @p hotbar.0 with minecraft:bucket 1"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "select_hotbar",
+    "slot": 0
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 20
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     2,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 40
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if items entity @p container.* minecraft:lava_bucket run say ST_LAVA"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if items entity @e[type=item] contents minecraft:lava_bucket run say ST_LAVA"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     -2,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 40
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if items entity @p container.* minecraft:lava_bucket run say ST_WOOD_REFUSES_LAVA"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if items entity @e[type=item] contents minecraft:lava_bucket run say ST_WOOD_REFUSES_LAVA"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     -1,
+     64,
+     3
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 40
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if items entity @p container.* minecraft:bucket run say ST_STONE_TAKES_LAVA"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if items entity @e[type=item] contents minecraft:bucket run say ST_STONE_TAKES_LAVA"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/weather rain"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 60
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/tick sprint 900"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 200
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/clear @p"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/item replace entity @p hotbar.0 with minecraft:bucket 1"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "select_hotbar",
+    "slot": 0
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 20
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "interact",
+    "pos": [
+     -2,
+     64,
+     2
+    ],
+    "face": "north",
+    "hit_uv": [
+     0.5,
+     0.5
+    ],
+    "sneak": false
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 18
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 40
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if items entity @p container.* minecraft:water_bucket run say ST_RAIN"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if items entity @e[type=item] contents minecraft:water_bucket run say ST_RAIN"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 40
+   }
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if block 0 64 2 exnihilosequentia:oak_crucible[active=false] run say ST_EMPTY_AGAIN"
+   }
+  },
+  {
+   "phase": "play",
+   "method": "GET",
+   "path": "/screenshot?stage=final",
+   "save": "c_end.png",
+   "non_blank": true
+  },
+  {
+   "phase": "play",
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 30
+   }
+  },
+  {
+   "phase": "end",
+   "method": "GET",
+   "path": "/logs?since=0"
+  },
+  {
+   "phase": "end",
+   "method": "GET",
+   "path": "/state"
+  },
+  {
+   "phase": "quit",
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "quit"
+   },
+   "expect_exit_code": 0,
+   "max_exit_ms": 20000
+  }
+ ],
+ "assertions": [
+  {
+   "type": "state_eq",
+   "field": "in_world",
+   "value": true
+  },
+  {
+   "type": "state_eq",
+   "field": "trap_count",
+   "value": 0
+  },
+  {
+   "type": "state_eq",
+   "field": "quarantined_count",
+   "value": 0
+  }
+ ]
+}

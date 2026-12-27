@@ -1,0 +1,17 @@
+{
+ "category": "misc",
+ "key": {
+  "-": "minecraft:stick",
+  "x": "minecraft:blackstone"
+ },
+ "pattern": [
+  " x ",
+  " -x",
+  "-  "
+ ],
+ "result": {
+  "count": 1,
+  "id": "exnihilosequentia:blackstone_hammer"
+ },
+ "type": "minecraft:crafting_shaped"
+}

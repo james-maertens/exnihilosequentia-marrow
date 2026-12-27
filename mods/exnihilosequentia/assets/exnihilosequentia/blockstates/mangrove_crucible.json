@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "active=false": {
+   "model": "exnihilosequentia:block/mangrove_crucible"
+  },
+  "active=true,lit=false": {
+   "model": "exnihilosequentia:block/mangrove_crucible_water"
+  },
+  "active=true,lit=true": {
+   "model": "exnihilosequentia:block/mangrove_crucible_lava"
+  }
+ }
+}

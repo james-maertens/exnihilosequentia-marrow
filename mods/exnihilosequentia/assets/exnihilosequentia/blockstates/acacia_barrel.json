@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "active=false": {
+   "model": "exnihilosequentia:block/acacia_barrel"
+  },
+  "active=true,lit=false": {
+   "model": "exnihilosequentia:block/acacia_barrel_water"
+  },
+  "active=true,lit=true": {
+   "model": "exnihilosequentia:block/acacia_barrel_lava"
+  }
+ }
+}
