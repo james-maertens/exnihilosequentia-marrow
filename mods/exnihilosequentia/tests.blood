@@ -17,20 +17,20 @@ test "every block and item registers under the original id" {
 
 test "sifting follows the mesh, the water and the chance" {
     let st: State = State.new(12345u64)
-    assert siftable(st, hash("minecraft:gravel"), false, 1u8, false) && !siftable(st, hash("minecraft:gravel"), false, 2u8, false)
+    assert siftable(st, hash("minecraft:gravel"), false, 1u8, false) && !siftable(st, hash("minecraft:gravel"), false, 5u8, false)
     assert siftable(st, hash("minecraft:sand"), false, 1u8, true) && !siftable(st, hash("minecraft:stone"), false, 1u8, false)
-    let copper: u32 = 0u32
+    let flint: u32 = 0u32
     let n: u32 = 0u32
     while n < 4000u32 {
         let got: Vec<str> = sifted(mut st, hash("minecraft:gravel"), false, 1u8, false)
         let i: u64 = 0u64
         while i < got.len() {
-            if got[i] == "gtceu:crushed_copper_ore" { copper += 1u32 }
+            if got[i] == "minecraft:flint" { flint += 1u32 }
             i += 1u64
         }
         n += 1u32
     }
-    assert copper > 2450u32 && copper < 2750u32
+    assert flint > 850u32 && flint < 1150u32
 }
 
 test "hammers and crooks" {

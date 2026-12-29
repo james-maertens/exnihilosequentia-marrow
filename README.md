@@ -2,7 +2,7 @@
 
 A fresh Blood port of [Ex Nihilo: Sequentia](https://github.com/NovaMachina-Mods/ExNihiloSequentia) (NovaMachina-Mods, branch 1.20, commit `02f5f561782515302807901d696b48a489e8f1a0`) for **Marrow** on **Minecraft 26.4.1**. Built to go with the Star Technology port, which lives in its own repository.
 
-**Licence: CC BY-NC-SA 4.0** (`LICENSE`) — no commercial use, and that goes for any pack that includes it. The upstream code is CC BY-NC-SA 4.0; the upstream artwork is All Rights Reserved, so its files were not opened or copied. Every texture and model here is newly drawn by `tools/make_exnihilo.py`.
+**Licence: CC BY-NC-SA 4.0** (`LICENSE`) — no commercial use, and that goes for any pack that includes it. The upstream code is CC BY-NC-SA 4.0.
 
 Not made, endorsed or supported by the original authors. AI-assisted.
 
@@ -11,7 +11,7 @@ Not made, endorsed or supported by the original authors. AI-assisted.
 | Path | What it is |
 |---|---|
 | `mods/exnihilosequentia/` | The mod: Blood sources, generated tables, assets, data and the `NOTICE.md` |
-| `data/exnihilo.json` | Ids, numbers and recipes read from upstream and Star Technology's changes to them |
+| `data/exnihilo.json` | Ids, numbers and recipes read from upstream |
 | `tools/extract_exnihilo.py` | Writes `data/exnihilo.json` from the two checkouts |
 | `tools/make_exnihilo.py` | Writes the tables (`tables_gen.blood`), models, textures and block/item data from `data/exnihilo.json` |
 | `tools/make_exnihilo_scenarios.py` | Writes the `marrow mc-driver` scenarios under `mods/exnihilosequentia/tests/e2e` |
@@ -22,7 +22,7 @@ The Python generators and `data/exnihilo.json` are kept locally and are not trac
 
 ## Features
 
-- **Sieves** (11 woods): mesh, 10 shakes, sieves within two blocks work together, water changes the results, sneak-click with an empty hand returns the mesh. Results are Star Technology's list plus the Ex Nihilo defaults it keeps. Results from mods that are not installed are skipped.
+- **Sieves** (11 woods): mesh, 10 shakes, sieves within two blocks work together, water changes the results, sneak-click with an empty hand returns the mesh. Results are the default Ex Nihilo drops.
 - **25 hammers and 25 crooks** with the original tiers and the pack's durability. Silkworms infest leaves and spread. Seeds and spores turn dirt and netherrack. Sneak-clicking grass with an empty hand gives pebbles.
 - **Crucibles and barrels:** heat from the block below, water from leaves, lava from stone. Barrels catch rain and hold a bucket. Wooden ones refuse lava. Wooden buckets (from the separate wooden bucket port) work on both.
 - Item tags `crook`, `hammer`, `pebbles`, `sieves`, `crucibles`, `barrels` and `mesh`. Buckets of witch water and sea water exist, filled from Star Technology's own barrel (`gtceu:barrel`).
@@ -42,7 +42,7 @@ python3 tools/make_exnihilo_scenarios.py
 marrow test mods/exnihilosequentia --sdk ~/.local/share/marrow/runtimes/0.3.14/sdk
 ```
 
-In the game on 26.4.1 there are scenarios in `mods/exnihilosequentia/tests/e2e`; each file has an `expect` list to compare with the `ST_` lines in the server log. `ores.json` needs the core Star Technology mod in the pack. Pictures: `docs/exnihilo_sieves_ingame.png`, `docs/exnihilo_crucibles_ingame.png` and `docs/exnihilo_textures.png`.
+In the game on 26.4.1 there are scenarios in `mods/exnihilosequentia/tests/e2e`; each file has an `expect` list to compare with the `ST_` lines in the server log. Pictures: `docs/exnihilo_items.png` (all items), `docs/exnihilo_block_textures.png` (all block textures), and in-game shots `docs/exnihilo_sieves_ingame.png`, `docs/exnihilo_crucibles_ingame.png`, `docs/exnihilo_barrels_ingame.png`, `docs/exnihilo_blocks_ingame.png` and `docs/exnihilo_fluids_ingame.png`.
 
 ## Known problems
 
@@ -52,5 +52,3 @@ In the game on 26.4.1 there are scenarios in `mods/exnihilosequentia/tests/e2e`;
 ## Licensing
 
 - Port code and generated tables: CC BY-NC-SA 4.0 (`LICENSE`, kept in `mods/exnihilosequentia/LICENSE` too).
-- Textures and block models: new drawings; the original artwork is All Rights Reserved and was never opened.
-- Sieve results come from Star Technology's scripts (MIT, copyright (c) 2023 trulyno).
