@@ -364,8 +364,8 @@ pub fn use_on(mut st: State, e: marrow.EventContext, name: str, slot: u16) -> bo
         }
         return false
     }
-    if held.amount <= 0i64 {
-        // Star Technology's own rule: sneak and click grass with an empty hand to find pebbles.
+    if held.amount <= 0i64 || is_pebble(held.key.bits) {
+        // Star Technology's own rule: sneak and click grass with an empty hand or any pebble to find pebbles.
         if !sneak || name != "minecraft:grass_block" { return false }
         let kinds: [str; 4] = ["stone_pebble", "andesite_pebble", "granite_pebble", "diorite_pebble"]
         let i: u64 = 0u64
