@@ -23,7 +23,7 @@ The Python generators and `data/exnihilo.json` are kept locally and are not trac
 ## Features
 
 - **Sieves** (11 woods): mesh, 10 shakes, sieves within two blocks work together, water changes the results, sneak-click with an empty hand returns the mesh. Results are the default Ex Nihilo drops.
-- **25 hammers and 25 crooks** with the original tiers and the pack's durability. Silkworms infest leaves and spread. Seeds and spores turn dirt and netherrack. Sneak-clicking grass with an empty hand gives pebbles.
+- **25 hammers and 25 crooks** with the original tiers and the pack's durability. Silkworms infest leaves and spread. Seeds and spores turn dirt and netherrack. Sneak-clicking grass with an empty hand or any pebble gives pebbles.
 - **Crucibles and barrels:** heat from the block below, water from leaves, lava from stone. Barrels catch rain and hold a bucket. Wooden ones refuse lava. Wooden buckets (from the separate wooden bucket port) work on both.
 - Item tags `crook`, `hammer`, `pebbles`, `sieves`, `crucibles`, `barrels` and `mesh`. Buckets of witch water and sea water exist, filled from Star Technology's own barrel (`gtceu:barrel`).
 

@@ -15,6 +15,16 @@ test "every block and item registers under the original id" {
     }
 }
 
+test "any pebble in hand counts as a pebble hand" {
+    let names: [str; 12] = ["andesite_pebble", "basalt_pebble", "blackstone_pebble", "calcite_pebble", "deepslate_pebble", "diorite_pebble", "dripstone_pebble", "end_stone_pebble", "granite_pebble", "netherrack_pebble", "stone_pebble", "tuff_pebble"]
+    let i: u64 = 0u64
+    while i < 12u64 {
+        assert is_pebble(hash("exnihilosequentia:${names[i]}"))
+        i += 1u64
+    }
+    assert !is_pebble(0u64) && !is_pebble(hash("minecraft:cobblestone")) && !is_pebble(hash("exnihilosequentia:silkworm"))
+}
+
 test "sifting follows the mesh, the water and the chance" {
     let st: State = State.new(12345u64)
     assert siftable(st, hash("minecraft:gravel"), false, 1u8, false) && !siftable(st, hash("minecraft:gravel"), false, 5u8, false)

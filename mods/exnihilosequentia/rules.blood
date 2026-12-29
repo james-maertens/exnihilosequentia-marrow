@@ -127,6 +127,17 @@ pub fn mesh_of(item: u64) -> u8 {
     0u8
 }
 
+/// True when an item is one of the mod's pebbles.
+pub fn is_pebble(item: u64) -> bool {
+    let names: [str; 12] = ["andesite_pebble", "basalt_pebble", "blackstone_pebble", "calcite_pebble", "deepslate_pebble", "diorite_pebble", "dripstone_pebble", "end_stone_pebble", "granite_pebble", "netherrack_pebble", "stone_pebble", "tuff_pebble"]
+    let i: u64 = 0u64
+    while i < 12u64 {
+        if content.id_hash(NS, names[i]) == item { return true }
+        i += 1u64
+    }
+    false
+}
+
 /// True for leaves, by the way vanilla names them.
 pub fn is_leaves(name: str) -> bool { name.ends_with("_leaves") && name.starts_with("minecraft:") }
 
