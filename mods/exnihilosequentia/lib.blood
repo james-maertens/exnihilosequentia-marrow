@@ -97,7 +97,7 @@ pub fn on_block_break() needs { marrow.Core, marrow.WorldRead, marrow.WorldWrite
     let .Some((h, s)) = claim() else { return }
     let st: State = move s
     let before: u64 = st.sieves.len() + st.pots.len() + st.leaves.len()
-    if broken(mut st, e, clicked(e), marrow.WorldRead.player_selected_slot(e.player_id.to_u64()).to_u16()) { marrow.Core.cancel_event() }
+    broken(mut st, e, clicked(e), marrow.WorldRead.player_selected_slot(e.player_id.to_u64()).to_u16())
     if st.sieves.len() + st.pots.len() + st.leaves.len() != before { marrow.Save.mark_dirty() }
     put_back(h, move st)
 }

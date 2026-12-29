@@ -47,7 +47,7 @@ In the game on 26.4.1 there are scenarios in `mods/exnihilosequentia/tests/e2e`;
 ## Known problems
 
 - Minecraft's client briefly shows a held block as placed when you click a sieve or crucible, because Marrow 0.3.14 gives mods no client-side say. When the server was several seconds behind in overloaded test runs, a block could really be placed in front of the machine. The mod refuses most of these clicks. With no lag it did not happen.
-- Marrow 0.3.14 ignores `suppress_vanilla_drops` for vanilla blocks, so hammers and crooks cancel the break and remove the block themselves.
+- Hammers and crooks suppress vanilla's drops and let the normal break finish, so Marrow's `BlockBreakCommitted` fires for vein miners and other mods. This relies on `suppress_vanilla_drops` support for vanilla player breaks added after Marrow 0.3.14 (0.3.19 is the pack target).
 
 ## Licensing
 

@@ -390,16 +390,10 @@ pub fn use_on(mut st: State, e: marrow.EventContext, name: str, slot: u16) -> bo
     false
 }
 
-/// Removes the block and wears the tool. Marrow 0.3.14 only honours suppress_vanilla_drops for its own blocks,
-/// so vanilla blocks would drop themselves as well.
-priv fn take(e: marrow.EventContext, slot: u16) needs { marrow.WorldWrite } {
-    let _ = marrow.WorldWrite.damage_player_item(e.player_id, slot, 1u32)
-    marrow.WorldWrite.set_block(e.dim, e.x, e.y, e.z, 0u32)
-}
-
-/// Handles a broken block. Returns true when a hammer or crook replaced the drops:
-/// the block is then already gone and the caller must cancel the event.
-pub fn broken(mut st: State, e: marrow.EventContext, name: str, slot: u16) -> bool needs { marrow.WorldRead, marrow.WorldWrite, marrow.Data } {
+/// Handles a broken block. Hammers and crooks replace vanilla's drops with their own,
+/// but let the break finish so Marrow fires `BlockBreakCommitted` and other mods (such as
+/// vein miners) see it. Tool wear and block removal are left to the normal break.
+pub fn broken(mut st: State, e: marrow.EventContext, name: str, slot: u16) needs { marrow.Core, marrow.WorldRead, marrow.WorldWrite, marrow.Data } {
     if sieve_at(st, e.dim, e.x, e.y, e.z) is .Some(i) {
         give_back(mut st, i)
         try {
@@ -410,26 +404,24 @@ pub fn broken(mut st: State, e: marrow.EventContext, name: str, slot: u16) -> bo
     }
     if pot_at(st, e.dim, e.x, e.y, e.z) is .Some(i) { forget_pot(mut st, i) }
     if leaf_at(st, e.dim, e.x, e.y, e.z) is .Some(i) { forget_leaf(mut st, i) }
-    if e.flags & marrow.EV_FLAG_CREATIVE != 0u32 { return false }
+    if e.flags & marrow.EV_FLAG_CREATIVE != 0u32 { return }
     let kind: u8 = tool_kind(st, marrow.WorldRead.player_slot_get(e.player_id, slot).key.bits)
     if kind == K_HAMMER {
         let to: str = crushed(st, name)
-        if to.len() == 0u64 { return false }
-        take(e, slot)
+        if to.len() == 0u64 { return }
+        marrow.Core.suppress_vanilla_drops()
         drop(e.dim, e.x, e.y - 1i32, e.z, content.id_hash_full(to))
-        return true
+        return
     }
     if kind == K_CROOK {
         let got: Vec<str> = crooked(mut st, name)
-        if !is_leaves(name) && name != "exnihilosequentia:infested_leaves" { return false }
-        if got.len() == 0u64 { return false }
-        take(e, slot)
+        if !is_leaves(name) && name != "exnihilosequentia:infested_leaves" { return }
+        if got.len() == 0u64 { return }
+        marrow.Core.suppress_vanilla_drops()
         let k: u64 = 0u64
         while k < got.len() {
             if exists(got[k]) { drop(e.dim, e.x, e.y - 1i32, e.z, content.id_hash_full(got[k])) }
             k += 1u64
         }
-        return true
     }
-    false
 }
