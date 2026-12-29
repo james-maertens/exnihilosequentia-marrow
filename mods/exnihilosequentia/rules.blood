@@ -1,6 +1,6 @@
 namespace exnihilosequentia
 
-// Sieve, hammer, crook, silkworm and crucible rules. Numbers are upstream's, with Star Technology's settings.
+// Sieve, hammer, crook, silkworm and crucible rules. Numbers are upstream's.
 
 /// Shakes to finish a sieve.
 pub const SIEVE_CLICKS: u32 = 10u32
