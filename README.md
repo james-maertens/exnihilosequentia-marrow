@@ -26,7 +26,6 @@ The Python generators and `data/exnihilo.json` are kept locally and are not trac
 - **25 hammers and 25 crooks** with the original tiers and the pack's durability. Silkworms infest leaves and spread. Seeds and spores turn dirt and netherrack. Sneak-clicking grass with an empty hand gives pebbles.
 - **Crucibles and barrels:** heat from the block below, water from leaves, lava from stone. Barrels catch rain and hold a bucket. Wooden ones refuse lava. Wooden buckets (from the separate wooden bucket port) work on both.
 - Item tags `crook`, `hammer`, `pebbles`, `sieves`, `crucibles`, `barrels` and `mesh`. Buckets of witch water and sea water exist, filled from Star Technology's own barrel (`gtceu:barrel`).
-- **Start island** (`island.blood`): not from Ex Nihilo or Star Technology. On the first join of a new overworld it builds the classic Skyblock main island (v2.1 main island from the Minecraft Wiki `Skyblock/Blueprints` page) with one oak tree, and moves the player and the world spawn onto it. In a normal world it floats 16 blocks above the highest terrain under it; in an empty void world it sits at y 64. It happens once per world.
 
 **Missing:** witch water and sea water as fluids in the world; bottles; the barrel jobs Star Technology switches off (compost, mixing, mob spawning); dolls, end cake and metal pieces, which the pack also removes; hoppers and pipes; wooden tools as fuel. A sieve shows the same grains whatever is inside. Machine outlines are full cubes. The nether sieves and crucibles use the wooden ones' strength and sound.
 
@@ -43,7 +42,7 @@ python3 tools/make_exnihilo_scenarios.py
 marrow test mods/exnihilosequentia --sdk ~/.local/share/marrow/runtimes/0.3.14/sdk
 ```
 
-In the game on 26.4.1 there are scenarios in `mods/exnihilosequentia/tests/e2e`; each file has an `expect` list to compare with the `ST_` lines in the server log. `ores.json` needs the core Star Technology mod in the pack and `island_void.json` needs `--world`. Pictures: `docs/exnihilo_sieves_ingame.png`, `docs/exnihilo_crucibles_ingame.png`, `docs/exnihilo_textures.png`, `docs/start_island.png`.
+In the game on 26.4.1 there are scenarios in `mods/exnihilosequentia/tests/e2e`; each file has an `expect` list to compare with the `ST_` lines in the server log. `ores.json` needs the core Star Technology mod in the pack. Pictures: `docs/exnihilo_sieves_ingame.png`, `docs/exnihilo_crucibles_ingame.png` and `docs/exnihilo_textures.png`.
 
 ## Known problems
 
@@ -55,4 +54,3 @@ In the game on 26.4.1 there are scenarios in `mods/exnihilosequentia/tests/e2e`;
 - Port code and generated tables: CC BY-NC-SA 4.0 (`LICENSE`, kept in `mods/exnihilosequentia/LICENSE` too).
 - Textures and block models: new drawings; the original artwork is All Rights Reserved and was never opened.
 - Sieve results come from Star Technology's scripts (MIT, copyright (c) 2023 trulyno).
-- `island.blood` is based on the Minecraft Wiki `Skyblock/Blueprints` page's v2.1 main island.

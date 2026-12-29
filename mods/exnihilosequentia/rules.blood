@@ -80,8 +80,6 @@ pub struct State {
     pub tick: u64
     pub rng: u64
     pub load_failed: bool
-    /// Set once this world has been checked for a start island.
-    pub started: bool
 }
 
 pub fn State.new(seed: u64) -> State {
@@ -105,7 +103,6 @@ pub fn State.new(seed: u64) -> State {
         tick: 0u64
         rng: seed | 1u64
         load_failed: false
-        started: true
     }
 }
 
