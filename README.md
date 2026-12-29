@@ -2,7 +2,7 @@
 
 A fresh Blood port of [Ex Nihilo: Sequentia](https://github.com/NovaMachina-Mods/ExNihiloSequentia) (NovaMachina-Mods, branch 1.20, commit `02f5f561782515302807901d696b48a489e8f1a0`) for **Marrow** on **Minecraft 26.4.1**. Built to go with the Star Technology port, which lives in its own repository.
 
-**Licence: CC BY-NC-SA 4.0** (`LICENSE`) — no commercial use, and that goes for any pack that includes it. The upstream code is CC BY-NC-SA 4.0; the upstream artwork is All Rights Reserved, so its files were not opened or copied. Every texture and model here is newly drawn by `tools/make_exnihilo.py`.
+**Licence: CC BY-NC-SA 4.0** (`LICENSE`) — no commercial use, and that goes for any pack that includes it. The upstream code is CC BY-NC-SA 4.0. The upstream artwork is All Rights Reserved (`Artwork-LICENSE` in the upstream repository); the textures and models here are taken from the upstream 1.20.1 jar (`exnihilosequentia-1.20.1-5.0.0-build.9.jar`) for this unofficial port. The four port-only fungus tools that have no upstream texture are still drawn by `tools/make_exnihilo.py`.
 
 Not made, endorsed or supported by the original authors. AI-assisted.
 
@@ -42,7 +42,7 @@ python3 tools/make_exnihilo_scenarios.py
 marrow test mods/exnihilosequentia --sdk ~/.local/share/marrow/runtimes/0.3.14/sdk
 ```
 
-In the game on 26.4.1 there are scenarios in `mods/exnihilosequentia/tests/e2e`; each file has an `expect` list to compare with the `ST_` lines in the server log. `ores.json` needs the core Star Technology mod in the pack. Pictures: `docs/exnihilo_sieves_ingame.png`, `docs/exnihilo_crucibles_ingame.png` and `docs/exnihilo_textures.png`.
+In the game on 26.4.1 there are scenarios in `mods/exnihilosequentia/tests/e2e`; each file has an `expect` list to compare with the `ST_` lines in the server log. `ores.json` needs the core Star Technology mod in the pack. Pictures: `docs/exnihilo_items.png` (all items), `docs/exnihilo_block_textures.png` (all block textures), and in-game shots `docs/exnihilo_sieves_ingame.png`, `docs/exnihilo_crucibles_ingame.png`, `docs/exnihilo_barrels_ingame.png`, `docs/exnihilo_blocks_ingame.png` and `docs/exnihilo_fluids_ingame.png`.
 
 ## Known problems
 
@@ -52,5 +52,5 @@ In the game on 26.4.1 there are scenarios in `mods/exnihilosequentia/tests/e2e`;
 ## Licensing
 
 - Port code and generated tables: CC BY-NC-SA 4.0 (`LICENSE`, kept in `mods/exnihilosequentia/LICENSE` too).
-- Textures and block models: new drawings; the original artwork is All Rights Reserved and was never opened.
+- Textures and block models: from Ex Nihilo: Sequentia 5.0.0-build.9; the upstream artwork is All Rights Reserved (not CC BY-NC-SA). The sieve mesh/load and crucible/barrel fluid variants adapt the upstream geometry to the port's block states.
 - Sieve results come from Star Technology's scripts (MIT, copyright (c) 2023 trulyno).
