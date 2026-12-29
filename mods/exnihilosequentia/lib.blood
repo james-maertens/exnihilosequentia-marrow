@@ -3,9 +3,6 @@ namespace exnihilosequentia
 // Hook entry points. SPDX-License-Identifier: CC-BY-NC-SA-4.0
 
 priv const SAVE_KEY: u64 = 0x4558_4E49_4849_4C4Fu64
-// "EXNISLE2": the start-island record. The old "EXNISLE1" mark only said a world had been checked, including
-// worlds that got no island; it is ignored, so those worlds get their island on their next launch.
-priv const START_KEY: u64 = 0x4558_4E49_534C_4532u64
 priv const SAVE_MAX: u64 = 4194304u64
 
 priv fn claim() -> Option<(u64, State)> needs { marrow.Core } {
@@ -105,30 +102,10 @@ pub fn on_block_break() needs { marrow.Core, marrow.WorldRead, marrow.WorldWrite
     put_back(h, move st)
 }
 
-/// Chunk decoration, top-layer stage: clears every overworld chunk to air so worlds generate empty.
-/// Chunk generation, once the chunk is full: clears every overworld chunk to air so worlds generate empty.
-pub fn on_chunk_gen() needs { marrow.Core, marrow.WorldRead, marrow.WorldWrite } {
-    let ev: marrow.EventContext = marrow.Core.event_context()
-    if !clears_chunk_now(ev) { return }
-    let _: u32 = clear_chunk(ev.cx, ev.cz)
-}
-
 pub fn on_server_tick() needs { marrow.Core, marrow.WorldRead, marrow.WorldWrite, marrow.Save } {
     let .Some((h, s)) = claim() else { return }
     let st: State = move s
     if step(mut st) { marrow.Save.mark_dirty() }
-    if !st.started {
-        let who: [u32; 1] = [0u32]
-        if marrow.WorldRead.player_list(mut who) > 0u32 {
-            if try_start(who[0u64]) is .Some(n) {
-                st.started = true
-                let mark: [u8; 1] = [1u8]
-                let _: bool = marrow.Save.save_blob(START_KEY, mark)
-                marrow.Save.mark_dirty()
-                marrow.Core.log(marrow.LogLevel.Info, "exnihilosequentia: start check done, ${n} island blocks placed")
-            }
-        }
-    }
     put_back(h, move st)
 }
 
@@ -150,9 +127,6 @@ pub fn on_world_load() needs { marrow.Core, marrow.Save } {
             marrow.Core.log(marrow.LogLevel.Warn, "exnihilosequentia: the save could not be read, so it will not be overwritten")
         }
     }
-    // Anything other than "never saved" counts as checked, so a read error can never build an island.
-    let mark: [u8; 1] = [0u8]
-    st.started = marrow.Save.load_blob(START_KEY, mut mark) != -1i64
     put_back(h, move st)
 }
 
